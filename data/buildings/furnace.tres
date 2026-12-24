@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/furnace.png" id="1_vy0b1"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_uqlp4"]
+[ext_resource type="Resource" path="res://data/recipes/furnace.tres" id="3_tbss4"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_vr30p"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_7fut5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/furnace.png" id="6_2a44k"]
+
+[resource]
+script = ExtResource("5_7fut5")
+id = &"furnace"
+display_name = "Four verrier"
+description = "Refond les bocaux en plaques de verre."
+scene = ExtResource("4_vr30p")
+recipe = ExtResource("3_tbss4")
+sheet = ExtResource("6_2a44k")
+frames = 8
+icon = ExtResource("1_vy0b1")

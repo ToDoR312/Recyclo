@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="1_050p0"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/level_output.tscn" id="2_ctcl5"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="3_hw1v6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/bin.png" id="4_5opd4"]
+
+[resource]
+script = ExtResource("3_hw1v6")
+id = &"level_output"
+display_name = "Caisse d'expédition"
+scene = ExtResource("2_ctcl5")
+sheet = ExtResource("4_5opd4")

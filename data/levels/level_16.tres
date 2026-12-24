@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_lfre2"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_2nb53"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_5kr6y"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_n7oce"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_qxhoj"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="6_bm3v2"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="7_8t0hb"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="8_uf51l"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="9_83yl1"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="10_j2hbx"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="11_yripp"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="12_gbse1"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="13_2k3fe"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_s0rke"]
+
+[sub_resource type="Resource" id="Resource_ajqe3"]
+script = ExtResource("8_uf51l")
+cell = Vector2i(-1, 2)
+items = Array[ExtResource("9_83yl1")]([ExtResource("10_j2hbx"), ExtResource("11_yripp")])
+counts = Array[int]([8, 8])
+
+[sub_resource type="Resource" id="Resource_3rxmg"]
+script = ExtResource("8_uf51l")
+cell = Vector2i(6, 0)
+items = Array[ExtResource("9_83yl1")]([ExtResource("12_gbse1")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_bjw85"]
+script = ExtResource("8_uf51l")
+cell = Vector2i(6, 4)
+items = Array[ExtResource("9_83yl1")]([ExtResource("13_2k3fe")])
+counts = Array[int]([8])
+
+[resource]
+script = ExtResource("14_s0rke")
+order = 16
+chapter = 4
+display_name = "Poubelle jaune"
+tip = "Nouveau : cette benne mélange deux déchets. Pose un trieur et clique dessus pour choisir l'objet qui va tout droit."
+grid_size = Vector2i(6, 5)
+inputs = Array[ExtResource("8_uf51l")]([SubResource("Resource_ajqe3")])
+outputs = Array[ExtResource("8_uf51l")]([SubResource("Resource_3rxmg"), SubResource("Resource_bjw85")])
+available_buildings = Array[ExtResource("1_lfre2")]([ExtResource("2_2nb53"), ExtResource("3_5kr6y"), ExtResource("4_n7oce"), ExtResource("5_qxhoj"), ExtResource("6_bm3v2"), ExtResource("7_8t0hb")])
+three_star_cells = 12
+two_star_cells = 16

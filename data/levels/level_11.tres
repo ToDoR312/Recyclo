@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_ga4yp"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_j7276"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_w6604"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_ulq8l"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="5_4gs8i"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="6_nida2"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="7_ehboj"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="8_d0ick"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="9_3kkl6"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="10_doc45"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="11_ciqco"]
+
+[sub_resource type="Resource" id="Resource_cvify"]
+script = ExtResource("6_nida2")
+cell = Vector2i(-1, 2)
+items = Array[ExtResource("7_ehboj")]([ExtResource("8_d0ick")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_fdht5"]
+script = ExtResource("6_nida2")
+cell = Vector2i(5, 0)
+items = Array[ExtResource("7_ehboj")]([ExtResource("9_3kkl6")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_vik2k"]
+script = ExtResource("6_nida2")
+cell = Vector2i(5, 4)
+items = Array[ExtResource("7_ehboj")]([ExtResource("10_doc45")])
+counts = Array[int]([6])
+
+[resource]
+script = ExtResource("11_ciqco")
+order = 11
+chapter = 3
+display_name = "Vieux portables"
+tip = "Nouveau : le démonteur a deux sorties. Si l'une se bouche, l'autre finit par s'arrêter aussi."
+grid_size = Vector2i(5, 5)
+inputs = Array[ExtResource("6_nida2")]([SubResource("Resource_cvify")])
+outputs = Array[ExtResource("6_nida2")]([SubResource("Resource_fdht5"), SubResource("Resource_vik2k")])
+available_buildings = Array[ExtResource("1_ga4yp")]([ExtResource("2_j7276"), ExtResource("3_w6604"), ExtResource("4_ulq8l"), ExtResource("5_4gs8i")])
+three_star_cells = 13
+two_star_cells = 17

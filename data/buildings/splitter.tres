@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/splitter.png" id="1_138kr"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_k31j5"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/splitter.tscn" id="3_1ueyg"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="4_bh2ia"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/splitter.png" id="5_ypsic"]
+
+[resource]
+script = ExtResource("4_bh2ia")
+id = &"splitter"
+display_name = "Séparateur"
+description = "Distribue les objets à tour de rôle entre ses sorties libres."
+scene = ExtResource("3_1ueyg")
+rotatable = false
+sheet = ExtResource("5_ypsic")
+frames = 8
+icon = ExtResource("1_138kr")

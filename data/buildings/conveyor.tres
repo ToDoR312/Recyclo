@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/conveyor.png" id="1_33wsj"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_dy4rv"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/conveyor.tscn" id="3_h1uws"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="4_b2tly"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/conveyor.png" id="5_se5k3"]
+
+[resource]
+script = ExtResource("4_b2tly")
+id = &"conveyor"
+display_name = "Convoyeur"
+description = "Transporte les objets. Reçoit par l'arrière et les côtés, sort par l'avant. Maintiens le clic pour tracer une ligne."
+scene = ExtResource("3_h1uws")
+speed = 1.8
+sheet = ExtResource("5_se5k3")
+frames = 8
+icon = ExtResource("1_33wsj")

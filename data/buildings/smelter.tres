@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/smelter.png" id="1_ljri3"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_mkh37"]
+[ext_resource type="Resource" path="res://data/recipes/smelter.tres" id="3_f4a35"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_ojrr8"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_fssqy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/smelter.png" id="6_8i360"]
+
+[resource]
+script = ExtResource("5_fssqy")
+id = &"smelter"
+display_name = "Fonderie"
+description = "Fond les canettes en lingots d'aluminium."
+scene = ExtResource("4_ojrr8")
+recipe = ExtResource("3_f4a35")
+sheet = ExtResource("6_8i360")
+frames = 8
+icon = ExtResource("1_ljri3")

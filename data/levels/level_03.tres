@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_n7jmt"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_kt86t"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="3_74b62"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="4_l2ttr"]
+[ext_resource type="Resource" path="res://data/buildings/flask_asm.tres" id="5_o4n63"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="6_oc01v"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="7_gghgy"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="8_adeyp"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="9_km01a"]
+[ext_resource type="Resource" path="res://data/items/flask.tres" id="10_ukf6o"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="11_gwv3r"]
+
+[sub_resource type="Resource" id="Resource_qbsrf"]
+script = ExtResource("6_oc01v")
+cell = Vector2i(-1, 1)
+items = Array[ExtResource("7_gghgy")]([ExtResource("8_adeyp")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_kq1n8"]
+script = ExtResource("6_oc01v")
+cell = Vector2i(-1, 4)
+items = Array[ExtResource("7_gghgy")]([ExtResource("9_km01a")])
+counts = Array[int]([3])
+
+[sub_resource type="Resource" id="Resource_tllml"]
+script = ExtResource("6_oc01v")
+cell = Vector2i(6, 3)
+items = Array[ExtResource("7_gghgy")]([ExtResource("10_ukf6o")])
+counts = Array[int]([3])
+
+[resource]
+script = ExtResource("11_gwv3r")
+order = 3
+display_name = "La gourde"
+tip = "L'assembleur a des entrées fixes : regarde les pastilles, et tourne-le avec R si besoin."
+inputs = Array[ExtResource("6_oc01v")]([SubResource("Resource_qbsrf"), SubResource("Resource_kq1n8")])
+outputs = Array[ExtResource("6_oc01v")]([SubResource("Resource_tllml")])
+available_buildings = Array[ExtResource("1_n7jmt")]([ExtResource("2_kt86t"), ExtResource("3_74b62"), ExtResource("4_l2ttr"), ExtResource("5_o4n63")])
+three_star_cells = 12
+two_star_cells = 16

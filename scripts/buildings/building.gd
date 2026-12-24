@@ -1,0 +1,131 @@
+class_name Building
+extends Node2D
+## ============================================================================
+## Building : classe de BASE de tous les bâtiments posés sur la grille.
+## ============================================================================
+## HÉRITAGE
+##   Building
+##    ├── Conveyor     convoyeur (droit ou virage)
+##    ├── Machine      toute machine à recette
+##    ├── Splitter     séparateur        ├── Junction  croisement
+##    ├── Sorter       trieur
+##    ├── LevelInput   entrée du niveau  └── LevelOutput  sortie du niveau
+##
+## LE CONTRAT DE TRANSFERT (le cœur du système)
+##   Pour faire passer un objet d'un bâtiment A à un bâtiment B :
+##       B.can_accept(objet, case_de_A)  -> B a-t-il de la place, de ce côté-là ?
+##       B.accept(objet, case_de_A)      -> B prend l'objet
+##   Tout le monde respecte ce contrat, donc tout se branche sur tout.
+##   `from_pos` est la case de l'émetteur qui TOUCHE le récepteur.
+##   La fonction push_item() ci-dessous fait les deux appels d'un coup.
+##
+## AFFICHAGE
+##   Le nœud est placé au CENTRE de l'empreinte : agrandir `scale` fait donc
+##   rebondir le bâtiment sur place (voir play_drop, play_bump).
+## ============================================================================
+
+var data: BuildingData                        ## Fiche du bâtiment.
+var grid_pos: Vector2i                        ## Coin haut-gauche de l'empreinte tournée.
+var direction: Vector2i = Vector2i.RIGHT      ## Orientation (sens de sortie).
+var grid: GridManager                         ## Pour trouver les voisins.
+var locked: bool = false                      ## Vrai pour les entrées/sorties : non supprimable.
+
+var _tween: Tween                             # Animation de rebond en cours.
+
+
+## Appelée par GridManager.place(), avant l'ajout à la scène.
+func setup(p_data: BuildingData, p_pos: Vector2i, p_direction: Vector2i, p_grid: GridManager) -> void:
+	data = p_data
+	grid_pos = p_pos
+	direction = p_direction
+	grid = p_grid
+	position = (Vector2(grid_pos) + Vector2(data.oriented_size(direction)) / 2.0) * GridManager.TILE_SIZE
+	z_index = _get_layer()
+
+
+# Les bâtiments hauts passent devant les objets (couche 5) et devant ceux des
+# lignes du dessus : plus la base est basse à l'écran, plus la couche est élevée.
+func _get_layer() -> int:
+	return 10 + grid_pos.y + data.oriented_size(direction).y
+
+
+## --- À redéfinir dans les classes filles --------------------------------------
+
+## Remet l'état de départ (retour à la construction).
+func reset_state() -> void:
+	pass
+
+## Un pas de simulation. Appelée par GridManager, uniquement en phase RUN.
+func tick(_delta: float) -> void:
+	pass
+
+func can_accept(_item: ItemData, _from_pos: Vector2i) -> bool:
+	return false
+
+func accept(_item: ItemData, _from_pos: Vector2i) -> void:
+	pass
+
+
+## --- Outils communs --------------------------------------------------------------
+
+## Tente de donner `item` au bâtiment de la case `to`. `from` = ma case de contact.
+func push_item(item: ItemData, from: Vector2i, to: Vector2i) -> bool:
+	var target := grid.get_building_at(to)
+	if target == null or not target.can_accept(item, from):
+		return false
+	target.accept(item, from)
+	grid.touch()          # signale qu'il se passe quelque chose (détection de blocage)
+	return true
+
+
+func get_cells() -> Array[Vector2i]:
+	return data.footprint(grid_pos, direction)
+
+## Case réelle d'un port, rotation appliquée.
+func get_port_cell(port: PortData) -> Vector2i:
+	return grid_pos + data.oriented_cell(port.cell, direction)
+
+## Côté réel d'un port, rotation appliquée.
+func get_port_side(port: PortData) -> Vector2i:
+	return data.oriented_side(port.side, direction)
+
+
+## --- Animations ---------------------------------------------------------------------
+
+## Pose : le bâtiment tombe, s'écrase, puis reprend sa forme (ressort).
+func play_drop(delay := 0.0) -> void:
+	scale = Vector2(1.35, 1.35)
+	modulate.a = 0.0
+	_restart_tween()
+	_tween.tween_interval(delay)
+	_tween.tween_property(self, "modulate:a", 1.0, 0.05)
+	_tween.parallel().tween_property(self, "scale", Vector2(1.12, 0.82), 0.09).set_ease(Tween.EASE_IN)
+	_tween.tween_property(self, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
+## Petit rebond (fin de fabrication, livraison, voisin posé à côté).
+func play_bump(strength := 0.08) -> void:
+	if _tween != null and _tween.is_running():
+		return
+	_restart_tween()
+	_tween.tween_property(self, "scale", Vector2(1.0 + strength, 1.0 - strength), 0.06)
+	_tween.tween_property(self, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
+## Suppression : gonfle un peu puis disparaît, et libère le nœud.
+func play_remove() -> void:
+	_restart_tween()
+	_tween.tween_property(self, "scale", Vector2(1.15, 1.15), 0.05)
+	_tween.tween_property(self, "scale", Vector2.ZERO, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	_tween.tween_callback(queue_free)
+
+
+func _restart_tween() -> void:
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+
+
+func _draw() -> void:
+	if data != null and data.sheet != null:
+		data.draw_sheet(self, Vector2.ZERO, direction, 0)

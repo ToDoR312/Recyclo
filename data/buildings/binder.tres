@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/binder.png" id="1_m10wc"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_oucyf"]
+[ext_resource type="Resource" path="res://data/items/paper.tres" id="3_7ndd2"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="4_g6mbh"]
+[ext_resource type="Resource" path="res://data/items/notebook.tres" id="5_qdmui"]
+[ext_resource type="Resource" path="res://data/recipes/binder.tres" id="6_4qf5u"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_e34c0"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_ymn6q"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/binder.png" id="9_xht30"]
+
+[sub_resource type="Resource" id="Resource_mtshr"]
+script = ExtResource("2_oucyf")
+item = ExtResource("3_7ndd2")
+
+[sub_resource type="Resource" id="Resource_nlmfn"]
+script = ExtResource("2_oucyf")
+cell = Vector2i(0, 1)
+side = Vector2i(0, 1)
+item = ExtResource("4_g6mbh")
+
+[sub_resource type="Resource" id="Resource_mwujp"]
+script = ExtResource("2_oucyf")
+cell = Vector2i(1, 0)
+side = Vector2i(1, 0)
+item = ExtResource("5_qdmui")
+
+[resource]
+script = ExtResource("8_ymn6q")
+id = &"binder"
+display_name = "Relieuse"
+description = "Relie papier et plastique en cahiers."
+scene = ExtResource("7_e34c0")
+size = Vector2i(2, 2)
+recipe = ExtResource("6_4qf5u")
+input_ports = Array[ExtResource("2_oucyf")]([SubResource("Resource_mtshr"), SubResource("Resource_nlmfn")])
+output_ports = Array[ExtResource("2_oucyf")]([SubResource("Resource_mwujp")])
+sheet = ExtResource("9_xht30")
+frames = 8
+icon = ExtResource("1_m10wc")

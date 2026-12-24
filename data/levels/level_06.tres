@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_sxtdp"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_v33gp"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_mlkka"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="4_olwab"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="5_kak42"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="6_apwdv"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="7_pxnjv"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="8_0gc82"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="9_ctan4"]
+
+[sub_resource type="Resource" id="Resource_wvbpg"]
+script = ExtResource("5_kak42")
+cell = Vector2i(-1, 2)
+items = Array[ExtResource("6_apwdv")]([ExtResource("7_pxnjv")])
+counts = Array[int]([16])
+
+[sub_resource type="Resource" id="Resource_j2t5j"]
+script = ExtResource("5_kak42")
+cell = Vector2i(6, 0)
+items = Array[ExtResource("6_apwdv")]([ExtResource("8_0gc82")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_6gges"]
+script = ExtResource("5_kak42")
+cell = Vector2i(6, 4)
+items = Array[ExtResource("6_apwdv")]([ExtResource("8_0gc82")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("9_ctan4")
+order = 6
+chapter = 2
+display_name = "Moitié-moitié"
+tip = "Nouveau : le séparateur partage un flux en parts égales entre ses sorties."
+grid_size = Vector2i(6, 5)
+inputs = Array[ExtResource("5_kak42")]([SubResource("Resource_wvbpg")])
+outputs = Array[ExtResource("5_kak42")]([SubResource("Resource_j2t5j"), SubResource("Resource_6gges")])
+available_buildings = Array[ExtResource("1_sxtdp")]([ExtResource("2_v33gp"), ExtResource("3_mlkka"), ExtResource("4_olwab")])
+three_star_cells = 11
+two_star_cells = 15

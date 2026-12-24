@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/lamp_asm.png" id="1_sj6q8"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_liiea"]
+[ext_resource type="Resource" path="res://data/items/glass.tres" id="3_xghko"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="4_e6ds2"]
+[ext_resource type="Resource" path="res://data/items/lamp.tres" id="5_x3kcl"]
+[ext_resource type="Resource" path="res://data/recipes/lamp_asm.tres" id="6_dj0nw"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_co2gg"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_tibut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/lamp_asm.png" id="9_b6wwh"]
+
+[sub_resource type="Resource" id="Resource_l7p1e"]
+script = ExtResource("2_liiea")
+side = Vector2i(0, -1)
+item = ExtResource("3_xghko")
+
+[sub_resource type="Resource" id="Resource_yrd0m"]
+script = ExtResource("2_liiea")
+cell = Vector2i(0, 1)
+item = ExtResource("4_e6ds2")
+
+[sub_resource type="Resource" id="Resource_mbx0c"]
+script = ExtResource("2_liiea")
+cell = Vector2i(1, 1)
+side = Vector2i(1, 0)
+item = ExtResource("5_x3kcl")
+
+[resource]
+script = ExtResource("8_tibut")
+id = &"lamp_asm"
+display_name = "Assembleur de lampes"
+description = "Assemble des lampes à partir de verre et de cuivre."
+scene = ExtResource("7_co2gg")
+size = Vector2i(2, 2)
+recipe = ExtResource("6_dj0nw")
+input_ports = Array[ExtResource("2_liiea")]([SubResource("Resource_l7p1e"), SubResource("Resource_yrd0m")])
+output_ports = Array[ExtResource("2_liiea")]([SubResource("Resource_mbx0c")])
+sheet = ExtResource("9_b6wwh")
+frames = 8
+icon = ExtResource("1_sj6q8")

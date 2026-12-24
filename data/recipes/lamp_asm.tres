@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_cj7qf"]
+[ext_resource type="Resource" path="res://data/items/glass.tres" id="2_dfsl5"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="3_2s81j"]
+[ext_resource type="Resource" path="res://data/items/lamp.tres" id="4_ovk8d"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="5_nx6lq"]
+
+[resource]
+script = ExtResource("5_nx6lq")
+input_items = Array[ExtResource("1_cj7qf")]([ExtResource("2_dfsl5"), ExtResource("3_2s81j")])
+input_counts = Array[int]([1, 1])
+output_items = Array[ExtResource("1_cj7qf")]([ExtResource("4_ovk8d")])
+output_counts = Array[int]([1])
+craft_time = 2.0

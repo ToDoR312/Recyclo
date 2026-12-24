@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_cac03"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_8mpst"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_a76ki"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_1v4gq"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_qvxv6"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="6_0tftc"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="7_l10af"]
+[ext_resource type="Resource" path="res://data/buildings/pulper.tres" id="8_6x2c8"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="9_llpks"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="10_q41u2"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="11_6wiwu"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="12_syak1"]
+[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="13_a0gyu"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="14_qc8i7"]
+[ext_resource type="Resource" path="res://data/items/paper.tres" id="15_1ly52"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="16_vdo8q"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="17_fejlq"]
+
+[sub_resource type="Resource" id="Resource_w8mwv"]
+script = ExtResource("9_llpks")
+cell = Vector2i(-1, 2)
+items = Array[ExtResource("10_q41u2")]([ExtResource("11_6wiwu"), ExtResource("12_syak1"), ExtResource("13_a0gyu")])
+counts = Array[int]([6, 6, 6])
+
+[sub_resource type="Resource" id="Resource_8tprm"]
+script = ExtResource("9_llpks")
+cell = Vector2i(7, 0)
+items = Array[ExtResource("10_q41u2")]([ExtResource("14_qc8i7")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_ujojk"]
+script = ExtResource("9_llpks")
+cell = Vector2i(7, 3)
+items = Array[ExtResource("10_q41u2")]([ExtResource("15_1ly52")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_xtcix"]
+script = ExtResource("9_llpks")
+cell = Vector2i(7, 5)
+items = Array[ExtResource("10_q41u2")]([ExtResource("16_vdo8q")])
+counts = Array[int]([3])
+
+[resource]
+script = ExtResource("17_fejlq")
+order = 17
+chapter = 4
+display_name = "Tri sélectif"
+tip = "Avec trois déchets mélangés, il faut trier deux fois."
+grid_size = Vector2i(7, 6)
+obstacles = Array[Vector2i]([Vector2i(3, 0), Vector2i(3, 5)])
+inputs = Array[ExtResource("9_llpks")]([SubResource("Resource_w8mwv")])
+outputs = Array[ExtResource("9_llpks")]([SubResource("Resource_8tprm"), SubResource("Resource_ujojk"), SubResource("Resource_xtcix")])
+available_buildings = Array[ExtResource("1_cac03")]([ExtResource("2_8mpst"), ExtResource("3_a76ki"), ExtResource("4_1v4gq"), ExtResource("5_qvxv6"), ExtResource("6_0tftc"), ExtResource("7_l10af"), ExtResource("8_6x2c8")])
+three_star_cells = 15
+two_star_cells = 20

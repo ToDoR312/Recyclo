@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="1_h0i2b"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/level_input.tscn" id="2_v2nhq"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="3_taeyf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/dock.png" id="4_qfum2"]
+
+[resource]
+script = ExtResource("3_taeyf")
+id = &"level_input"
+display_name = "Benne d'arrivée"
+scene = ExtResource("2_v2nhq")
+sheet = ExtResource("4_qfum2")

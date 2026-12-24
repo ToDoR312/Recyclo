@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_wfdee"]
+[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="2_2g6yw"]
+[ext_resource type="Resource" path="res://data/items/paper.tres" id="3_jtkpg"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="4_vptgp"]
+
+[resource]
+script = ExtResource("4_vptgp")
+input_items = Array[ExtResource("1_wfdee")]([ExtResource("2_2g6yw")])
+input_counts = Array[int]([1])
+output_items = Array[ExtResource("1_wfdee")]([ExtResource("3_jtkpg")])
+output_counts = Array[int]([1])

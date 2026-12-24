@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_6jrlw"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_ieasl"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_uw8ie"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_8ugj0"]
+[ext_resource type="Resource" path="res://data/buildings/furnace.tres" id="5_vjnwe"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="6_gysdk"]
+[ext_resource type="Resource" path="res://data/buildings/lamp_asm.tres" id="7_fh0f2"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="8_vwkcx"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="9_tf6uo"]
+[ext_resource type="Resource" path="res://data/items/jar.tres" id="10_o4yta"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="11_jkq6u"]
+[ext_resource type="Resource" path="res://data/items/lamp.tres" id="12_lg6wr"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="13_ex8f7"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_wsr4g"]
+
+[sub_resource type="Resource" id="Resource_yfc7n"]
+script = ExtResource("8_vwkcx")
+cell = Vector2i(-1, 1)
+items = Array[ExtResource("9_tf6uo")]([ExtResource("10_o4yta")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_bj3fl"]
+script = ExtResource("8_vwkcx")
+cell = Vector2i(-1, 4)
+items = Array[ExtResource("9_tf6uo")]([ExtResource("11_jkq6u")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_j4as7"]
+script = ExtResource("8_vwkcx")
+cell = Vector2i(6, 2)
+items = Array[ExtResource("9_tf6uo")]([ExtResource("12_lg6wr")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_tf3jk"]
+script = ExtResource("8_vwkcx")
+cell = Vector2i(3, 6)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("9_tf6uo")]([ExtResource("13_ex8f7")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("14_wsr4g")
+order = 12
+chapter = 3
+display_name = "Que la lumière soit"
+tip = "Le plastique du téléphone doit partir quelque part, sinon le démonteur se bloque."
+obstacles = Array[Vector2i]([Vector2i(5, 0)])
+inputs = Array[ExtResource("8_vwkcx")]([SubResource("Resource_yfc7n"), SubResource("Resource_bj3fl")])
+outputs = Array[ExtResource("8_vwkcx")]([SubResource("Resource_j4as7"), SubResource("Resource_tf3jk")])
+available_buildings = Array[ExtResource("1_6jrlw")]([ExtResource("2_ieasl"), ExtResource("3_uw8ie"), ExtResource("4_8ugj0"), ExtResource("5_vjnwe"), ExtResource("6_gysdk"), ExtResource("7_fh0f2")])
+three_star_cells = 18
+two_star_cells = 24

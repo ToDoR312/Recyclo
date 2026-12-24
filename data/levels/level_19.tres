@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_8igj4"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_xkg2q"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_v21j2"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_1fof3"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_i774k"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="6_3ynhb"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="7_h5c2s"]
+[ext_resource type="Resource" path="res://data/buildings/robot_asm.tres" id="8_7ffve"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="9_iigb7"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="10_ka513"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="11_5q5o6"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="12_jrwaq"]
+[ext_resource type="Resource" path="res://data/items/robot.tres" id="13_bov1t"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_onbmr"]
+
+[sub_resource type="Resource" id="Resource_60wj0"]
+script = ExtResource("9_iigb7")
+cell = Vector2i(-1, 3)
+items = Array[ExtResource("10_ka513")]([ExtResource("11_5q5o6"), ExtResource("12_jrwaq")])
+counts = Array[int]([8, 4])
+
+[sub_resource type="Resource" id="Resource_chxwx"]
+script = ExtResource("9_iigb7")
+cell = Vector2i(7, 2)
+items = Array[ExtResource("10_ka513")]([ExtResource("13_bov1t")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("14_onbmr")
+order = 19
+chapter = 4
+display_name = "Tiroir à bazar"
+grid_size = Vector2i(7, 7)
+obstacles = Array[Vector2i]([Vector2i(0, 0), Vector2i(6, 6)])
+inputs = Array[ExtResource("9_iigb7")]([SubResource("Resource_60wj0")])
+outputs = Array[ExtResource("9_iigb7")]([SubResource("Resource_chxwx")])
+available_buildings = Array[ExtResource("1_8igj4")]([ExtResource("2_xkg2q"), ExtResource("3_v21j2"), ExtResource("4_1fof3"), ExtResource("5_i774k"), ExtResource("6_3ynhb"), ExtResource("7_h5c2s"), ExtResource("8_7ffve")])
+three_star_cells = 16
+two_star_cells = 21

@@ -1,0 +1,78 @@
+class_name LevelInput
+extends Building
+## ============================================================================
+## LevelInput : benne d'arrivée des déchets, imposée par le niveau.
+## ============================================================================
+## Fournit une quantité FINIE d'objets vers la case devant elle. Un objet n'est
+## créé que si cette case l'accepte : aucune perte possible.
+## FLUX MÉLANGÉ : avec plusieurs types, `_build_queue` les entrelace régulièrement
+## (ex. 8 canettes + 4 téléphones : C T C C T C C T C C T C). L'ordre est toujours le même,
+## un niveau se comporte donc à l'identique à chaque essai.
+## ============================================================================
+
+var terminal: LevelTerminal
+var _queue: Array[ItemData] = []     # Ordre de sortie de tous les objets.
+var _sent := 0                       # Nombre d'objets déjà sortis.
+var _cooldown := 0.0
+
+
+## Appelée par LevelManager après la pose.
+func configure(p_terminal: LevelTerminal) -> void:
+	terminal = p_terminal
+	_build_queue()
+	queue_redraw()
+
+
+# Entrelacement : à chaque rang, on sort le type le plus « en retard » sur sa proportion.
+func _build_queue() -> void:
+	var total := terminal.total()
+	var sent: Array[int] = []
+	sent.resize(terminal.items.size())
+	for rank in total:
+		var best := 0
+		var best_late := -INF
+		for i in terminal.items.size():
+			var late := float(terminal.counts[i]) * (rank + 1) / total - sent[i]
+			if late > best_late + 0.0001:
+				best_late = late
+				best = i
+		sent[best] += 1
+		_queue.append(terminal.items[best])
+
+
+func reset_state() -> void:
+	_sent = 0
+	_cooldown = 0.0
+	queue_redraw()
+
+
+func tick(delta: float) -> void:
+	_cooldown = maxf(_cooldown - delta, 0.0)
+	if _sent >= _queue.size():
+		return
+	if _cooldown > 0.0:
+		grid.touch()      # l'attente entre deux objets n'est pas un blocage
+		return
+	if push_item(_queue[_sent], grid_pos, grid_pos + direction):
+		_sent += 1
+		_cooldown = 1.0 / terminal.rate
+		play_bump(0.05)
+		queue_redraw()
+
+
+## Quantité restante d'un type d'objet.
+func remaining(item: ItemData) -> int:
+	return _queue.slice(_sent).count(item)
+
+
+func _draw() -> void:
+	super._draw()
+	if terminal == null:
+		return
+	# Une pastille par type d'objet, avec la quantité restante.
+	var tile := float(GridManager.TILE_SIZE)
+	var n := terminal.items.size()
+	for i in n:
+		var pos := Vector2(-direction) * tile * 0.12 + Vector2(0, -tile * 0.2)
+		pos += Vector2(0, (i - (n - 1) / 2.0) * tile * 0.42)
+		DrawUtils.draw_counter(self, pos, terminal.items[i], str(remaining(terminal.items[i])), tile)

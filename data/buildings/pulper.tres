@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/pulper.png" id="1_lnks2"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_gyg7m"]
+[ext_resource type="Resource" path="res://data/recipes/pulper.tres" id="3_3vbja"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_uh1eg"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_ugbnu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/pulper.png" id="6_loomb"]
+
+[resource]
+script = ExtResource("5_ugbnu")
+id = &"pulper"
+display_name = "Pulpeur"
+description = "Transforme les cartons en papier."
+scene = ExtResource("4_uh1eg")
+recipe = ExtResource("3_3vbja")
+sheet = ExtResource("6_loomb")
+frames = 8
+icon = ExtResource("1_lnks2")

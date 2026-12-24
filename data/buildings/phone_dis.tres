@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/phone_dis.png" id="1_jkg0g"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_pd2lt"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="3_jiidb"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="4_cnmgu"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="5_wd2nd"]
+[ext_resource type="Resource" path="res://data/recipes/phone_dis.tres" id="6_gtvhq"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_wglss"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_5cv0w"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/phone_dis.png" id="9_dov6b"]
+
+[sub_resource type="Resource" id="Resource_38g23"]
+script = ExtResource("2_pd2lt")
+item = ExtResource("3_jiidb")
+
+[sub_resource type="Resource" id="Resource_5qmgw"]
+script = ExtResource("2_pd2lt")
+side = Vector2i(1, 0)
+item = ExtResource("4_cnmgu")
+
+[sub_resource type="Resource" id="Resource_xtkp4"]
+script = ExtResource("2_pd2lt")
+cell = Vector2i(0, 1)
+side = Vector2i(1, 0)
+item = ExtResource("5_wd2nd")
+
+[resource]
+script = ExtResource("8_5cv0w")
+id = &"phone_dis"
+display_name = "Démonteur de téléphones"
+description = "Démonte les téléphones : cuivre d'un côté, plastique de l'autre."
+scene = ExtResource("7_wglss")
+size = Vector2i(1, 2)
+recipe = ExtResource("6_gtvhq")
+input_ports = Array[ExtResource("2_pd2lt")]([SubResource("Resource_38g23")])
+output_ports = Array[ExtResource("2_pd2lt")]([SubResource("Resource_5qmgw"), SubResource("Resource_xtkp4")])
+sheet = ExtResource("9_dov6b")
+frames = 8
+icon = ExtResource("1_jkg0g")

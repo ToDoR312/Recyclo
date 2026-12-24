@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_88gm3"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_fknd8"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_p668c"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_n028g"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="5_0glgq"]
+[ext_resource type="Resource" path="res://data/buildings/pulper.tres" id="6_6oowh"]
+[ext_resource type="Resource" path="res://data/buildings/binder.tres" id="7_wfvkb"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="8_1tpcr"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="9_uuk4m"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="10_vclyu"]
+[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="11_8ue1m"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="12_ou8ba"]
+[ext_resource type="Resource" path="res://data/items/notebook.tres" id="13_rrsmv"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_xdddm"]
+
+[sub_resource type="Resource" id="Resource_7lfkl"]
+script = ExtResource("8_1tpcr")
+cell = Vector2i(-1, 1)
+items = Array[ExtResource("9_uuk4m")]([ExtResource("10_vclyu")])
+counts = Array[int]([9])
+
+[sub_resource type="Resource" id="Resource_28wkg"]
+script = ExtResource("8_1tpcr")
+cell = Vector2i(-1, 4)
+items = Array[ExtResource("9_uuk4m")]([ExtResource("11_8ue1m")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_3xycs"]
+script = ExtResource("8_1tpcr")
+cell = Vector2i(6, 0)
+items = Array[ExtResource("9_uuk4m")]([ExtResource("12_ou8ba")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_phtfc"]
+script = ExtResource("8_1tpcr")
+cell = Vector2i(6, 4)
+items = Array[ExtResource("9_uuk4m")]([ExtResource("13_rrsmv")])
+counts = Array[int]([3])
+
+[resource]
+script = ExtResource("14_xdddm")
+order = 10
+chapter = 2
+display_name = "Un tiers, deux tiers"
+tip = "Un séparateur à trois sorties envoie un tiers dans chacune. Deux sorties peuvent se rejoindre ensuite."
+obstacles = Array[Vector2i]([Vector2i(2, 2), Vector2i(3, 5)])
+inputs = Array[ExtResource("8_1tpcr")]([SubResource("Resource_7lfkl"), SubResource("Resource_28wkg")])
+outputs = Array[ExtResource("8_1tpcr")]([SubResource("Resource_3xycs"), SubResource("Resource_phtfc")])
+available_buildings = Array[ExtResource("1_88gm3")]([ExtResource("2_fknd8"), ExtResource("3_p668c"), ExtResource("4_n028g"), ExtResource("5_0glgq"), ExtResource("6_6oowh"), ExtResource("7_wfvkb")])
+three_star_cells = 24
+two_star_cells = 29

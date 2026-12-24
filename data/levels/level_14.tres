@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_33ehr"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_s204b"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_uisgh"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_t6phk"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="5_4gnbr"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="6_0yo5d"]
+[ext_resource type="Resource" path="res://data/buildings/flask_asm.tres" id="7_fqlw0"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="8_kbwyb"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="9_5k26k"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="10_7hiqg"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="11_xgq75"]
+[ext_resource type="Resource" path="res://data/items/flask.tres" id="12_8h1op"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="13_u0qgi"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_6kxsn"]
+
+[sub_resource type="Resource" id="Resource_fbe2f"]
+script = ExtResource("8_kbwyb")
+cell = Vector2i(-1, 1)
+items = Array[ExtResource("9_5k26k")]([ExtResource("10_7hiqg")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_7ed8l"]
+script = ExtResource("8_kbwyb")
+cell = Vector2i(-1, 5)
+items = Array[ExtResource("9_5k26k")]([ExtResource("11_xgq75")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_im1bp"]
+script = ExtResource("8_kbwyb")
+cell = Vector2i(6, 2)
+items = Array[ExtResource("9_5k26k")]([ExtResource("12_8h1op")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_hq263"]
+script = ExtResource("8_kbwyb")
+cell = Vector2i(6, 5)
+items = Array[ExtResource("9_5k26k")]([ExtResource("13_u0qgi")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("14_6kxsn")
+order = 14
+chapter = 3
+display_name = "Rien ne se perd"
+obstacles = Array[Vector2i]([Vector2i(3, 0)])
+inputs = Array[ExtResource("8_kbwyb")]([SubResource("Resource_fbe2f"), SubResource("Resource_7ed8l")])
+outputs = Array[ExtResource("8_kbwyb")]([SubResource("Resource_im1bp"), SubResource("Resource_hq263")])
+available_buildings = Array[ExtResource("1_33ehr")]([ExtResource("2_s204b"), ExtResource("3_uisgh"), ExtResource("4_t6phk"), ExtResource("5_4gnbr"), ExtResource("6_0yo5d"), ExtResource("7_fqlw0")])
+three_star_cells = 23
+two_star_cells = 29

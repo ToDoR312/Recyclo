@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/junction.png" id="1_opcyg"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_75uhg"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/junction.tscn" id="3_rsgjp"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="4_vv8bp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/junction.png" id="5_wmhl2"]
+
+[resource]
+script = ExtResource("4_vv8bp")
+id = &"junction"
+display_name = "Croisement"
+description = "Laisse deux lignes se croiser sans se mélanger."
+scene = ExtResource("3_rsgjp")
+rotatable = false
+sheet = ExtResource("5_wmhl2")
+icon = ExtResource("1_opcyg")

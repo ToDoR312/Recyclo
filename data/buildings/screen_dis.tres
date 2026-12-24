@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/screen_dis.png" id="1_yywio"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_fie1x"]
+[ext_resource type="Resource" path="res://data/items/screen.tres" id="3_1ynlw"]
+[ext_resource type="Resource" path="res://data/items/glass.tres" id="4_22dt0"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="5_qaabn"]
+[ext_resource type="Resource" path="res://data/recipes/screen_dis.tres" id="6_hday4"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_q7xex"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_acc5x"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/screen_dis.png" id="9_15dj1"]
+
+[sub_resource type="Resource" id="Resource_m3o3y"]
+script = ExtResource("2_fie1x")
+item = ExtResource("3_1ynlw")
+
+[sub_resource type="Resource" id="Resource_i8uva"]
+script = ExtResource("2_fie1x")
+cell = Vector2i(1, 0)
+side = Vector2i(1, 0)
+item = ExtResource("4_22dt0")
+
+[sub_resource type="Resource" id="Resource_4csj6"]
+script = ExtResource("2_fie1x")
+cell = Vector2i(1, 1)
+side = Vector2i(1, 0)
+item = ExtResource("5_qaabn")
+
+[resource]
+script = ExtResource("8_acc5x")
+id = &"screen_dis"
+display_name = "Démonteur d'écrans"
+description = "Démonte les écrans : deux plaques de verre et un cuivre."
+scene = ExtResource("7_q7xex")
+size = Vector2i(2, 2)
+recipe = ExtResource("6_hday4")
+input_ports = Array[ExtResource("2_fie1x")]([SubResource("Resource_m3o3y")])
+output_ports = Array[ExtResource("2_fie1x")]([SubResource("Resource_i8uva"), SubResource("Resource_4csj6")])
+sheet = ExtResource("9_15dj1")
+frames = 8
+icon = ExtResource("1_yywio")

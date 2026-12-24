@@ -1,0 +1,243 @@
+"""machines.py : bâtiments, orientés vers la DROITE (+X). t = avancement de l'animation (0..1)."""
+from kit import *
+DEEP = dict(teal="#178f78", purple="#7550b0", amber="#dd9017", orange="#ea7526", dblue="#1b4a78")
+S, C, PI2 = math.sin, math.cos, 2 * math.pi
+
+def base(w, h, col, bh=.3, trim="navy"):
+    """Socle + caisson coloré arrondi, vis dans les coins."""
+    box(0, 0, 0, w - .08, h - .08, .09, mat(trim, .5), .05)
+    box(0, 0, .07, w - .2, h - .2, bh, mat(col, .42), .06)
+    if w * h >= 4:       # grandes machines : plaque en retrait et grilles d'aération
+        box(0, 0, bh + .04, w - .44, h - .44, .045, mat(DEEP[col], .5), .05)
+        for k in range(4): box(-w / 2 + .42 + k * .09, -h / 2 + .36, bh + .08, .04, .2, .015, mat("black", .7), .006)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cyl(sx * (w / 2 - .17), sy * (h / 2 - .17), bh + .065, .026, .02, mat("alu", .3, .6), n=12)
+
+def mouth(x, y, side, out=False):
+    """Bouche d'entrée (cadre sombre + ambre) ou goulotte de sortie (vert) sur le bord d'une case.
+    (x, y) = centre de la case ; side = 'L','R','U','D'."""
+    a = dict(R=0, U=90, L=180, D=270)[side]
+    def f():
+        box(.43, 0, .02, .13, .62, .3, mat("green" if out else "amber", .4), .03)
+        box(.455, 0, .06, .1, .46, .2, mat("black", .8), .01)
+        if out: poly([(.33, -.13), (.33, .13), (.47, 0)], .315, .025, mat("white", .4), .004)
+        else: poly([(.47, -.12), (.47, .12), (.34, 0)], .315, .025, mat("navy", .4), .004)
+    group(new_objs(f), x, y, rz=a)
+
+def one(col, bh=.3):
+    base(1, 1, col, bh); mouth(0, 0, "R", True)
+    for s in "LUD": mouth(0, 0, s)
+
+# --- Machines 1x1 ---------------------------------------------------------------
+def smelter(t):      # Fonderie : canettes -> aluminium
+    one("red", .34)
+    cyl(0, 0, .38, .3, .13, mat("steel", .4, .4)); cyl(0, 0, .43, .25, .085, mat("orange", .4, glow=1.5 + .5 * S(PI2 * t)))
+    for i in range(5):
+        a = i * 1.257 + .3; k = (t + i * .2) % 1; r = .035 + .035 * S(math.pi * k)
+        ball(.15 * C(a), .15 * S(a), .515, r, mat("yellow", .3, glow=1.8), (1, 1, .5), 2)
+    torus(0, 0, .515, .275, .03, mat("dark", .4, .3))
+
+def shredder(t):     # Broyeur : bouteilles -> granulés
+    one("blue", .34); box(0, 0, .38, .64, .6, .13, mat("dblue", .45), .04); box(0, 0, .42, .54, .5, .1, mat("black", .8), .02)
+    for s in (-1, 1):
+        def roll():
+            cyl(0, 0, -.25, .085, .5, mat("steel", .35, .5), n=20)
+            for k in range(6):
+                for q in range(3):
+                    a = PI2 * (k / 6 + q * .055 + s * t / 6)
+                    box(.1 * C(a), .1 * S(a), -.2 + q * .15, .06, .06, .1, mat("yellow", .4), .01, rot=(0, 0, math.degrees(a)))
+        group(new_objs(roll), s * .125, 0, .49, rx=90)
+
+def pulper(t):       # Pulpeur : cartons -> papier
+    one("brown", .32); cyl(0, 0, .36, .31, .15, mat("kraft", .5)); cyl(0, 0, .42, .265, .095, mat("cream", .5))
+    for k in range(4):
+        g = new_objs(lambda: box(.115, 0, .5, .21, .055, .05, mat("dgreen", .4), .015)); group(g, rz=k * 90 + 90 * t)
+    cyl(0, 0, .5, .065, .09, mat("alu", .3, .6)); torus(0, 0, .51, .285, .028, mat("brown", .5))
+    ball(.2 * C(PI2 * t / 4 + .8), .2 * S(PI2 * t / 4 + .8), .515, .025, mat("white", .4), sub=2)
+
+def furnace(t):      # Four verrier : bocaux -> verre
+    one("teal", .34); p = .5 + .5 * S(PI2 * t)
+    box(0, 0, .38, .58, .58, .1, mat("dgreen", .45), .05)
+    ball(0, 0, .46, .245, mat("glass", .12, glow=.35 + .5 * p), (1, 1, .8)); torus(0, 0, .48, .25, .035, mat("alu", .3, .6))
+    for k in range(4):
+        a = PI2 * k / 4 + .785; cyl(.3 * C(a), .3 * S(a), .42, .045, .1 + .06 * S(PI2 * (t + k / 4)), mat("orange", .4, glow=.5))
+
+# --- Machines à ports --------------------------------------------------------------
+def arm(x, y, z, a, L, col, tool="alu"):
+    """Bras articulé vu de dessus : pivot, bras, pince. a en degrés."""
+    def f():
+        cyl(0, 0, 0, .13, .16, mat("navy", .4)); cyl(0, 0, .16, .09, .06, mat("amber", .4))
+        box(L / 2, 0, .15, L, .1, .09, mat(col, .4), .03); cyl(L, 0, .1, .075, .16, mat("navy", .4))
+        for s in (-1, 1): box(L + .1, s * .05, .08, .13, .03, .1, mat(tool, .3, .6), .008)
+    group(new_objs(f), x, y, z, rz=a)
+
+def flask_asm(t):    # Assembleur de gourdes (2x2)
+    base(2, 2, "teal", .3); mouth(-.5, .5, "L"); mouth(-.5, -.5, "L"); mouth(.5, .5, "R", True)
+    cyl(0, 0, .35, .52, .07, mat("dgreen", .4)); torus(0, 0, .42, .5, .03, mat("alu", .3, .6))
+    for k in range(4):
+        a = PI2 * (k / 4 + t / 4); cyl(.32 * C(a), .32 * S(a), .42, .11, .16, mat("green", .35)); cyl(.32 * C(a), .32 * S(a), .58, .07, .06, mat("alu", .3, .6))
+    cyl(0, 0, .42, .1, .3 + .08 * S(PI2 * t), mat("amber", .4)); box(.5, -.55, .37, .5, .34, .12, mat("cream", .5), .04)
+    box(.44, -.55, .485, .24, .2, .015, mat("glass", .2, glow=.4), .01); cyl(.67, -.5, .48, .03, .03, mat("red", .4, glow=.6 if t < .5 else 0)); cyl(.67, -.6, .48, .03, .03, mat("green", .4, glow=.6 if t >= .5 else 0))
+
+def binder(t):       # Relieuse de cahiers (2x2)
+    base(2, 2, "purple", .3); mouth(-.5, .5, "L"); mouth(-.5, -.5, "D"); mouth(.5, .5, "R", True)
+    box(0, .1, .36, 1.2, .8, .05, mat("dark", .5), .03)
+    def roll():
+        cyl(0, 0, -.33, .19, .66, mat("cream", .7)); cyl(0, 0, -.38, .06, .76, mat("steel", .4))
+        for k in range(2): box(.19 * C(PI2 * t + k * math.pi), .19 * S(PI2 * t + k * math.pi), -.33, .02, .06, .66, mat("green", .5), .004, rot=(0, 0, math.degrees(PI2 * t)))
+    group(new_objs(roll), -.34, .1, .56, rx=90)
+    z = .5 + .13 * abs(S(math.pi * t)); box(.3, .1, .41, .42, .54, .06, mat("purple", .5), .02)
+    box(.3, .1, z, .5, .6, .09, mat("alu", .35, .4), .03); cyl(.3, .1, z + .09, .09, .14, mat("amber", .4))
+    for s in (-1, 1): cyl(.3, .1 + s * .37, .36, .05, .42, mat("steel", .35, .5))
+    gear(.45, -.6, .37, .24, .07, mat("amber", .4), 8, 45 * t); gear(.05, -.62, .37, .17, .07, mat("alu", .3, .5), 8, 22 - 45 * t)
+
+def lamp_asm(t):     # Assembleur de lampes (2x2)
+    base(2, 2, "amber", .3); mouth(-.5, .5, "U"); mouth(-.5, -.5, "L"); mouth(.5, -.5, "R", True)
+    p = .5 + .5 * S(PI2 * t); cyl(.02, .02, .36, .42, .1, mat("dark", .4))
+    for k in range(5): torus(.02, .02, .47 + k * .035, .33 - k * .035, .025, mat("copper", .3, .5))
+    ball(.02, .02, .72, .2, mat("yellow", .2, glow=.5 + 1.6 * p))
+    arm(.58, .55, .36, 205 + 22 * S(PI2 * t), .42, "cream"); box(.05, -.62, .37, .62, .2, .1, mat("cream", .5), .03)
+    for k in range(3): cyl(-.12 + k * .17, -.62, .46, .04, .03, mat(["red", "green", "blue"][k], .4, glow=.9 if int(t * 3) == k else 0))
+
+def robot_asm(t):    # Atelier de robots (3x2)
+    base(3, 2, "orange", .3); mouth(-1, .5, "L"); mouth(-1, -.5, "L"); mouth(0, -.5, "D"); mouth(1, .5, "R", True)
+    cyl(0, .08, .36, .5, .08, mat("dark", .4)); torus(0, .08, .44, .48, .03, mat("yellow", .4))
+    def rb():
+        box(0, 0, .2, .3, .22, .16, mat("alu", .3, .3), .04); box(0, 0, .37, .36, .26, .2, mat("blue", .35), .06); box(0, -.133, .42, .26, .02, .1, mat("dark", .2), .02)
+        for s in (-1, 1): ball(s * .06, -.145, .47, .026, mat("#7dfcff", .2, glow=2)); box(s * .2, 0, .2, .06, .1, .16, mat("copper", .3, .4), .02)
+        cyl(0, 0, .57, .012, .08, "steel"); ball(0, 0, .67, .035, mat("red", .3, glow=.8))
+    group(new_objs(rb), 0, .08, .26, rz=12 * S(PI2 * t))
+    arm(-.92, .1, .36, 4 + 20 * S(PI2 * t), .46, "cream"); arm(.86, -.3, .36, 158 + 20 * C(PI2 * t), .46, "cream")
+    gear(.95, -.68, .37, .18, .07, mat("alu", .3, .5), 8, 45 * t)
+
+def saw(x, y, z, r, t, col="alu"):
+    pts = []
+    for i in range(24):
+        a = PI2 * (i / 24 + t / 12); rr = r if i % 2 == 0 else r * .82; pts.append((x + rr * C(a), y + rr * S(a)))
+    poly(pts, z, .03, mat(col, .25, .6), .003); cyl(x, y, z + .03, r * .3, .05, mat("red", .4))
+    for k in range(3): cyl(x + r * .55 * C(PI2 * (k / 3 + t / 3)), y + r * .55 * S(PI2 * (k / 3 + t / 3)), z + .026, r * .1, .008, mat("dark"))
+
+def phone_dis(t):    # Démonteur de téléphones (1x2)
+    base(1, 2, "pink", .3); mouth(0, .5, "L"); mouth(0, .5, "R", True); mouth(0, -.5, "R", True)
+    box(-.02, 0, .36, .5, 1.5, .05, mat("dark", .5), .04); saw(-.02, .4, .5, .25, t); saw(-.02, -.12, .46, .2, 1 - t)
+    box(-.02, -.58, .4, .34, .3, .1, mat("cream", .5), .03); box(-.02, -.56, .5, .22, .14, .012, mat("glass", .2, glow=.5), .01)
+
+def screen_dis(t):   # Démonteur d'écrans (2x2)
+    base(2, 2, "dblue", .3, "black"); mouth(-.5, .5, "L"); mouth(.5, .5, "R", True); mouth(.5, -.5, "R", True)
+    cyl(-.05, 0, .35, .56, .06, mat("dark", .5)); saw(-.05, 0, .46, .4, t); torus(-.05, 0, .41, .54, .03, mat("yellow", .4))
+    arm(-.35, -.66, .36, 45 + 18 * S(PI2 * t), .38, "amber"); box(.42, -.68, .37, .4, .2, .1, mat("cream", .5), .03)
+    for k in range(3): cyl(.3 + k * .12, -.68, .46, .03, .03, mat("red", .4, glow=1 if int(t * 3) == k else 0))
+
+# --- Logistique ----------------------------------------------------------------------
+def splitter(t):     # Séparateur
+    box(0, 0, 0, .98, .98, .1, mat("dark", .5), .03); box(0, 0, .08, .8, .8, .16, mat("green", .42), .07)
+    for a in range(0, 360, 90): group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .14, mat("dgreen", .4), .02), poly([(.24, -.12), (.24, .12), (.38, 0)], .24, .02, mat("white", .4), .004))), rz=a)
+    cyl(0, 0, .22, .22, .05, mat("dgreen", .4))
+    g = new_objs(lambda: (box(0, 0, .27, .34, .07, .05, mat("yellow", .4), .02), box(0, 0, .27, .07, .34, .05, mat("yellow", .4), .02))); group(g, rz=90 * t)
+
+def junction(t):     # Croisement
+    box(0, 0, 0, .98, .98, .08, mat("belt", .6), .01)
+    for a in (0, 90): group(new_objs(lambda: [box(s * .0 + 0, s * .36, .03, 1, .1, .13, mat("amber", .4), .02) for s in (-1, 1)]), rz=a)
+    box(0, 0, .08, .56, .56, .2, mat("steel", .42), .06); box(0, 0, .27, .4, .13, .03, mat("cream", .5), .02); box(0, 0, .275, .13, .4, .03, mat("cream", .5), .02)
+
+def sorter(t):       # Trieur
+    box(0, 0, 0, .98, .98, .1, mat("dark", .5), .03); box(0, 0, .08, .82, .82, .17, mat("purple", .42), .07)
+    def lab(c, a): group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .15, mat(c, .4), .02), poly([(.33, -.11), (.33, .11), (.45, 0)], .25, .02, mat("white", .4), .004))), rz=a)
+    lab("green", 0); lab("steel", 90); lab("steel", 270); group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .15, mat("amber", .4), .02), poly([(.45, -.11), (.45, .11), (.33, 0)], .25, .02, mat("navy", .4), .004))), rz=180)
+    cyl(0, 0, .24, .3, .06, mat("navy", .4)); cyl(0, 0, .29, .25, .02, mat("cream", .5))
+    a = PI2 * t; ball(.275 * C(a), .275 * S(a), .31, .035, mat("#7dfcff", .2, glow=2.5), sub=2)
+
+def dock(t):         # Entrée du niveau (benne de déchets)
+    box(-.06, 0, 0, .84, .92, .1, mat("navy", .5), .04); box(-.1, 0, .08, .74, .8, .34, mat("green", .42), .06)
+    box(-.1, 0, .36, .6, .66, .09, mat("dgreen", .5), .03); box(-.1, 0, .4, .5, .56, .07, mat("black", .8), .02)
+    box(.36, 0, .02, .26, .62, .26, mat("dgreen", .4), .03); box(.41, 0, .05, .2, .46, .18, mat("black", .8), .01)
+    poly([(.29, -.11), (.29, .11), (.42, 0)], .28, .02, mat("white", .4), .004)
+
+def bin_(t):         # Sortie du niveau (caisse d'expédition) : l'objet arrive par la GAUCHE
+    box(.06, 0, 0, .84, .92, .1, mat("navy", .5), .04); box(.1, 0, .08, .74, .8, .34, mat("amber", .42), .06)
+    box(.1, 0, .36, .6, .66, .09, mat("brown", .5), .03); box(.1, 0, .4, .5, .56, .07, mat("black", .8), .02)
+    box(-.36, 0, .02, .26, .62, .26, mat("brown", .4), .03); box(-.41, 0, .05, .2, .46, .18, mat("black", .8), .01)
+    poly([(-.42, -.11), (-.42, .11), (-.29, 0)], .28, .02, mat("white", .4), .004)
+
+# --- Convoyeurs --------------------------------------------------------------------------
+def belt_straight(t, x0=-.85, x1=.85):
+    """Ligne droite, prolongée au-delà de la case : seule la case centrale est rendue,
+    ce qui rend les raccords entre deux convoyeurs invisibles."""
+    L = x1 - x0; m = (x0 + x1) / 2
+    box(m, 0, 0, L, .8, .05, mat("navy", .6), 0); box(m, 0, .05, L, .58, .04, mat("belt", .75), 0)
+    for s in (-1, 1):
+        box(m, s * .36, .03, L, .13, .12, mat("amber", .4), 0); box(m, s * .36, .15, L, .06, .012, mat("yellow", .4), 0)
+        for x in [i * .5 + .25 for i in range(math.floor(x0 * 2) - 1, math.ceil(x1 * 2) + 1)]:
+            if x0 < x < x1: cyl(x, s * .36, .155, .032, .014, mat("navy", .4), n=16); box(x, s * .44, .02, .16, .05, .07, mat("dblue", .4), .012)
+    for k in range(math.ceil(x0 * 4) - 1, math.ceil(x1 * 4) + 1):      # chevrons : période 0,25 case
+        x = k * .25 + .25 * t
+        pts = [(x, -.2), (x + .05, -.2), (x + .15, 0), (x + .05, .2), (x, .2), (x + .1, 0)]
+        if x >= x0 - .001 and x + .15 <= x1 + .001: poly(pts, .089, .006, mat("belt2", .6), 0)
+
+def ring(r0, r1, z, h, m, a0=0, a1=90, n=24, cx=-.5, cy=.5):
+    """Portion d'anneau centrée sur un coin de la case."""
+    A = [math.radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+    return poly([(cx + r1 * C(a), cy + r1 * S(a)) for a in A] + [(cx + r0 * C(a), cy + r0 * S(a)) for a in reversed(A)], z, h, m, 0)
+
+def belt_turn(t):
+    """Virage : entre par la GAUCHE, sort par le HAUT (anneau centré sur le coin haut-gauche)."""
+    k = dict(a0=-90, a1=0)
+    ring(.1, .9, 0, .05, mat("navy", .6), **k); ring(.21, .79, .05, .04, mat("belt", .75), **k)
+    for r0, r1, a, b in ((.075, .205, .11, .17), (.795, .925, .83, .89)):
+        ring(r0, r1, .03, .12, mat("amber", .4), **k); ring(a, b, .15, .012, mat("yellow", .4), **k)
+    for ang in (-67.5, -22.5):
+        a = math.radians(ang); cyl(-.5 + .86 * C(a), .5 + .86 * S(a), .155, .032, .014, mat("navy", .4), n=16)
+        box(-.5 + .94 * C(a), .5 + .94 * S(a), .02, .05, .16, .07, mat("dblue", .4), .012, rot=(0, 0, ang))
+    def pt(s, y):           # s = avancement (0..1 dans la case, prolongé en ligne droite), y = écart latéral
+        if s < 0: return (-.5 + s, y * -1)
+        if s > 1: return (y, .5 + s - 1)
+        a = math.radians(-90 + 90 * s); return (-.5 + (.5 + y) * C(a), .5 + (.5 + y) * S(a))
+    for q in range(-2, 6):
+        s = q * .25 + .25 * t; ys = [-.2 + .05 * i for i in range(9)]
+        front = [pt(s + .15 - .1 * abs(y) / .2, y) for y in ys]; back = [pt(s + .1 - .1 * abs(y) / .2, y) for y in ys]
+        poly(front + back[::-1], .089, .006, mat("belt2", .6), 0)
+    for a, dx, dy in ((0, -.7, 0), (90, 0, .7)):      # prolongements droits
+        def stub():
+            box(0, 0, 0, .4, .8, .05, mat("navy", .6), 0); box(0, 0, .05, .4, .58, .04, mat("belt", .75), 0)
+            for s in (-1, 1): box(0, s * .36, .03, .4, .13, .12, mat("amber", .4), 0); box(0, s * .36, .15, .4, .06, .012, mat("yellow", .4), 0)
+        group(new_objs(stub), dx, dy, rz=a)
+
+# --- Décor ---------------------------------------------------------------------------------
+def floor(v):
+    box(0, 0, -.2, 1, 1, .2, mat("concrete", .9), 0); box(0, 0, -.19, .965, .965, .2, mat(["#a3a59c", "#9da097", "#a8aaa1"][v % 3], .9), .012)
+    if v == 1:
+        for sx in (-1, 1):
+            for sy in (-1, 1): cyl(sx * .4, sy * .4, .01, .022, .006, mat("concrete2", .6), n=12)
+    if v == 2: box(.12, -.1, .008, .3, .02, .003, mat("concrete2", .9), 0, rot=(0, 0, 24)); box(-.12, .16, .008, .16, .02, .003, mat("concrete2", .9), 0, rot=(0, 0, -30))
+def crate(t=0):
+    box(0, 0, 0, .84, .84, .5, mat("brown", .8), .02); box(0, 0, .46, .66, .66, .05, mat("kraft", .8), .005)
+    for s in (-1, 1): box(0, s * .37, .46, .86, .13, .08, mat("#c08650", .8), .012); box(s * .37, 0, .46, .13, .62, .08, mat("#c08650", .8), .012); box(s * .37, -.425, 0, .13, .03, .5, mat("#c08650", .8), .008)
+    box(0, 0, .5, .9, .1, .04, mat("#c08650", .8), .01, rot=(0, 0, 45)); box(0, -.43, .2, .62, .02, .1, mat("#c08650", .8), .008)
+def barrels(t=0):
+    for x, y, c in ((-.2, .2, "blue"), (.22, .16, "red"), (-.02, -.22, "yellow")):
+        cyl(x, y, 0, .2, .52, mat(c, .4)); torus(x, y, .18, .2, .016, mat(c, .4)); torus(x, y, .36, .2, .016, mat(c, .4)); torus(x, y, .52, .18, .02, mat(c, .4)); cyl(x + .08, y + .05, .52, .035, .02, mat("dark", .4))
+def bale(t=0):       # balle de déchets compressés
+    import random; r = random.Random(7); box(0, 0, 0, .78, .78, .44, mat("steel", .6), .05)
+    for i in range(34):
+        x, y = r.uniform(-.32, .32), r.uniform(-.32, .32); box(x, y, .4, r.uniform(.1, .22), r.uniform(.08, .16), .08, mat(r.choice(["red", "blue", "green", "alu", "cream", "yellow", "teal"]), .5), .02, rot=(r.uniform(-12, 12), r.uniform(-12, 12), r.uniform(0, 180)))
+    for i in range(12): box(r.uniform(-.3, .3), -.385, r.uniform(.05, .32), .16, .05, .1, mat(r.choice(["red", "blue", "green", "alu", "cream"]), .5), .02, rot=(0, r.uniform(-30, 30), 0))
+    for x in (-.2, .2): box(x, 0, 0, .045, .84, .52, mat("black", .6), .01)
+def plant(t=0):
+    import random; r = random.Random(2); cyl(0, 0, 0, .2, .3, mat("cream", .6), r2=.27); cyl(0, 0, .28, .22, .03, mat("brown", .9))
+    for i in range(16):
+        a = i * 2.4; d = .06 + .018 * i; ball(d * C(a), d * S(a), .42 + .22 * (1 - i / 16), .13, mat(["green", "dgreen", "#6bcf6f"][i % 3], .6), (1.35, .55, .3), 2).rotation_euler = (0, -.4, a)
+def rbin(col):
+    box(0, 0, 0, .62, .56, .56, mat(col, .45), .07); box(0, .02, .56, .68, .62, .07, mat(col, .4), .03); box(0, -.292, .14, .3, .012, .24, mat("white", .5), .04); box(0, -.1, .6, .34, .1, .045, mat("black", .8), .02)
+def pallet(t=0):
+    for y in (-.36, -.18, 0, .18, .36): box(0, y, .1, .9, .13, .04, mat("kraft", .85), .008)
+    for x in (-.36, 0, .36): box(x, 0, 0, .1, .84, .1, mat("brown", .85), .008)
+    for x, y, c in ((-.2, .15, "kraft"), (.2, .13, "#dcae76"), (0, -.2, "kraft")): box(x, y, .14, .36, .32, .28, mat(c, .85), .012); box(x, y, .42, .06, .32, .006, mat("cream", .6), .001)
+def cone(t=0):
+    box(0, 0, 0, .44, .44, .05, mat("orange", .5), .02); cyl(0, 0, .05, .16, .46, mat("orange", .5), r2=.03); cyl(0, 0, .2, .122, .1, mat("white", .5), r2=.092)
+
+# nom -> (fonction, largeur, hauteur, orientations, images)
+MACHINES = dict(smelter=(smelter, 1, 1, 4, 8), shredder=(shredder, 1, 1, 4, 8), pulper=(pulper, 1, 1, 4, 8), furnace=(furnace, 1, 1, 4, 8),
+    flask_asm=(flask_asm, 2, 2, 4, 8), binder=(binder, 2, 2, 4, 8), lamp_asm=(lamp_asm, 2, 2, 4, 8), robot_asm=(robot_asm, 3, 2, 4, 8),
+    phone_dis=(phone_dis, 1, 2, 4, 8), screen_dis=(screen_dis, 2, 2, 4, 8),
+    splitter=(splitter, 1, 1, 1, 8), junction=(junction, 1, 1, 1, 1), sorter=(sorter, 1, 1, 4, 8), dock=(dock, 1, 1, 4, 1), bin=(bin_, 1, 1, 4, 1))
+PROPS = dict(crate=crate, barrels=barrels, bale=bale, plant=plant, pallet=pallet, cone=cone, bin_blue=lambda: rbin("blue"), bin_yellow=lambda: rbin("yellow"), bin_green=lambda: rbin("green"))

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_46w8y"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_ggaui"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_4q0wp"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_ithyl"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_3psyj"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="6_sllbc"]
+[ext_resource type="Resource" path="res://data/buildings/pulper.tres" id="7_ohs3y"]
+[ext_resource type="Resource" path="res://data/buildings/binder.tres" id="8_h1x1u"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="9_feht2"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="10_xnfwf"]
+[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="11_re13o"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="12_jlie5"]
+[ext_resource type="Resource" path="res://data/items/notebook.tres" id="13_fqjd2"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_y3h0f"]
+
+[sub_resource type="Resource" id="Resource_u23v3"]
+script = ExtResource("9_feht2")
+cell = Vector2i(-1, 2)
+items = Array[ExtResource("10_xnfwf")]([ExtResource("11_re13o"), ExtResource("12_jlie5")])
+counts = Array[int]([8, 4])
+
+[sub_resource type="Resource" id="Resource_hdwsp"]
+script = ExtResource("9_feht2")
+cell = Vector2i(6, 3)
+items = Array[ExtResource("10_xnfwf")]([ExtResource("13_fqjd2")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("14_y3h0f")
+order = 18
+chapter = 4
+display_name = "Papeterie"
+obstacles = Array[Vector2i]([Vector2i(5, 5)])
+inputs = Array[ExtResource("9_feht2")]([SubResource("Resource_u23v3")])
+outputs = Array[ExtResource("9_feht2")]([SubResource("Resource_hdwsp")])
+available_buildings = Array[ExtResource("1_46w8y")]([ExtResource("2_ggaui"), ExtResource("3_4q0wp"), ExtResource("4_ithyl"), ExtResource("5_3psyj"), ExtResource("6_sllbc"), ExtResource("7_ohs3y"), ExtResource("8_h1x1u")])
+three_star_cells = 14
+two_star_cells = 19

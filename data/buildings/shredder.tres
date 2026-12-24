@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/shredder.png" id="1_dfu3w"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_1v80c"]
+[ext_resource type="Resource" path="res://data/recipes/shredder.tres" id="3_fmdsr"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_15846"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_mcqat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/shredder.png" id="6_vxr3e"]
+
+[resource]
+script = ExtResource("5_mcqat")
+id = &"shredder"
+display_name = "Broyeur"
+description = "Broie les bouteilles en granulés."
+scene = ExtResource("4_15846")
+recipe = ExtResource("3_fmdsr")
+sheet = ExtResource("6_vxr3e")
+frames = 8
+icon = ExtResource("1_dfu3w")
