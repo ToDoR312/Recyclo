@@ -6,7 +6,9 @@ extends Node
 ## %APPDATA%\Godot\app_userdata\Recyclo\save.cfg), en quatre sections :
 ##   [stars]    étoiles par niveau         [best]  record de cases par niveau
 ##   [layouts]  construction par niveau    [settings] / [keys]  réglages et touches
-## Un niveau est désigné par son fichier (ex. "level_01").
+## Un niveau est désigné par son fichier (ex. "level_01"), suivi de sa révision si
+## son plan a changé (ex. "level_03_r2") : un ancien score ne compte pas pour un
+## nouveau plan.
 ## ============================================================================
 
 const SAVE_PATH := "user://save.cfg"
@@ -49,7 +51,8 @@ func _ready() -> void:
 ## --- Progression ------------------------------------------------------------------
 
 func level_key(level: LevelData) -> String:
-	return level.resource_path.get_file().get_basename()
+	var key := level.resource_path.get_file().get_basename()
+	return key if level.revision == 1 else "%s_r%d" % [key, level.revision]
 
 ## Étoiles obtenues (0 = niveau jamais réussi).
 func get_stars(level: LevelData) -> int:

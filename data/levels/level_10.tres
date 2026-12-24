@@ -1,53 +1,65 @@
 [gd_resource type="Resource" script_class="LevelData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_88gm3"]
-[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_fknd8"]
-[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_p668c"]
-[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_n028g"]
-[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="5_0glgq"]
-[ext_resource type="Resource" path="res://data/buildings/pulper.tres" id="6_6oowh"]
-[ext_resource type="Resource" path="res://data/buildings/binder.tres" id="7_wfvkb"]
-[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="8_1tpcr"]
-[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="9_uuk4m"]
-[ext_resource type="Resource" path="res://data/items/bottle.tres" id="10_vclyu"]
-[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="11_8ue1m"]
-[ext_resource type="Resource" path="res://data/items/pellets.tres" id="12_ou8ba"]
-[ext_resource type="Resource" path="res://data/items/notebook.tres" id="13_rrsmv"]
-[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_xdddm"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_n028g"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_0glgq"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_6oowh"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_wfvkb"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="5_1tpcr"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="6_uuk4m"]
+[ext_resource type="Resource" path="res://data/buildings/pulper.tres" id="7_vclyu"]
+[ext_resource type="Resource" path="res://data/buildings/flask_asm.tres" id="8_8ue1m"]
+[ext_resource type="Resource" path="res://data/buildings/binder.tres" id="9_ou8ba"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="10_rrsmv"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="11_xdddm"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="12_7lfkl"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="13_28wkg"]
+[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="14_3xycs"]
+[ext_resource type="Resource" path="res://data/items/flask.tres" id="15_phtfc"]
+[ext_resource type="Resource" path="res://data/items/notebook.tres" id="16_21bfg"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="17_fcd5j"]
 
-[sub_resource type="Resource" id="Resource_7lfkl"]
-script = ExtResource("8_1tpcr")
+[sub_resource type="Resource" id="Resource_4xowo"]
+script = ExtResource("10_rrsmv")
+cell = Vector2i(-1, 6)
+items = Array[ExtResource("11_xdddm")]([ExtResource("12_7lfkl")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_niwtl"]
+script = ExtResource("10_rrsmv")
+cell = Vector2i(6, 7)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("11_xdddm")]([ExtResource("13_28wkg")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_cc2bh"]
+script = ExtResource("10_rrsmv")
 cell = Vector2i(-1, 1)
-items = Array[ExtResource("9_uuk4m")]([ExtResource("10_vclyu")])
-counts = Array[int]([9])
-
-[sub_resource type="Resource" id="Resource_28wkg"]
-script = ExtResource("8_1tpcr")
-cell = Vector2i(-1, 4)
-items = Array[ExtResource("9_uuk4m")]([ExtResource("11_8ue1m")])
+items = Array[ExtResource("11_xdddm")]([ExtResource("14_3xycs")])
 counts = Array[int]([6])
 
-[sub_resource type="Resource" id="Resource_3xycs"]
-script = ExtResource("8_1tpcr")
-cell = Vector2i(6, 0)
-items = Array[ExtResource("9_uuk4m")]([ExtResource("12_ou8ba")])
-counts = Array[int]([6])
+[sub_resource type="Resource" id="Resource_11sba"]
+script = ExtResource("10_rrsmv")
+cell = Vector2i(8, 2)
+items = Array[ExtResource("11_xdddm")]([ExtResource("15_phtfc")])
+counts = Array[int]([3])
 
-[sub_resource type="Resource" id="Resource_phtfc"]
-script = ExtResource("8_1tpcr")
-cell = Vector2i(6, 4)
-items = Array[ExtResource("9_uuk4m")]([ExtResource("13_rrsmv")])
+[sub_resource type="Resource" id="Resource_dysmc"]
+script = ExtResource("10_rrsmv")
+cell = Vector2i(2, 7)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("11_xdddm")]([ExtResource("16_21bfg")])
 counts = Array[int]([3])
 
 [resource]
-script = ExtResource("14_xdddm")
+script = ExtResource("17_fcd5j")
 order = 10
+revision = 2
 chapter = 2
-display_name = "Un tiers, deux tiers"
-tip = "Un séparateur à trois sorties envoie un tiers dans chacune. Deux sorties peuvent se rejoindre ensuite."
-obstacles = Array[Vector2i]([Vector2i(2, 2), Vector2i(3, 5)])
-inputs = Array[ExtResource("8_1tpcr")]([SubResource("Resource_7lfkl"), SubResource("Resource_28wkg")])
-outputs = Array[ExtResource("8_1tpcr")]([SubResource("Resource_3xycs"), SubResource("Resource_phtfc")])
-available_buildings = Array[ExtResource("1_88gm3")]([ExtResource("2_fknd8"), ExtResource("3_p668c"), ExtResource("4_n028g"), ExtResource("5_0glgq"), ExtResource("6_6oowh"), ExtResource("7_wfvkb")])
-three_star_cells = 24
-two_star_cells = 29
+display_name = "Rentrée scolaire"
+tip = "Trois déchets, deux commandes. Place d'abord les deux grandes machines."
+grid_size = Vector2i(8, 7)
+inputs = Array[ExtResource("10_rrsmv")]([SubResource("Resource_4xowo"), SubResource("Resource_niwtl"), SubResource("Resource_cc2bh")])
+outputs = Array[ExtResource("10_rrsmv")]([SubResource("Resource_11sba"), SubResource("Resource_dysmc")])
+available_buildings = Array[ExtResource("1_n028g")]([ExtResource("2_0glgq"), ExtResource("3_6oowh"), ExtResource("4_wfvkb"), ExtResource("5_1tpcr"), ExtResource("6_uuk4m"), ExtResource("7_vclyu"), ExtResource("8_8ue1m"), ExtResource("9_ou8ba")])
+three_star_cells = 36
+two_star_cells = 44

@@ -4,7 +4,7 @@ extends Control
 ## WinPanel : écran de réussite. Étoiles une à une, confettis, niveau suivant.
 ## ============================================================================
 
-const CONFETTI: Array[Color] = [UiKit.GREEN, UiKit.AMBER, UiKit.RED, UiKit.BLUE, UiKit.CREAM]
+const CONFETTI: Array[Color] = [UiKit.GREEN, UiKit.AMBER, UiKit.RED, UiKit.BLUE, UiKit.TEXT]
 
 var _shade := ColorRect.new()
 var _panel: PanelContainer = null
@@ -35,12 +35,12 @@ func _show_result(stars: int, cells: int) -> void:
 	_shade.modulate.a = 0.0
 	create_tween().tween_property(_shade, "modulate:a", 1.0, 0.25)
 
-	_panel = UiKit.panel(UiKit.CREAM, 40, 44)
+	_panel = UiKit.panel(UiKit.PANEL, 40, 44)
 	add_child(_panel)
 	var column := UiKit.vbox(18)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	_panel.add_child(column)
-	var title := UiKit.label("Niveau réussi", 60, UiKit.INK, true)
+	var title := UiKit.label("Niveau réussi", 60, UiKit.TEXT, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 
@@ -70,7 +70,7 @@ func _show_result(stars: int, cells: int) -> void:
 	var buttons := UiKit.hbox(18)
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(buttons)
-	var menu := JuicyButton.make("Niveaux", UiKit.INK, 32, "grid")
+	var menu := JuicyButton.make("Niveaux", UiKit.SLOT, 32, "grid")
 	menu.pressed.connect(func() -> void: Transition.go("res://scenes/level_select.tscn"))
 	buttons.add_child(menu)
 	var again := JuicyButton.make("Améliorer", UiKit.BLUE, 32, "undo")

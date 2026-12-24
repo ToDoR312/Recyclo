@@ -14,7 +14,8 @@
 
 [sub_resource type="Resource" id="Resource_qgl00"]
 script = ExtResource("5_cbk50")
-cell = Vector2i(-1, 1)
+cell = Vector2i(2, 5)
+direction = Vector2i(0, -1)
 items = Array[ExtResource("6_tmxp7")]([ExtResource("7_6lfad")])
 counts = Array[int]([8])
 
@@ -26,25 +27,26 @@ counts = Array[int]([5])
 
 [sub_resource type="Resource" id="Resource_iuxu2"]
 script = ExtResource("5_cbk50")
-cell = Vector2i(6, 0)
+cell = Vector2i(5, 3)
 items = Array[ExtResource("6_tmxp7")]([ExtResource("9_c7m3g")])
 counts = Array[int]([4])
 
 [sub_resource type="Resource" id="Resource_o6eby"]
 script = ExtResource("5_cbk50")
-cell = Vector2i(4, 5)
-direction = Vector2i(0, 1)
+cell = Vector2i(5, 1)
 items = Array[ExtResource("6_tmxp7")]([ExtResource("10_0ofsp")])
 counts = Array[int]([5])
 
 [resource]
 script = ExtResource("11_agkup")
 order = 2
+revision = 2
 display_name = "Deux lignes"
 tip = "Deux déchets, deux machines. Il faut 2 canettes pour faire 1 lingot."
-grid_size = Vector2i(6, 5)
+grid_size = Vector2i(5, 5)
+obstacles = Array[Vector2i]([Vector2i(4, 2), Vector2i(4, 4), Vector2i(1, 3), Vector2i(1, 2)])
 inputs = Array[ExtResource("5_cbk50")]([SubResource("Resource_qgl00"), SubResource("Resource_erj6y")])
 outputs = Array[ExtResource("5_cbk50")]([SubResource("Resource_iuxu2"), SubResource("Resource_o6eby")])
 available_buildings = Array[ExtResource("1_cls38")]([ExtResource("2_c3pel"), ExtResource("3_mpxrr"), ExtResource("4_wl3ub")])
-three_star_cells = 14
-two_star_cells = 19
+three_star_cells = 13
+two_star_cells = 16

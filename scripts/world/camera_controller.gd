@@ -12,13 +12,21 @@ var _target_pos := Vector2.ZERO
 var _shake := 0.0
 
 
-## Centre la grille dans la zone libre entre les panneaux de l'interface.
+## Zone de l'écran laissée libre par les panneaux de l'interface, en pixels.
+const FREE_AREA := Rect2(400, 12, 1120, 852)
+
+
+## Cadre la grille et ses entrées/sorties (une case de plus de chaque côté) dans
+## FREE_AREA : rien n'est caché par la barre de construction.
 func fit(grid_size: Vector2i) -> void:
 	var tile := float(GridManager.TILE_SIZE)
 	var view := get_viewport_rect().size
-	_target_zoom = clampf(minf(view.x / ((grid_size.x + 6.0) * tile), view.y / ((grid_size.y + 3.6) * tile)), ZOOM_MIN, 1.15)
-	# Décalage vers le bas : la barre de construction occupe le bas de l'écran.
-	_target_pos = Vector2(grid_size) * tile / 2.0 + Vector2(0, 0.55 * tile)
+	var area := FREE_AREA
+	area.size += view - Vector2(1920, 1080)          # écran plus large ou plus haut que 16/9
+	var content := (Vector2(grid_size) + Vector2(2.2, 2.3)) * tile
+	_target_zoom = clampf(minf(area.size.x / content.x, area.size.y / content.y), ZOOM_MIN, 1.15)
+	# La caméra vise le centre de l'écran : on la décale pour centrer la grille dans la zone.
+	_target_pos = Vector2(grid_size) * tile / 2.0 + (view / 2.0 - area.get_center()) / _target_zoom
 	position = _target_pos
 	zoom = Vector2.ONE * _target_zoom * 0.8      # léger zoom avant à l'ouverture
 

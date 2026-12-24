@@ -16,32 +16,34 @@
 
 [sub_resource type="Resource" id="Resource_rucpi"]
 script = ExtResource("8_aijjo")
-cell = Vector2i(-1, 1)
+cell = Vector2i(4, 5)
+direction = Vector2i(0, -1)
 items = Array[ExtResource("9_gwveb")]([ExtResource("10_0raci")])
 counts = Array[int]([8])
 
 [sub_resource type="Resource" id="Resource_5c164"]
 script = ExtResource("8_aijjo")
-cell = Vector2i(-1, 4)
+cell = Vector2i(-1, 3)
 items = Array[ExtResource("9_gwveb")]([ExtResource("11_dx4el")])
 counts = Array[int]([4])
 
 [sub_resource type="Resource" id="Resource_a4wv4"]
 script = ExtResource("8_aijjo")
-cell = Vector2i(7, 3)
+cell = Vector2i(7, 0)
 items = Array[ExtResource("9_gwveb")]([ExtResource("12_2l01s")])
 counts = Array[int]([4])
 
 [resource]
 script = ExtResource("13_iq4jd")
 order = 15
+revision = 2
 chapter = 3
 display_name = "Robot en kit"
 tip = "L'atelier de robots occupe 3 x 2 cases. Commence par lui."
-grid_size = Vector2i(7, 6)
-obstacles = Array[Vector2i]([Vector2i(6, 0), Vector2i(0, 3)])
+grid_size = Vector2i(7, 5)
+obstacles = Array[Vector2i]([Vector2i(0, 1), Vector2i(2, 2)])
 inputs = Array[ExtResource("8_aijjo")]([SubResource("Resource_rucpi"), SubResource("Resource_5c164")])
 outputs = Array[ExtResource("8_aijjo")]([SubResource("Resource_a4wv4")])
 available_buildings = Array[ExtResource("1_m1tn0")]([ExtResource("2_o4tac"), ExtResource("3_jaoxg"), ExtResource("4_f0pfv"), ExtResource("5_rrl33"), ExtResource("6_tbenp"), ExtResource("7_hi4ou")])
-three_star_cells = 18
-two_star_cells = 24
+three_star_cells = 26
+two_star_cells = 31

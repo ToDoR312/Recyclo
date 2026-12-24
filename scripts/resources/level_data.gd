@@ -8,6 +8,7 @@ extends Resource
 ## ============================================================================
 
 @export var order: int = 1                          ## Numéro du niveau (1 à 20).
+@export var revision: int = 1                       ## À augmenter si le plan du niveau change (repart sans ancien score).
 @export var chapter: int = 1                        ## Chapitre (1 à 4).
 @export var display_name: String
 @export_multiline var tip: String                   ## Conseil affiché par le robot (vide = rien).

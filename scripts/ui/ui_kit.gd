@@ -7,16 +7,20 @@ extends RefCounted
 ## couleur ici la change dans tout le jeu.
 ## ============================================================================
 
-const INK := Color("1f2a3a")          ## Texte et contours.
-const CREAM := Color("fbf4e2")        ## Fond des panneaux.
-const SAND := Color("e6dabd")         ## Fond en retrait.
+# Palette « atelier de recyclage » : panneaux vert sapin, texte clair, accents vifs
+# repris des machines (vert des bennes, ambre des convoyeurs).
+const PANEL := Color("17383a")        ## Fond des panneaux.
+const EDGE := Color("2f7a6b")         ## Liseré des panneaux.
+const RECESS := Color("0f282b")       ## Fond en retrait (recettes, curseurs).
+const SLOT := Color("2f6f68")         ## Cases d'objets et boutons neutres.
+const TEXT := Color("eef8f1")         ## Texte principal.
+const MUTED := Color("9dc6b9")        ## Texte secondaire.
+const INK := Color("1f2a3a")          ## Contours et boutons sombres.
 const GREEN := Color("4fb95b")
 const TEAL := Color("1fa38a")
 const AMBER := Color("f5a623")
 const RED := Color("e2553d")
 const BLUE := Color("3c8ddb")
-const DEEP := Color("1b4a45")         ## Fond des menus.
-const MUTED := Color("6c7683")
 
 const BOLD: Font = preload("res://assets/fonts/fredoka_600.ttf")
 const REGULAR: Font = preload("res://assets/fonts/fredoka_500.ttf")
@@ -28,11 +32,11 @@ static func theme() -> Theme:
 	var t := Theme.new()
 	t.default_font = REGULAR
 	t.default_font_size = 26
-	t.set_color("font_color", "Label", INK)
-	t.set_stylebox("panel", "PanelContainer", box(CREAM))
+	t.set_color("font_color", "Label", TEXT)
+	t.set_stylebox("panel", "PanelContainer", box(PANEL))
 	# Curseurs des réglages.
 	var groove := StyleBoxFlat.new()
-	groove.bg_color = SAND
+	groove.bg_color = RECESS
 	groove.set_corner_radius_all(9)
 	groove.content_margin_top = 9
 	groove.content_margin_bottom = 9
@@ -52,6 +56,9 @@ static func box(color: Color, radius := 26, padding := 24) -> StyleBoxFlat:
 	s.bg_color = color
 	s.set_corner_radius_all(radius)
 	s.set_content_margin_all(padding)
+	if color == PANEL:
+		s.border_color = EDGE
+		s.set_border_width_all(4)
 	s.shadow_color = Color(0.05, 0.12, 0.13, 0.35)
 	s.shadow_size = 10
 	s.shadow_offset = Vector2(0, 6)
@@ -59,13 +66,13 @@ static func box(color: Color, radius := 26, padding := 24) -> StyleBoxFlat:
 	return s
 
 
-static func panel(color := CREAM, radius := 26, padding := 24) -> PanelContainer:
+static func panel(color := PANEL, radius := 26, padding := 24) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", box(color, radius, padding))
 	return p
 
 
-static func label(text: String, size := 26, color := INK, bold := false) -> Label:
+static func label(text: String, size := 26, color := TEXT, bold := false) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)

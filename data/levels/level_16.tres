@@ -17,31 +17,34 @@
 
 [sub_resource type="Resource" id="Resource_ajqe3"]
 script = ExtResource("8_uf51l")
-cell = Vector2i(-1, 2)
+cell = Vector2i(-1, 1)
 items = Array[ExtResource("9_83yl1")]([ExtResource("10_j2hbx"), ExtResource("11_yripp")])
 counts = Array[int]([8, 8])
 
 [sub_resource type="Resource" id="Resource_3rxmg"]
 script = ExtResource("8_uf51l")
-cell = Vector2i(6, 0)
+cell = Vector2i(3, -1)
+direction = Vector2i(0, -1)
 items = Array[ExtResource("9_83yl1")]([ExtResource("12_gbse1")])
 counts = Array[int]([4])
 
 [sub_resource type="Resource" id="Resource_bjw85"]
 script = ExtResource("8_uf51l")
-cell = Vector2i(6, 4)
+cell = Vector2i(5, 4)
 items = Array[ExtResource("9_83yl1")]([ExtResource("13_2k3fe")])
 counts = Array[int]([8])
 
 [resource]
 script = ExtResource("14_s0rke")
 order = 16
+revision = 2
 chapter = 4
 display_name = "Poubelle jaune"
 tip = "Nouveau : cette benne mélange deux déchets. Pose un trieur et clique dessus pour choisir l'objet qui va tout droit."
-grid_size = Vector2i(6, 5)
+grid_size = Vector2i(5, 5)
+obstacles = Array[Vector2i]([Vector2i(4, 2), Vector2i(2, 0), Vector2i(1, 3)])
 inputs = Array[ExtResource("8_uf51l")]([SubResource("Resource_ajqe3")])
 outputs = Array[ExtResource("8_uf51l")]([SubResource("Resource_3rxmg"), SubResource("Resource_bjw85")])
 available_buildings = Array[ExtResource("1_lfre2")]([ExtResource("2_2nb53"), ExtResource("3_5kr6y"), ExtResource("4_n7oce"), ExtResource("5_qxhoj"), ExtResource("6_bm3v2"), ExtResource("7_8t0hb")])
 three_star_cells = 12
-two_star_cells = 16
+two_star_cells = 15

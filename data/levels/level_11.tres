@@ -1,44 +1,63 @@
 [gd_resource type="Resource" script_class="LevelData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_ga4yp"]
-[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_j7276"]
-[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_w6604"]
-[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_ulq8l"]
-[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="5_4gs8i"]
-[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="6_nida2"]
-[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="7_ehboj"]
-[ext_resource type="Resource" path="res://data/items/phone.tres" id="8_d0ick"]
-[ext_resource type="Resource" path="res://data/items/pellets.tres" id="9_3kkl6"]
-[ext_resource type="Resource" path="res://data/items/copper.tres" id="10_doc45"]
-[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="11_ciqco"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_ulq8l"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_4gs8i"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_nida2"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_ehboj"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="5_d0ick"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="6_3kkl6"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="7_doc45"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="8_ciqco"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="9_cvify"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="10_fdht5"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="11_vik2k"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="12_s6u52"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="13_10kqf"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_63g5p"]
 
-[sub_resource type="Resource" id="Resource_cvify"]
-script = ExtResource("6_nida2")
-cell = Vector2i(-1, 2)
-items = Array[ExtResource("7_ehboj")]([ExtResource("8_d0ick")])
+[sub_resource type="Resource" id="Resource_5rdao"]
+script = ExtResource("7_doc45")
+cell = Vector2i(-1, 5)
+items = Array[ExtResource("8_ciqco")]([ExtResource("9_cvify")])
 counts = Array[int]([6])
 
-[sub_resource type="Resource" id="Resource_fdht5"]
-script = ExtResource("6_nida2")
-cell = Vector2i(5, 0)
-items = Array[ExtResource("7_ehboj")]([ExtResource("9_3kkl6")])
+[sub_resource type="Resource" id="Resource_oo7pp"]
+script = ExtResource("7_doc45")
+cell = Vector2i(6, 4)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("8_ciqco")]([ExtResource("10_fdht5")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_jngl1"]
+script = ExtResource("7_doc45")
+cell = Vector2i(1, 6)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("8_ciqco")]([ExtResource("11_vik2k")])
 counts = Array[int]([6])
 
-[sub_resource type="Resource" id="Resource_vik2k"]
-script = ExtResource("6_nida2")
-cell = Vector2i(5, 4)
-items = Array[ExtResource("7_ehboj")]([ExtResource("10_doc45")])
+[sub_resource type="Resource" id="Resource_cal2l"]
+script = ExtResource("7_doc45")
+cell = Vector2i(1, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("8_ciqco")]([ExtResource("12_s6u52")])
 counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_npwc1"]
+script = ExtResource("7_doc45")
+cell = Vector2i(6, 0)
+items = Array[ExtResource("8_ciqco")]([ExtResource("13_10kqf")])
+counts = Array[int]([4])
 
 [resource]
-script = ExtResource("11_ciqco")
+script = ExtResource("14_63g5p")
 order = 11
+revision = 2
 chapter = 3
 display_name = "Vieux portables"
 tip = "Nouveau : le démonteur a deux sorties. Si l'une se bouche, l'autre finit par s'arrêter aussi."
-grid_size = Vector2i(5, 5)
-inputs = Array[ExtResource("6_nida2")]([SubResource("Resource_cvify")])
-outputs = Array[ExtResource("6_nida2")]([SubResource("Resource_fdht5"), SubResource("Resource_vik2k")])
-available_buildings = Array[ExtResource("1_ga4yp")]([ExtResource("2_j7276"), ExtResource("3_w6604"), ExtResource("4_ulq8l"), ExtResource("5_4gs8i")])
-three_star_cells = 13
-two_star_cells = 17
+obstacles = Array[Vector2i]([Vector2i(0, 3), Vector2i(5, 2), Vector2i(0, 1), Vector2i(3, 2), Vector2i(4, 0), Vector2i(0, 2)])
+inputs = Array[ExtResource("7_doc45")]([SubResource("Resource_5rdao"), SubResource("Resource_oo7pp")])
+outputs = Array[ExtResource("7_doc45")]([SubResource("Resource_jngl1"), SubResource("Resource_cal2l"), SubResource("Resource_npwc1")])
+available_buildings = Array[ExtResource("1_ulq8l")]([ExtResource("2_4gs8i"), ExtResource("3_nida2"), ExtResource("4_ehboj"), ExtResource("5_d0ick"), ExtResource("6_3kkl6")])
+three_star_cells = 22
+two_star_cells = 26

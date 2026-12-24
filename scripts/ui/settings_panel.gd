@@ -14,10 +14,10 @@ var _waiting := ""            # Action en attente d'une touche ("" = aucune).
 
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UiKit.box(UiKit.CREAM, 36, 38))
+	add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 36, 38))
 	var column := UiKit.vbox(20)
 	add_child(column)
-	column.add_child(UiKit.label("Réglages", 48, UiKit.INK, true))
+	column.add_child(UiKit.label("Réglages", 48, UiKit.TEXT, true))
 	var pages := UiKit.hbox(60)
 	column.add_child(pages)
 
@@ -39,7 +39,7 @@ func _ready() -> void:
 		var text := UiKit.label(SaveManager.ACTIONS[action].label, 24)
 		text.custom_minimum_size.x = 210
 		keys.add_child(text)
-		var button := JuicyButton.make("", UiKit.SAND, 22)
+		var button := JuicyButton.make("", UiKit.SLOT, 22)
 		button.custom_minimum_size = Vector2(190, 52)
 		button.tilt = 0.0
 		button.pressed.connect(_wait_for.bind(action))
@@ -53,7 +53,7 @@ func _ready() -> void:
 		_stop_waiting()
 		closed.emit())
 	bottom.add_child(back)
-	var defaults := JuicyButton.make("Touches par défaut", UiKit.INK, 24)
+	var defaults := JuicyButton.make("Touches par défaut", UiKit.SLOT, 24)
 	defaults.pressed.connect(func() -> void:
 		SaveManager.reset_keys()
 		_stop_waiting())
@@ -86,7 +86,7 @@ func _add_switch(parent: Control, text: String, setting: String) -> void:
 	var refresh := func() -> void:
 		var on: bool = SaveManager.get_setting(setting)
 		button.text = "Oui" if on else "Non"
-		button.set_color(UiKit.GREEN if on else UiKit.MUTED)
+		button.set_color(UiKit.GREEN if on else UiKit.INK)
 	button.pressed.connect(func() -> void:
 		SaveManager.set_setting(setting, not SaveManager.get_setting(setting))
 		refresh.call())
@@ -119,4 +119,4 @@ func _stop_waiting() -> void:
 	_waiting = ""
 	for action in _key_buttons:
 		_key_buttons[action].text = SaveManager.get_key_name(action)
-		_key_buttons[action].set_color(UiKit.SAND)
+		_key_buttons[action].set_color(UiKit.SLOT)

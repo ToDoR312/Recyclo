@@ -4,7 +4,7 @@ extends HBoxContainer
 ## puis prévient si la chaîne est bloquée. Un clic sur la bulle la ferme.
 
 var _portrait := UiKit.image(preload("res://assets/sprites/items/robot.png"), 130)
-var _panel := UiKit.panel(Color.WHITE, 24, 18)
+var _panel := UiKit.panel(UiKit.PANEL, 24, 18)
 var _text := UiKit.label("", 24)
 
 
@@ -16,7 +16,7 @@ func _ready() -> void:
 	_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 	add_child(_panel)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text.custom_minimum_size.x = 330
+	_text.custom_minimum_size.x = 250
 	_panel.add_child(_text)
 	_panel.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed:

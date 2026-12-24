@@ -17,38 +17,39 @@
 
 [sub_resource type="Resource" id="Resource_60b00"]
 script = ExtResource("8_ajvpq")
-cell = Vector2i(-1, 1)
+cell = Vector2i(-1, 4)
 items = Array[ExtResource("9_lp827")]([ExtResource("10_wecox")])
 counts = Array[int]([16])
 
 [sub_resource type="Resource" id="Resource_ngky0"]
 script = ExtResource("8_ajvpq")
-cell = Vector2i(-1, 3)
+cell = Vector2i(-1, 2)
 items = Array[ExtResource("9_lp827")]([ExtResource("11_g15ss")])
 counts = Array[int]([4])
 
 [sub_resource type="Resource" id="Resource_25c0v"]
 script = ExtResource("8_ajvpq")
-cell = Vector2i(6, 1)
+cell = Vector2i(6, 0)
 items = Array[ExtResource("9_lp827")]([ExtResource("12_krp26")])
 counts = Array[int]([4])
 
 [sub_resource type="Resource" id="Resource_kgw3y"]
 script = ExtResource("8_ajvpq")
-cell = Vector2i(6, 3)
+cell = Vector2i(2, 6)
+direction = Vector2i(0, 1)
 items = Array[ExtResource("9_lp827")]([ExtResource("13_1w1hn")])
 counts = Array[int]([4])
 
 [resource]
 script = ExtResource("14_a0mug")
 order = 8
+revision = 2
 chapter = 2
 display_name = "Double commande"
 tip = "Chaque sortie attend une quantité exacte, et rien n'arrive en trop."
-grid_size = Vector2i(6, 5)
-obstacles = Array[Vector2i]([Vector2i(3, 0)])
+obstacles = Array[Vector2i]([Vector2i(0, 3), Vector2i(5, 3)])
 inputs = Array[ExtResource("8_ajvpq")]([SubResource("Resource_60b00"), SubResource("Resource_ngky0")])
 outputs = Array[ExtResource("8_ajvpq")]([SubResource("Resource_25c0v"), SubResource("Resource_kgw3y")])
 available_buildings = Array[ExtResource("1_yxqh5")]([ExtResource("2_ucp5a"), ExtResource("3_vl6yd"), ExtResource("4_i36i1"), ExtResource("5_nw2ed"), ExtResource("6_bxo2l"), ExtResource("7_ia5l8")])
-three_star_cells = 17
-two_star_cells = 23
+three_star_cells = 22
+two_star_cells = 25

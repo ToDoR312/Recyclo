@@ -2,6 +2,7 @@
 
 Godot 4.7, GDScript, 2D, 1920x1080. Dossier : `C:\Users\rodot\Documents\GodotProjects\recyclo`.
 Projet neuf ; la logique (convoyeurs, ports, grille, sauvegarde) reprend celle du prototype `factory-game`, qui n'est pas modifié.
+**Version 2** (24/12/2026) : voir la section 10 pour les changements.
 Chaque script contient aussi ses propres explications en tête de fichier.
 
 ## 1. Le jeu
@@ -11,7 +12,7 @@ Un niveau = une grille bornée, des **bennes** (entrées, quantité finie), des 
 |---|---|
 | 1 | niveau réussi |
 | 2 | cases occupées <= `two_star_cells` |
-| 3 | cases occupées <= `three_star_cells` (meilleure solution trouvée par le solveur + environ 8 %) |
+| 3 | cases occupées <= `three_star_cells` (voir la section 9) |
 
 | Machine | Taille | Recette | Durée |
 |---|---|---|---|
@@ -84,7 +85,7 @@ Couches d'affichage (`z_index`) : tapis 0, objets 5, machines 10 + ligne du bas 
 | `PortData` | `cell`, `side`, `item` | |
 | `BuildingData` | `id`, `display_name`, `description`, `scene`, `size`, `rotatable`, `recipe`, `speed`, `input_ports`, `output_ports`, `sheet`, `frames`, `icon` | `rotation_steps`, `oriented_size`, `oriented_cell`, `oriented_side`, `footprint`, `draw_sheet` |
 | `LevelTerminal` | `cell`, `direction`, `items`, `counts`, `rate` | `total` |
-| `LevelData` | `order`, `chapter`, `display_name`, `tip`, `grid_size`, `obstacles`, `inputs`, `outputs`, `available_buildings`, `three_star_cells`, `two_star_cells` | `stars_for`, `possible_items` |
+| `LevelData` | `order`, `revision`, `chapter`, `display_name`, `tip`, `grid_size`, `obstacles`, `inputs`, `outputs`, `available_buildings`, `three_star_cells`, `two_star_cells` | `stars_for`, `possible_items` |
 
 ## 5. Bâtiments
 **Building** (base) – attributs `data`, `grid_pos`, `direction`, `grid`, `locked`.
@@ -110,17 +111,40 @@ Couches d'affichage (`z_index`) : tapis 0, objets 5, machines 10 + ligne du bas 
 - **Fx** – `place_dust`, `remove_puff`, `delivery`. **CameraController** – `fit`, `shake`. **WorldDecor** – `build`. **ItemLayer** – appelle `Conveyor.draw_items`.
 
 ## 7. Interface
-- **UiKit** : couleurs, polices, `theme`, `panel`, `label`, `image`, `pop_in`. Changer une couleur ici la change partout.
-- **JuicyButton** : bouton à ressort. `make(texte, couleur, taille, icône)`, `set_color`, `kick(force)`. Réglages du ressort : `STIFFNESS`, `DAMPING`.
-- **GameUI**, **BuildBar**, **BuildingCard**, **SorterPopup**, **RobotBubble**, **WinPanel**, **PauseMenu**, **SettingsPanel**, `main_menu`, `level_select`.
+- **UiKit** : couleurs (`PANEL` fond, `EDGE` liseré, `RECESS` retrait, `SLOT` cases et boutons neutres, `TEXT`, `MUTED`), polices, `theme`, `panel`, `label`, `image`, `pop_in`. Changer une couleur ici la change partout.
+- **JuicyButton** : bouton à ressort. `make(texte, couleur, taille, icône)`, `set_color`, `kick(force)`. Réglages du ressort : `STIFFNESS`, `DAMPING`. Son fond est dessiné par **KeyStyle** (tranche + face).
+- **GameUI**, **BuildBar**, **BuildingCard**, **SorterPopup**, **RobotBubble**, **WinPanel**, **PauseMenu**, **SettingsPanel**, `main_menu`.
+- **level_select** : une page par chapitre. `_go_to(chapitre)` change de page, `_show_page(côté)` la construit et la fait glisser, `_make_card` crée une carte. Navigation : flèches, onglets, touches gauche / droite, molette.
+- **LevelPreview** : plan miniature d'un niveau. `make(level)`.
 
 ## 8. Ajouter du contenu
-- **Niveau** : dupliquer un `.tres` de `data/levels/`, changer `order`. Le menu affiche les chapitres 1 à 4 (`CHAPTERS` dans `level_select.gd`).
+- **Niveau** : dupliquer un `.tres` de `data/levels/`, changer `order`. Si tu modifies le plan d'un niveau existant, augmente `revision` : l'ancien score et l'ancienne construction ne s'appliquent plus. Le menu affiche les chapitres 1 à 4 (`CHAPTERS` dans `level_select.gd`).
 - **Machine** : une recette, une fiche `BuildingData` (scène `machine.tscn`), une planche d'images.
 - **Son** : remplacer le `.wav` du même nom.
 - **Modèle 3D** : `tools/blender/recyclo_modeles.blend` contient tous les modèles. Ils sont générés par `items.py` et `machines.py` ; les rendus viennent de `r_items.py`, `r_machines.py`, `r_world.py`, `r_title.py` (Python avec `bpy`, `pillow`, `numpy`, `opencv-python`). Modifier seulement le `.blend` ne change pas les images du jeu.
 
-## 9. Limites connues
+## 9. Équilibrage
+**Difficulté D** : un programme place les machines au hasard et trace les convoyeurs au plus court. D = -log10(part de tentatives réussies) : D = 2 signifie 1 réussite sur 100. Les plans des niveaux 2 à 20 ont été choisis pour que D augmente dans chaque chapitre.
+
+| Chapitre | D des 5 niveaux |
+|---|---|
+| 1 | 0,2 / 1,6 / 2,6 / 2,8 / 3,2 |
+| 2 | 1,9 / 2,8 / 3,5 / 4,1 / 5,8 |
+| 3 | 2,9 / 3,6 / 4,1 / 4,3 / 4,6 |
+| 4 | 2,8 / 3,8 / 4,5 / 5,0 / plus de 6 |
+
+**Seuil de 3 étoiles** : entre la meilleure solution trouvée et ce qu'atteignent les 15 % de meilleures tentatives au hasard, avec au moins 1 à 3 cases de marge. Chaque niveau a été vérifié avec 8 calculs de solution indépendants, joués avec le vrai code du jeu.
+
+D mesure la recherche d'un tracé, pas la compréhension d'une nouvelle mécanique : c'est une estimation, à corriger avec des retours de joueurs.
+
+## 10. Version 2
+- **Flou / pixels** : le filtre de textures du projet était réglé sur « Nearest Mipmap » (3) au lieu de « Linear Mipmap » (2). Réglage : Projet > Rendering > Textures > Canvas Textures > Default Texture Filter. Les polices sont générées au double de leur taille avec des mipmaps (onglet Import) pour rester nettes quand un bouton grossit.
+- **Objets centrés** : `Conveyor.BELT_LIFT` remonte les objets de 0,065 case, car le tapis est surélevé et vu de biais.
+- **Interface** : fond crème remplacé par un vert sapin.
+- **Sélection des niveaux** : une page par chapitre.
+- **Niveaux 2 à 20** : nouveaux plans (`revision = 2`), nouveaux seuils. « Rentrée scolaire » passe en 10, « Trois clients » (9) remplace « Un tiers, deux tiers ».
+- **Caméra** : `FREE_AREA` cadre la grille entre les panneaux.
+
+## 11. Limites connues
 - Le séparateur ne partage à parts égales que si aucune sortie n'est bouchée. Un objet envoyé en trop vers une caisse pleine reste bloqué sur le tapis.
 - Un trieur sans filtre laisse tout passer.
-- Les seuils de 3 étoiles viennent d'un solveur : l'optimum est prouvé pour les niveaux 1 à 7, 11, 16 et 17. Pour les autres, une meilleure solution peut exister. Le solveur ignore quelques montages (séparateurs collés, par exemple).

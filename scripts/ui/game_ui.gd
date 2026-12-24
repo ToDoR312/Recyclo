@@ -18,11 +18,11 @@ const SPEEDS: Array[int] = [1, 2, 4]
 
 var _root := Control.new()
 var _level: LevelData
-var _title := UiKit.label("", 34, UiKit.INK, true)
+var _title := UiKit.label("", 34, UiKit.TEXT, true)
 var _goals := UiKit.vbox(8)
 var _goal_labels: Array[Label] = []               # Un compteur par sortie, dans l'ordre du niveau.
 var _goal_icons: Array[TextureRect] = []
-var _cells := UiKit.label("0", 44, UiKit.INK, true)
+var _cells := UiKit.label("0", 44, UiKit.TEXT, true)
 var _star_rows: Array[Control] = []
 var _tools := UiKit.hbox(12)
 var _run := JuicyButton.make("Lancer", UiKit.GREEN, 40, "play")
@@ -87,7 +87,7 @@ func _build_cells_panel() -> void:
 		var line := UiKit.hbox(2)
 		for i in stars:
 			line.add_child(UiKit.image(UiKit.star(true), 34))
-		var limit := UiKit.label("", 26, UiKit.INK, true)
+		var limit := UiKit.label("", 26, UiKit.TEXT, true)
 		limit.name = "Limit"
 		limit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		limit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -141,8 +141,8 @@ func _build_bottom() -> void:
 	_help.add_theme_constant_override("outline_size", 8)
 	_dock(_help, Control.PRESET_CENTER_BOTTOM, 10)
 	_dock(_robot, Control.PRESET_BOTTOM_LEFT, 28)
-	_robot.offset_bottom = -130
-	_robot.offset_top = -130
+	_robot.offset_bottom = -214
+	_robot.offset_top = -214
 
 
 func _paint_speeds(buttons: Array[JuicyButton]) -> void:
@@ -162,7 +162,7 @@ func _on_level_loaded(level: LevelData) -> void:
 		var item_name := UiKit.label(terminal.items[0].display_name, 24)
 		item_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(item_name)
-		var count := UiKit.label("0 / %d" % terminal.counts[0], 30, UiKit.INK, true)
+		var count := UiKit.label("0 / %d" % terminal.counts[0], 30, UiKit.TEXT, true)
 		count.custom_minimum_size.x = 90
 		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		line.add_child(count)
@@ -193,7 +193,7 @@ func _on_phase_changed(phase: int) -> void:
 func _on_delivery_changed(output: LevelOutput) -> void:
 	var label := _goal_labels[output.index]
 	label.text = "%d / %d" % [output.delivered, output.required]
-	label.add_theme_color_override("font_color", UiKit.GREEN.darkened(0.2) if output.is_complete() else UiKit.INK)
+	label.add_theme_color_override("font_color", UiKit.GREEN.lightened(0.25) if output.is_complete() else UiKit.TEXT)
 	if output.delivered > 0:
 		var picture := _goal_icons[output.index]
 		picture.pivot_offset = picture.size / 2.0

@@ -19,18 +19,18 @@ func _ready() -> void:
 func open(sorter: Sorter) -> void:
 	close()
 	visible = true
-	_bubble = UiKit.panel(UiKit.CREAM, 24, 18)
+	_bubble = UiKit.panel(UiKit.PANEL, 24, 18)
 	add_child(_bubble)
 	var column := UiKit.vbox(10)
 	_bubble.add_child(column)
-	column.add_child(UiKit.label("Laisser passer tout droit :", 24, UiKit.INK, true))
+	column.add_child(UiKit.label("Laisser passer tout droit :", 24, UiKit.TEXT, true))
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	column.add_child(grid)
 	for item in _level.possible_items():
-		var button := JuicyButton.make("", UiKit.AMBER if item == sorter.filter else UiKit.SAND)
+		var button := JuicyButton.make("", UiKit.AMBER if item == sorter.filter else UiKit.SLOT)
 		button.custom_minimum_size = Vector2(92, 92)
 		button.click_sound = "select"
 		button.pressed.connect(func() -> void:

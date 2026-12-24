@@ -6,7 +6,7 @@ extends CanvasLayer
 ## nœuds d'abord, BuildController peut donc consommer Échap avant lui.
 
 var _center := CenterContainer.new()
-var _menu := UiKit.panel(UiKit.CREAM, 36, 40)
+var _menu := UiKit.panel(UiKit.PANEL, 36, 40)
 var _settings := SettingsPanel.new()
 
 
@@ -29,12 +29,12 @@ func _ready() -> void:
 	var column := UiKit.vbox(18)
 	column.custom_minimum_size.x = 380
 	_menu.add_child(column)
-	var title := UiKit.label("Pause", 56, UiKit.INK, true)
+	var title := UiKit.label("Pause", 56, UiKit.TEXT, true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 	_add_button(column, "Reprendre", UiKit.GREEN, "play", close)
 	_add_button(column, "Réglages", UiKit.BLUE, "gear", _show_settings.bind(true))
-	_add_button(column, "Niveaux", UiKit.INK, "grid", Transition.go.bind("res://scenes/level_select.tscn"))
+	_add_button(column, "Niveaux", UiKit.SLOT, "grid", Transition.go.bind("res://scenes/level_select.tscn"))
 	_add_button(column, "Quitter le jeu", UiKit.RED, "exit", func() -> void: get_tree().quit())
 	_center.add_child(_settings)
 	_settings.closed.connect(_show_settings.bind(false))

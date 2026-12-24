@@ -18,7 +18,7 @@ var _enabled := true
 
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UiKit.box(UiKit.INK, 30, 16))
+	add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 30, 16))
 	add_child(_row)
 	EventBus.level_loaded.connect(_on_level_loaded)
 	EventBus.building_selected.connect(_on_building_selected)
@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _on_level_loaded(level: LevelData) -> void:
 	for data in level.available_buildings:
-		var button := JuicyButton.make("", UiKit.CREAM)
+		var button := JuicyButton.make("", UiKit.SLOT)
 		button.custom_minimum_size = Vector2(SIDE, SIDE)
 		button.click_sound = "select"
 		button.pressed.connect(_on_pressed.bind(data))
@@ -38,7 +38,7 @@ func _on_level_loaded(level: LevelData) -> void:
 		picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
 		picture.offset_bottom = -14
 		button.add_child(picture)
-		var number := UiKit.label(str(_order.size() + 1), 20, UiKit.MUTED, true)
+		var number := UiKit.label(str(_order.size() + 1), 20, UiKit.TEXT, true)
 		number.position = Vector2(11, 4)
 		button.add_child(number)
 		_buttons[data] = button
@@ -68,7 +68,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _on_building_selected(data: BuildingData) -> void:
 	for other in _buttons:
-		_buttons[other].set_color(UiKit.AMBER if other == data else UiKit.CREAM)
+		_buttons[other].set_color(UiKit.AMBER if other == data else UiKit.SLOT)
 	if data != null and _buttons.has(data):
 		_buttons[data].kick(2.0)
 

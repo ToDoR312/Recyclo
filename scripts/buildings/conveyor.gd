@@ -24,6 +24,7 @@ extends Building
 const MAX_ITEMS := 2          ## Objets au maximum sur une case.
 const MIN_SPACING := 0.5      ## Écart minimal entre deux objets (fraction de case).
 const CHEVRON_PERIOD := 0.25  ## Écart entre deux chevrons du tapis (défini dans Blender).
+const BELT_LIFT := 0.065      ## Décalage vers le haut (en cases) : le tapis est surélevé et vu de biais.
 const FRAMES := 8             ## Images par période de chevron.
 
 
@@ -105,7 +106,7 @@ func _draw() -> void:
 func draw_items(canvas: CanvasItem) -> void:
 	var tile := float(GridManager.TILE_SIZE)
 	for slot in _slots:
-		var pos := position + item_offset(slot.progress, slot.side) * tile
+		var pos := position + (item_offset(slot.progress, slot.side) - Vector2(0, BELT_LIFT)) * tile
 		DrawUtils.draw_item(canvas, pos, slot.item, tile * 0.52)
 
 
@@ -167,4 +168,7 @@ static func draw_belt(canvas: CanvasItem, p_data: BuildingData, center: Vector2,
 		row = 8 + [Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT].find(dir)
 	var px := BuildingData.ART_PPC
 	var tile := Vector2.ONE * GridManager.TILE_SIZE
-	canvas.draw_texture_rect_region(p_data.sheet, Rect2(center - tile / 2.0, tile), Rect2(frame * px, row * px, px, px), tint)
+	# On retire 1 pixel au bord de l'image et on déborde un peu de la case : aucune
+	# ligne claire n'apparaît entre deux tapis, même avec le zoom.
+	var region := Rect2(frame * px, row * px, px, px).grow(-1.0)
+	canvas.draw_texture_rect_region(p_data.sheet, Rect2(center - tile / 2.0, tile).grow(0.4), region, tint)

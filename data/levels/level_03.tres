@@ -14,29 +14,32 @@
 
 [sub_resource type="Resource" id="Resource_qbsrf"]
 script = ExtResource("6_oc01v")
-cell = Vector2i(-1, 1)
+cell = Vector2i(-1, 4)
 items = Array[ExtResource("7_gghgy")]([ExtResource("8_adeyp")])
 counts = Array[int]([6])
 
 [sub_resource type="Resource" id="Resource_kq1n8"]
 script = ExtResource("6_oc01v")
-cell = Vector2i(-1, 4)
+cell = Vector2i(2, 6)
+direction = Vector2i(0, -1)
 items = Array[ExtResource("7_gghgy")]([ExtResource("9_km01a")])
 counts = Array[int]([3])
 
 [sub_resource type="Resource" id="Resource_tllml"]
 script = ExtResource("6_oc01v")
-cell = Vector2i(6, 3)
+cell = Vector2i(5, 1)
 items = Array[ExtResource("7_gghgy")]([ExtResource("10_ukf6o")])
 counts = Array[int]([3])
 
 [resource]
 script = ExtResource("11_gwv3r")
 order = 3
+revision = 2
 display_name = "La gourde"
 tip = "L'assembleur a des entrées fixes : regarde les pastilles, et tourne-le avec R si besoin."
+grid_size = Vector2i(5, 6)
 inputs = Array[ExtResource("6_oc01v")]([SubResource("Resource_qbsrf"), SubResource("Resource_kq1n8")])
 outputs = Array[ExtResource("6_oc01v")]([SubResource("Resource_tllml")])
 available_buildings = Array[ExtResource("1_n7jmt")]([ExtResource("2_kt86t"), ExtResource("3_74b62"), ExtResource("4_l2ttr"), ExtResource("5_o4n63")])
-three_star_cells = 12
-two_star_cells = 16
+three_star_cells = 15
+two_star_cells = 18

@@ -74,7 +74,7 @@ func set_color(color: Color) -> void:
 	add_theme_stylebox_override("hover", _key(color.lightened(0.1), false))
 	add_theme_stylebox_override("pressed", _key(color.darkened(0.04), true))
 	add_theme_stylebox_override("hover_pressed", _key(color.lightened(0.05), true))
-	add_theme_stylebox_override("disabled", _key(Color("8d979b"), true))
+	add_theme_stylebox_override("disabled", _key(Color("3a5a58"), true))
 
 
 ## Texte sombre sur fond clair, blanc sinon.
@@ -82,25 +82,9 @@ static func text_color_for(color: Color) -> Color:
 	return UiKit.INK if color.get_luminance() > 0.62 else Color.WHITE
 
 
-# Face de la touche. Enfoncée : le haut descend de DEPTH - 2 pixels, la tranche
-# (bordure basse plus sombre) disparaît presque.
-func _key(color: Color, down: bool) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = color
-	s.border_color = color.darkened(0.32)
-	s.border_width_bottom = 2 if down else DEPTH
-	s.set_corner_radius_all(20)
-	s.anti_aliasing_size = 1.2
-	s.content_margin_left = 24
-	s.content_margin_right = 24
-	s.content_margin_top = 10 + (DEPTH - 2 if down else 0)
-	s.content_margin_bottom = 10 + (2 if down else DEPTH)
-	if down:
-		s.expand_margin_top = -(DEPTH - 2)
-	s.shadow_color = Color(0.05, 0.12, 0.13, 0.3)
-	s.shadow_size = 3 if down else 7
-	s.shadow_offset = Vector2(0, 2 if down else 5)
-	return s
+# Fond de la touche ; `down` = enfoncée (la face descend de DEPTH - 2 pixels).
+func _key(color: Color, down: bool) -> KeyStyle:
+	return KeyStyle.make(color, DEPTH, down)
 
 
 ## Donne une impulsion au ressort (positive = gonfle, négative = écrase).

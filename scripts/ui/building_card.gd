@@ -13,11 +13,11 @@ static func make(p_data: BuildingData) -> BuildingCard:
 
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UiKit.box(UiKit.CREAM, 24, 22))
+	add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 24, 22))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var column := UiKit.vbox(10)
 	add_child(column)
-	column.add_child(UiKit.label(data.display_name, 32, UiKit.INK, true))
+	column.add_child(UiKit.label(data.display_name, 32, UiKit.TEXT, true))
 	var text := UiKit.label(data.description, 22, UiKit.MUTED)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size.x = 420
@@ -29,7 +29,7 @@ func _ready() -> void:
 
 ## Ligne « 2 [papier] + 1 [granulés]  ->  1 [cahier] ».
 static func make_recipe(recipe: RecipeData, icon_size: float) -> Control:
-	var frame := UiKit.panel(UiKit.SAND, 16, 12)
+	var frame := UiKit.panel(UiKit.RECESS, 16, 12)
 	(frame.get_theme_stylebox("panel") as StyleBoxFlat).shadow_size = 0
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var row := UiKit.hbox(8)
@@ -44,8 +44,8 @@ static func make_recipe(recipe: RecipeData, icon_size: float) -> Control:
 static func _add_items(row: HBoxContainer, items: Array[ItemData], counts: Array[int], icon_size: float) -> void:
 	for i in items.size():
 		if i > 0:
-			row.add_child(UiKit.label("+", int(icon_size * 0.5), UiKit.INK, true))
+			row.add_child(UiKit.label("+", int(icon_size * 0.5), UiKit.TEXT, true))
 		if counts[i] > 1:
-			row.add_child(UiKit.label("%d x" % counts[i], int(icon_size * 0.42), UiKit.INK, true))
+			row.add_child(UiKit.label("%d x" % counts[i], int(icon_size * 0.42), UiKit.TEXT, true))
 		var picture := UiKit.image(items[i].icon, icon_size)
 		row.add_child(picture)

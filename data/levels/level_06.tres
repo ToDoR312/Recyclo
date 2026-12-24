@@ -12,13 +12,15 @@
 
 [sub_resource type="Resource" id="Resource_wvbpg"]
 script = ExtResource("5_kak42")
-cell = Vector2i(-1, 2)
+cell = Vector2i(6, 2)
+direction = Vector2i(-1, 0)
 items = Array[ExtResource("6_apwdv")]([ExtResource("7_pxnjv")])
 counts = Array[int]([16])
 
 [sub_resource type="Resource" id="Resource_j2t5j"]
 script = ExtResource("5_kak42")
-cell = Vector2i(6, 0)
+cell = Vector2i(-1, 3)
+direction = Vector2i(-1, 0)
 items = Array[ExtResource("6_apwdv")]([ExtResource("8_0gc82")])
 counts = Array[int]([4])
 
@@ -31,12 +33,14 @@ counts = Array[int]([4])
 [resource]
 script = ExtResource("9_ctan4")
 order = 6
+revision = 2
 chapter = 2
 display_name = "Moitié-moitié"
 tip = "Nouveau : le séparateur partage un flux en parts égales entre ses sorties."
 grid_size = Vector2i(6, 5)
+obstacles = Array[Vector2i]([Vector2i(1, 1), Vector2i(2, 2), Vector2i(0, 2), Vector2i(2, 3), Vector2i(3, 2), Vector2i(3, 3)])
 inputs = Array[ExtResource("5_kak42")]([SubResource("Resource_wvbpg")])
 outputs = Array[ExtResource("5_kak42")]([SubResource("Resource_j2t5j"), SubResource("Resource_6gges")])
 available_buildings = Array[ExtResource("1_sxtdp")]([ExtResource("2_v33gp"), ExtResource("3_mlkka"), ExtResource("4_olwab")])
 three_star_cells = 11
-two_star_cells = 15
+two_star_cells = 13
