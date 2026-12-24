@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/dot.png" id="1"]
+
+[sub_resource type="Curve" id="Curve_1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Sparks" type="CPUParticles2D"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+gravity = Vector2(0, 500)
+texture = ExtResource("1")
+damping_min = 200
+damping_max = 400
+spread = 180
+scale_amount_curve = SubResource("Curve_1")
+amount = 12
+lifetime = 0.6
+initial_velocity_min = 140
+initial_velocity_max = 260
+scale_amount_min = 0.1
+scale_amount_max = 0.28
+color = Color(1, 0.827451, 0.305882, 1)

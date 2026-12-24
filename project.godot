@@ -22,8 +22,8 @@ config/icon="res://icon.png"
 
 EventBus="*res://autoload/event_bus.gd"
 SaveManager="*res://autoload/save_manager.gd"
-Sfx="*res://autoload/sfx.gd"
-Transition="*res://autoload/transition.gd"
+Sfx="*res://autoload/sfx.tscn"
+Transition="*res://autoload/transition.tscn"
 
 [display]
 

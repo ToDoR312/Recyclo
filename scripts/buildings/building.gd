@@ -19,10 +19,19 @@ extends Node2D
 ##   `from_pos` est la case de l'émetteur qui TOUCHE le récepteur.
 ##   La fonction push_item() ci-dessous fait les deux appels d'un coup.
 ##
+## SCÈNES (scenes/buildings/)
+##   Chaque classe a sa scène. Nœuds communs, lus ici :
+##     Body         image fixe (Sprite2D)
+##     MovingPart   pièces mobiles (Sprite2D), seulement si le bâtiment est animé
+##   Les images affichées dans l'éditeur sont un exemple : en jeu, elles viennent de
+##   la fiche du bâtiment (data.sheet et data.anim_path).
+##
 ## AFFICHAGE
 ##   Le nœud est placé au CENTRE de l'empreinte : agrandir `scale` fait donc
 ##   rebondir le bâtiment sur place (voir play_drop, play_bump).
 ## ============================================================================
+
+const ANIM_RAMP := 3.0                        ## Accélération des pièces mobiles (par seconde).
 
 var data: BuildingData                        ## Fiche du bâtiment.
 var grid_pos: Vector2i                        ## Coin haut-gauche de l'empreinte tournée.
@@ -30,7 +39,35 @@ var direction: Vector2i = Vector2i.RIGHT      ## Orientation (sens de sortie).
 var grid: GridManager                         ## Pour trouver les voisins.
 var locked: bool = false                      ## Vrai pour les entrées/sorties : non supprimable.
 
+@onready var _body: Sprite2D = $Body
+@onready var _moving_part: Sprite2D = get_node_or_null("MovingPart")
+
 var _tween: Tween                             # Animation de rebond en cours.
+var _anim := 0.0                              # Position dans la boucle d'animation (0 à 1).
+var _anim_speed := 0.0                        # Vitesse actuelle de l'animation (0 = arrêtée).
+
+
+## Une classe fille qui a sa propre _ready() doit appeler super().
+func _ready() -> void:
+	_show_body()
+
+
+# Affiche l'image fixe correspondant à la fiche et à l'orientation.
+func _show_body() -> void:
+	_body.texture = data.sheet
+	_body.region_rect = data.sheet_region(direction)
+
+
+# Affiche l'image des pièces mobiles correspondant à _anim.
+func _show_moving_part() -> void:
+	_moving_part.texture = data.get_anim_sheet()
+	if _moving_part.texture == null:          # planche encore en chargement
+		return
+	var region := data.anim_region(direction, _anim)
+	var area := data.anim_area(direction)
+	_moving_part.region_rect = region
+	_moving_part.position = area.position * GridManager.TILE_SIZE
+	_moving_part.scale = area.size * GridManager.TILE_SIZE / region.size
 
 
 ## Appelée par GridManager.place(), avant l'ajout à la scène.
@@ -43,7 +80,7 @@ func setup(p_data: BuildingData, p_pos: Vector2i, p_direction: Vector2i, p_grid:
 	z_index = _get_layer()
 
 
-# Les bâtiments hauts passent devant les objets (couche 5) et devant ceux des
+# Les bâtiments hauts passent devant les objets (couche 9) et devant ceux des
 # lignes du dessus : plus la base est basse à l'écran, plus la couche est élevée.
 func _get_layer() -> int:
 	return 10 + grid_pos.y + data.oriented_size(direction).y
@@ -90,6 +127,17 @@ func get_port_side(port: PortData) -> Vector2i:
 	return data.oriented_side(port.side, direction)
 
 
+## Fait avancer l'animation des pièces mobiles. À appeler dans _process : elle suit
+## ainsi la fréquence de l'écran, pas celle de la simulation. La vitesse monte et
+## descend progressivement, comme un moteur : pas de départ ni d'arrêt brusque.
+func advance_anim(delta: float, active: bool) -> void:
+	var target := float(grid.speed) if active and grid.running else 0.0
+	_anim_speed = move_toward(_anim_speed, target, delta * ANIM_RAMP * grid.speed)
+	if _anim_speed > 0.0:
+		_anim = fmod(_anim + delta * _anim_speed / data.anim_time, 1.0)
+		_show_moving_part()
+
+
 ## --- Animations ---------------------------------------------------------------------
 
 ## Pose : le bâtiment tombe, s'écrase, puis reprend sa forme (ressort).
@@ -124,8 +172,3 @@ func _restart_tween() -> void:
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()
-
-
-func _draw() -> void:
-	if data != null and data.sheet != null:
-		data.draw_sheet(self, Vector2.ZERO, direction, 0)

@@ -23,9 +23,12 @@ extends Building
 
 const MAX_ITEMS := 2          ## Objets au maximum sur une case.
 const MIN_SPACING := 0.5      ## Écart minimal entre deux objets (fraction de case).
+const ART_SIZE := Vector2(1.1, 1.3)   ## Taille d'une image, en cases : elle déborde de la case.
+const ART_CENTER := Vector2(0, -0.1)  ## Son centre : les rails, surélevés, dépassent vers le haut.
+const ARC := PI / 4.0         ## Longueur d'un virage, en cases (une ligne droite fait 1).
 const CHEVRON_PERIOD := 0.25  ## Écart entre deux chevrons du tapis (défini dans Blender).
 const BELT_LIFT := 0.065      ## Décalage vers le haut (en cases) : le tapis est surélevé et vu de biais.
-const FRAMES := 8             ## Images par période de chevron.
+const FRAMES := 16            ## Images par période de chevron.
 
 
 ## Un objet posé sur le tapis.
@@ -41,20 +44,22 @@ var _frame := 0               # Image du tapis affichée.
 
 
 func _ready() -> void:
+	super()
 	# Un voisin posé ou retiré peut me transformer en virage.
 	EventBus.building_placed.connect(func(_b: Building) -> void: refresh_shape())
 	EventBus.building_removed.connect(func(_b: Building) -> void: refresh_shape())
 	refresh_shape()
 
 
-# Les tapis sont sous les objets et sous les machines.
+# Les tapis sont sous les objets (9) et les machines (10 et plus). Entre eux, ceux
+# des lignes du bas passent devant : leurs rails recouvrent la coupe du tapis d'au-dessus.
 func _get_layer() -> int:
-	return 0
+	return clampi(grid_pos.y, 0, 8)
 
 
 func refresh_shape() -> void:
 	_turn = get_turn_side(grid, grid_pos, direction)
-	queue_redraw()
+	_show_body()
 
 
 func reset_state() -> void:
@@ -95,11 +100,14 @@ func _process(_delta: float) -> void:
 	var frame := int(fposmod(grid.belt_phase * data.speed / CHEVRON_PERIOD, 1.0) * FRAMES) % FRAMES
 	if frame != _frame:
 		_frame = frame
-		queue_redraw()
+		_show_body()
 
 
-func _draw() -> void:
-	draw_belt(self, data, Vector2.ZERO, direction, _turn, _frame)
+# Le nœud Body montre une image de la planche : une ligne par forme, une colonne par
+# étape du défilement.
+func _show_body() -> void:
+	_body.texture = data.sheet
+	_body.region_rect = belt_region(data, direction, _turn, _frame)
 
 
 ## Dessine mes objets sur `canvas` (appelée par ItemLayer).
@@ -151,24 +159,31 @@ static func _is_fed_from(p_grid: GridManager, cell: Vector2i, side: Vector2i) ->
 
 
 ## Point du quart de cercle reliant le côté `side` à la sortie `dir`.
+## Un virage est plus court qu'une ligne droite : `t` est converti pour que l'objet
+## garde sa vitesse au raccord et ralentisse au milieu, exactement comme les chevrons
+## (même formule que `warp` dans tools/blender/machines.py).
 static func arc_point(t: float, side: Vector2i, dir: Vector2i) -> Vector2:
 	var from := Vector2(side)
 	var to := Vector2(dir)
-	var angle := t * PI / 2.0
+	var length := t - (1.0 - ARC) * (3.0 * t * t - 2.0 * t * t * t)
+	var angle := length / ARC * PI / 2.0
 	return (from + to) * 0.5 + (-to * cos(angle) - from * sin(angle)) * 0.5
 
 
-## Dessine un tapis. Lignes de la planche : 0-3 droites, 4-7 virages venant de
+## Zone de la planche à afficher, en pixels. Lignes de la planche : 0-3 droites, 4-7 virages venant de
 ## la gauche du sens de marche, 8-11 virages venant de la droite.
-static func draw_belt(canvas: CanvasItem, p_data: BuildingData, center: Vector2, dir: Vector2i, turn: Vector2i, frame: int, tint := Color.WHITE) -> void:
+static func belt_region(p_data: BuildingData, dir: Vector2i, turn: Vector2i, frame: int) -> Rect2:
 	var row := p_data.rotation_steps(dir)
 	if turn == Vector2i(dir.y, -dir.x):
 		row = 4 + [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(dir)
 	elif turn != Vector2i.ZERO:
 		row = 8 + [Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT].find(dir)
-	var px := BuildingData.ART_PPC
-	var tile := Vector2.ONE * GridManager.TILE_SIZE
-	# On retire 1 pixel au bord de l'image et on déborde un peu de la case : aucune
-	# ligne claire n'apparaît entre deux tapis, même avec le zoom.
-	var region := Rect2(frame * px, row * px, px, px).grow(-1.0)
-	canvas.draw_texture_rect_region(p_data.sheet, Rect2(center - tile / 2.0, tile).grow(0.4), region, tint)
+	var source := ART_SIZE * BuildingData.ART_PPC
+	return Rect2(Vector2(frame, row) * source, source)
+
+
+## Dessine un tapis immobile : utilisée par le fantôme de pose.
+static func draw_belt(canvas: CanvasItem, p_data: BuildingData, center: Vector2, dir: Vector2i, turn: Vector2i, tint := Color.WHITE) -> void:
+	var world := ART_SIZE * GridManager.TILE_SIZE
+	var middle := center + ART_CENTER * GridManager.TILE_SIZE
+	canvas.draw_texture_rect_region(p_data.sheet, Rect2(middle - world / 2.0, world), belt_region(p_data, dir, turn, 0), tint)

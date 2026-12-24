@@ -3,17 +3,15 @@ extends Control
 ## Plan miniature d'un niveau, dessiné à partir de sa fiche : dalles, obstacles,
 ## entrées (vert) et sorties (ambre) avec l'image de l'objet.
 
-var level: LevelData
-
-
-static func make(p_level: LevelData) -> LevelPreview:
-	var preview := LevelPreview.new()
-	preview.level = p_level
-	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return preview
+var level: LevelData:
+	set(value):
+		level = value
+		queue_redraw()
 
 
 func _draw() -> void:
+	if level == null:
+		return
 	# Une case de marge de chaque côté, pour les entrées et les sorties.
 	var cells := Vector2(level.grid_size) + Vector2(2, 2)
 	var tile := minf(size.x / cells.x, size.y / cells.y)

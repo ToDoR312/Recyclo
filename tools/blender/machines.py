@@ -44,7 +44,7 @@ def shredder(t):     # Broyeur : bouteilles -> granulés
             cyl(0, 0, -.25, .085, .5, mat("steel", .35, .5), n=20)
             for k in range(6):
                 for q in range(3):
-                    a = PI2 * (k / 6 + q * .055 + s * t / 6)
+                    a = PI2 * (k / 6 + q * .055 + s * t / 3)
                     box(.1 * C(a), .1 * S(a), -.2 + q * .15, .06, .06, .1, mat("yellow", .4), .01, rot=(0, 0, math.degrees(a)))
         group(new_objs(roll), s * .125, 0, .49, rx=90)
 
@@ -84,9 +84,9 @@ def binder(t):       # Relieuse de cahiers (2x2)
     box(0, .1, .36, 1.2, .8, .05, mat("dark", .5), .03)
     def roll():
         cyl(0, 0, -.33, .19, .66, mat("cream", .7)); cyl(0, 0, -.38, .06, .76, mat("steel", .4))
-        for k in range(2): box(.19 * C(PI2 * t + k * math.pi), .19 * S(PI2 * t + k * math.pi), -.33, .02, .06, .66, mat("green", .5), .004, rot=(0, 0, math.degrees(PI2 * t)))
+        for k in range(2): box(.19 * C(math.pi * (t + k)), .19 * S(math.pi * (t + k)), -.33, .02, .06, .66, mat("green", .5), .004, rot=(0, 0, 180 * t))
     group(new_objs(roll), -.34, .1, .56, rx=90)
-    z = .5 + .13 * abs(S(math.pi * t)); box(.3, .1, .41, .42, .54, .06, mat("purple", .5), .02)
+    z = .5 + .13 * S(math.pi * t) ** 2; box(.3, .1, .41, .42, .54, .06, mat("purple", .5), .02)
     box(.3, .1, z, .5, .6, .09, mat("alu", .35, .4), .03); cyl(.3, .1, z + .09, .09, .14, mat("amber", .4))
     for s in (-1, 1): cyl(.3, .1 + s * .37, .36, .05, .42, mat("steel", .35, .5))
     gear(.45, -.6, .37, .24, .07, mat("amber", .4), 8, 45 * t); gear(.05, -.62, .37, .17, .07, mat("alu", .3, .5), 8, 22 - 45 * t)
@@ -107,13 +107,13 @@ def robot_asm(t):    # Atelier de robots (3x2)
         for s in (-1, 1): ball(s * .06, -.145, .47, .026, mat("#7dfcff", .2, glow=2)); box(s * .2, 0, .2, .06, .1, .16, mat("copper", .3, .4), .02)
         cyl(0, 0, .57, .012, .08, "steel"); ball(0, 0, .67, .035, mat("red", .3, glow=.8))
     group(new_objs(rb), 0, .08, .26, rz=12 * S(PI2 * t))
-    arm(-.92, .1, .36, 4 + 20 * S(PI2 * t), .46, "cream"); arm(.86, -.3, .36, 158 + 20 * C(PI2 * t), .46, "cream")
+    arm(-.92, .1, .36, 4 + 16 * S(PI2 * t), .46, "cream"); arm(.86, -.3, .36, 158 + 16 * C(PI2 * t), .46, "cream")
     gear(.95, -.68, .37, .18, .07, mat("alu", .3, .5), 8, 45 * t)
 
 def saw(x, y, z, r, t, col="alu"):
     pts = []
     for i in range(24):
-        a = PI2 * (i / 24 + t / 12); rr = r if i % 2 == 0 else r * .82; pts.append((x + rr * C(a), y + rr * S(a)))
+        a = PI2 * (i / 24 + t / 3); rr = r if i % 2 == 0 else r * .82; pts.append((x + rr * C(a), y + rr * S(a)))
     poly(pts, z, .03, mat(col, .25, .6), .003); cyl(x, y, z + .03, r * .3, .05, mat("red", .4))
     for k in range(3): cyl(x + r * .55 * C(PI2 * (k / 3 + t / 3)), y + r * .55 * S(PI2 * (k / 3 + t / 3)), z + .026, r * .1, .008, mat("dark"))
 
@@ -133,11 +133,13 @@ def splitter(t):     # Séparateur
     box(0, 0, 0, .98, .98, .1, mat("dark", .5), .03); box(0, 0, .08, .8, .8, .16, mat("green", .42), .07)
     for a in range(0, 360, 90): group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .14, mat("dgreen", .4), .02), poly([(.24, -.12), (.24, .12), (.38, 0)], .24, .02, mat("white", .4), .004))), rz=a)
     cyl(0, 0, .22, .22, .05, mat("dgreen", .4))
-    g = new_objs(lambda: (box(0, 0, .27, .34, .07, .05, mat("yellow", .4), .02), box(0, 0, .27, .07, .34, .05, mat("yellow", .4), .02))); group(g, rz=90 * t)
+    g = new_objs(lambda: (box(0, 0, .27, .34, .07, .05, mat("yellow", .4), .02), box(0, 0, .27, .07, .34, .05, mat("yellow", .4), .02))); group(g, rz=180 * t)
 
 def junction(t):     # Croisement
     box(0, 0, 0, .98, .98, .08, mat("belt", .6), .01)
-    for a in (0, 90): group(new_objs(lambda: [box(s * .0 + 0, s * .36, .03, 1, .1, .13, mat("amber", .4), .02) for s in (-1, 1)]), rz=a)
+    for a, z in ((0, .145), (90, .1435)):         # mêmes rails que les convoyeurs ; hauteurs décalées : pas de faces confondues
+        for s in (-1, 1): group([sweep(rounded(s * .36, .14, .03, z, .035), 0, 1, lambda L, y: (L - .5, y), ("amber", .4)),
+                                 sweep([(s * .36 - .028, z - .01), (s * .36 + .028, z - .01), (s * .36 + .028, z + .007), (s * .36 - .028, z + .007)], 0, 1, lambda L, y: (L - .5, y), ("yellow", .4))], rz=a)
     box(0, 0, .08, .56, .56, .2, mat("steel", .42), .06); box(0, 0, .27, .4, .13, .03, mat("cream", .5), .02); box(0, 0, .275, .13, .4, .03, mat("cream", .5), .02)
 
 def sorter(t):       # Trieur
@@ -160,47 +162,72 @@ def bin_(t):         # Sortie du niveau (caisse d'expédition) : l'objet arrive 
     poly([(-.42, -.11), (-.42, .11), (-.29, 0)], .28, .02, mat("white", .4), .004)
 
 # --- Convoyeurs --------------------------------------------------------------------------
-def belt_straight(t, x0=-.85, x1=.85):
-    """Ligne droite, prolongée au-delà de la case : seule la case centrale est rendue,
-    ce qui rend les raccords entre deux convoyeurs invisibles."""
-    L = x1 - x0; m = (x0 + x1) / 2
-    box(m, 0, 0, L, .8, .05, mat("navy", .6), 0); box(m, 0, .05, L, .58, .04, mat("belt", .75), 0)
+# Droit et virage sortent de la MÊME fonction (`belt`) : un profil balayé le long d'un
+# chemin. L'éclairage est donc identique de part et d'autre d'un raccord.
+ARC = math.pi / 4                 # longueur réelle du virage (quart de cercle de rayon 0,5)
+
+def path_arc(L, y):
+    """Virage : entre par la GAUCHE, sort par le HAUT ; prolongé en ligne droite aux deux bouts."""
+    if L < 0: return (-.5 + L, y * -1)
+    if L > ARC: return (y, .5 + L - ARC)
+    a = -math.pi / 2 + L / .5; return (-.5 + (.5 + y) * C(a), .5 + (.5 + y) * S(a))
+def warp(s):
+    """Avancement logique (0..1) -> longueur dans le virage. Pente 1 aux deux bouts :
+    les chevrons gardent leur vitesse et leur écart au passage du raccord."""
+    if s < 0: return s
+    if s > 1: return ARC + s - 1
+    return s - (1 - ARC) * (3 * s * s - 2 * s ** 3)
+
+def sweep(profile, L0, L1, path, m, hidden=False):
+    """Balaye un profil fermé [(y, z)...] le long du chemin. hidden : invisible, mais projette ses ombres."""
+    n = max(1, round((L1 - L0) * 60)); k = len(profile); v = []; f = []
+    for i in range(n + 1):
+        L = L0 + (L1 - L0) * i / n
+        for y, z in profile: p = path(L, y); v.append((p[0], p[1], z))
+    for i in range(n):
+        for j in range(k): f.append((i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j))
+    f += [tuple(range(k)), tuple(range(n * k, n * k + k))]
+    import bmesh
+    me = bpy.data.meshes.new("sweep"); me.from_pydata(v, [], f)
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    me.set_sharp_from_angle(angle=math.radians(28)); o = bpy.data.objects.new("sweep", me); bpy.context.collection.objects.link(o)
+    me.materials.append(mat(*m)); me.materials.append(mat(m[0], .9, glow=.75))      # extrémités claires : pas de trait noir au raccord
+    for p in list(me.polygons)[-2:]: p.material_index = 1; p.use_smooth = False
+    o.visible_camera = not hidden; return o
+
+def rounded(y, w, z0, z1, r):
+    """Profil rectangulaire aux deux coins du haut arrondis."""
+    pts = [(y - w / 2, z0), (y + w / 2, z0)]
+    for i in range(5): a = math.pi / 2 * i / 4; pts.append((y + w / 2 - r + r * C(a), z1 - r + r * S(a)))
+    for i in range(5): a = math.pi / 2 * (1 + i / 4); pts.append((y - w / 2 + r + r * C(a), z1 - r + r * S(a)))
+    return pts
+
+def belt(t, turn=False, x0=-.5, length=1.0):
+    """Convoyeur d'une case (ou ligne droite de longueur `length` commençant en x0)."""
+    path = path_arc if turn else (lambda L, y: (L + x0, y)); T = ARC if turn else length; e = .008
+    parts = [([(-.4, 0), (.4, 0), (.4, .05), (-.4, .05)], ("navy", .6)), ([(-.29, .05), (.29, .05), (.29, .09), (-.29, .09)], ("belt", .75))]
     for s in (-1, 1):
-        box(m, s * .36, .03, L, .13, .12, mat("amber", .4), 0); box(m, s * .36, .15, L, .06, .012, mat("yellow", .4), 0)
-        for x in [i * .5 + .25 for i in range(math.floor(x0 * 2) - 1, math.ceil(x1 * 2) + 1)]:
-            if x0 < x < x1: cyl(x, s * .36, .155, .032, .014, mat("navy", .4), n=16); box(x, s * .44, .02, .16, .05, .07, mat("dblue", .4), .012)
-    for k in range(math.ceil(x0 * 4) - 1, math.ceil(x1 * 4) + 1):      # chevrons : période 0,25 case
-        x = k * .25 + .25 * t
-        pts = [(x, -.2), (x + .05, -.2), (x + .15, 0), (x + .05, .2), (x, .2), (x + .1, 0)]
-        if x >= x0 - .001 and x + .15 <= x1 + .001: poly(pts, .089, .006, mat("belt2", .6), 0)
-
-def ring(r0, r1, z, h, m, a0=0, a1=90, n=24, cx=-.5, cy=.5):
-    """Portion d'anneau centrée sur un coin de la case."""
-    A = [math.radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
-    return poly([(cx + r1 * C(a), cy + r1 * S(a)) for a in A] + [(cx + r0 * C(a), cy + r0 * S(a)) for a in reversed(A)], z, h, m, 0)
-
-def belt_turn(t):
-    """Virage : entre par la GAUCHE, sort par le HAUT (anneau centré sur le coin haut-gauche)."""
-    k = dict(a0=-90, a1=0)
-    ring(.1, .9, 0, .05, mat("navy", .6), **k); ring(.21, .79, .05, .04, mat("belt", .75), **k)
-    for r0, r1, a, b in ((.075, .205, .11, .17), (.795, .925, .83, .89)):
-        ring(r0, r1, .03, .12, mat("amber", .4), **k); ring(a, b, .15, .012, mat("yellow", .4), **k)
-    for ang in (-67.5, -22.5):
-        a = math.radians(ang); cyl(-.5 + .86 * C(a), .5 + .86 * S(a), .155, .032, .014, mat("navy", .4), n=16)
-        box(-.5 + .94 * C(a), .5 + .94 * S(a), .02, .05, .16, .07, mat("dblue", .4), .012, rot=(0, 0, ang))
-    def pt(s, y):           # s = avancement (0..1 dans la case, prolongé en ligne droite), y = écart latéral
-        if s < 0: return (-.5 + s, y * -1)
-        if s > 1: return (y, .5 + s - 1)
-        a = math.radians(-90 + 90 * s); return (-.5 + (.5 + y) * C(a), .5 + (.5 + y) * S(a))
-    for q in range(-2, 6):
-        s = q * .25 + .25 * t; ys = [-.2 + .05 * i for i in range(9)]
-        front = [pt(s + .15 - .1 * abs(y) / .2, y) for y in ys]; back = [pt(s + .1 - .1 * abs(y) / .2, y) for y in ys]
-        poly(front + back[::-1], .089, .006, mat("belt2", .6), 0)
-    for a, dx, dy in ((0, -.7, 0), (90, 0, .7)):      # prolongements droits
-        def stub():
-            box(0, 0, 0, .4, .8, .05, mat("navy", .6), 0); box(0, 0, .05, .4, .58, .04, mat("belt", .75), 0)
-            for s in (-1, 1): box(0, s * .36, .03, .4, .13, .12, mat("amber", .4), 0); box(0, s * .36, .15, .4, .06, .012, mat("yellow", .4), 0)
-        group(new_objs(stub), dx, dy, rz=a)
+        parts.append((rounded(s * .36, .14, .03, .145, .035), ("amber", .4)))
+        parts.append(([(s * .36 - .028, .14), (s * .36 + .028, .14), (s * .36 + .028, .152), (s * .36 - .028, .152)], ("yellow", .4)))
+    for prof, m in parts:
+        sweep(prof, -e, T + e, path, m)
+        sweep(prof, -.9, -e, path, m, True); sweep(prof, T + e, T + .9, path, m, True)      # voisins : ombres seulement
+    for k in ((.25, .75) if turn else [(i * .5 + .25) / T for i in range(int(T * 2))]):
+        for s in (-1, 1):
+            if turn and s < 0: continue        # rail intérieur trop court
+            x, y = path(k * T, s * .36); cyl(x, y, .152, .03, .012, mat("navy", .4), n=16)
+            x, y = path(k * T, s * .435); a = math.degrees(k * T / .5) if turn else 0
+            box(x, y, .015, .16, .05, .07, mat("dblue", .4), .015, rot=(0, 0, a))
+    for q in range(-2, math.ceil(4 * (1 if turn else T)) + 2):                     # chevrons : période 0,25 en avancement logique
+        s = q * .25 + .25 * t; L = warp(s) if turn else s; ys = [-.19 + .19 * i / 6 for i in range(13)]
+        front = [(L + .14 - .1 * abs(y) / .19, y) for y in ys]; back = [(L + .085 - .1 * abs(y) / .19, y) for y in ys]
+        cl = lambda P: [path(min(max(l, -e), T + e), y) for l, y in P]
+        if L + .14 <= -e or L - .02 >= T + e: continue
+        # faces plates sans épaisseur : un chevron coupé au bord de la case ne laisse aucun trait
+        A, B = cl(front), cl(back); n = len(A); me = bpy.data.meshes.new("chevron")
+        me.from_pydata([(*p, .0925) for p in B + A], [], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]); me.materials.append(mat("belt2", .6))
+        o = bpy.data.objects.new("chevron", me); bpy.context.collection.objects.link(o)
 
 # --- Décor ---------------------------------------------------------------------------------
 def floor(v):
@@ -240,4 +267,8 @@ MACHINES = dict(smelter=(smelter, 1, 1, 4, 8), shredder=(shredder, 1, 1, 4, 8), 
     flask_asm=(flask_asm, 2, 2, 4, 8), binder=(binder, 2, 2, 4, 8), lamp_asm=(lamp_asm, 2, 2, 4, 8), robot_asm=(robot_asm, 3, 2, 4, 8),
     phone_dis=(phone_dis, 1, 2, 4, 8), screen_dis=(screen_dis, 2, 2, 4, 8),
     splitter=(splitter, 1, 1, 1, 8), junction=(junction, 1, 1, 1, 1), sorter=(sorter, 1, 1, 4, 8), dock=(dock, 1, 1, 4, 1), bin=(bin_, 1, 1, 4, 1))
+# Zone animée de chaque machine : (x, y, largeur, hauteur) au sol, orientation de base.
+ANIM = dict(smelter=(0, 0, .66, .66), shredder=(0, 0, .7, .66), pulper=(0, 0, .66, .66), furnace=(0, 0, .74, .74),
+    flask_asm=(0, 0, 1.12, 1.12), binder=(0, -.12, 1.5, 1.5), lamp_asm=(.1, .05, 1.56, 1.4), robot_asm=(0, -.12, 2.4, 1.4),
+    phone_dis=(0, .1, .6, 1.2), screen_dis=(-.05, -.18, 1.4, 1.3), splitter=(0, 0, .46, .46), sorter=(0, 0, .64, .64))
 PROPS = dict(crate=crate, barrels=barrels, bale=bale, plant=plant, pallet=pallet, cone=cone, bin_blue=lambda: rbin("blue"), bin_yellow=lambda: rbin("yellow"), bin_green=lambda: rbin("green"))

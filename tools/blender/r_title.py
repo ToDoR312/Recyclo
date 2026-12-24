@@ -31,7 +31,7 @@ if 'title' in what:
     for i in range(-9,14):
         for j in range(-5,13): box(i+.0,j,-.06,.965,.965,.07,mat("#5a978c" if (i+j)%2 else "#54908a",.9),.02)
     # chaîne de production décorative
-    def belt(x0,x1,y): put(lambda: M.belt_straight(.3,x0,x1),0,y)
+    def belt(x0,x1,y): put(lambda: M.belt(.3,x0=x0,length=x1-x0),0,y)
     belt(-6,.5,0); put(M.smelter,1,0,0,.25); belt(1.5,3.5,0); put(M.flask_asm,4.5,-.5,0,.1); belt(5.5,10,0)
     belt(-6,2,-3); put(M.robot_asm,3.5,-3.5,0,.4); belt(5,10,-3)
     belt(-6,.5,2.2); put(M.shredder,1,2.2,0,.2); belt(1.5,2.5,2.2); put(M.furnace,3,2.2,0,.2); put(M.sorter,4,2.2,0,.2); belt(4.5,5.9,2.2); put(M.lamp_asm,6.9,2.7,0,.25)

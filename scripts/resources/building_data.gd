@@ -11,9 +11,15 @@ extends Resource
 ##   oriented_* les tournent par quarts de tour horaires (DROITE = 0, BAS = 1,
 ##   GAUCHE = 2, HAUT = 3).
 ##
-## PLANCHE D'IMAGES (`sheet`)
-##   Une ligne par orientation (dans l'ordre ci-dessus), une colonne par image de
-##   l'animation. Chaque image est un carré de max(size) + 0,8 case.
+## IMAGES
+##   `sheet` : une image FIXE par orientation, l'une sous l'autre (carrés de
+##   max(size) + 0,8 case).
+##   `anim_path` : planche de la seule zone qui BOUGE, `anim_frames` images par
+##   orientation. `anim_areas[orientation]` indique où la poser sur l'image fixe
+##   (position = centre par rapport au bâtiment, size = taille, en cases) et
+##   `anim_tops[orientation]` où commencent ses images dans la planche.
+##   Ces planches sont lourdes : c'est un CHEMIN, et non une texture, pour ne charger
+##   que celles du niveau en cours (request_anim / release_anim, voir LevelManager).
 ## ============================================================================
 
 const ART_PPC := 160.0       ## Pixels par case dans les rendus Blender.
@@ -32,8 +38,37 @@ const SHEET_MARGIN := 0.8    ## Marge totale (ombre, hauteur) autour de l'emprei
 
 @export_group("Image")
 @export var sheet: Texture2D
-@export var frames: int = 1
+@export_file("*.webp") var anim_path: String  ## Vide = bâtiment sans animation.
+@export var anim_frames: int = 64             ## Images par boucle.
+@export var anim_columns: int = 8             ## Images par ligne dans la planche.
+@export var anim_tops: Array[int] = []        ## Ligne de départ (pixels) de chaque orientation.
+@export var anim_areas: Array[Rect2] = []     ## Une zone par orientation.
+@export var anim_time: float = 1.0            ## Durée d'une boucle, en secondes.
 @export var icon: Texture2D                   ## Image du bouton de construction.
+
+var _anim_sheet: Texture2D = null             # Planche chargée (null = pas encore).
+var _anim_requested := false
+
+
+## Lance le chargement de la planche en arrière-plan, sans figer le jeu.
+func request_anim() -> void:
+	if anim_path != "" and not _anim_requested:
+		_anim_requested = true
+		ResourceLoader.load_threaded_request(anim_path)
+
+
+## Libère la mémoire de la planche (en quittant un niveau).
+func release_anim() -> void:
+	get_anim_sheet()          # termine un chargement éventuellement prêt
+	_anim_sheet = null
+	_anim_requested = false
+
+
+## La planche si elle est prête, null sinon (seule l'image fixe est alors visible).
+func get_anim_sheet() -> Texture2D:
+	if _anim_sheet == null and _anim_requested and ResourceLoader.load_threaded_get_status(anim_path) == ResourceLoader.THREAD_LOAD_LOADED:
+		_anim_sheet = ResourceLoader.load_threaded_get(anim_path)
+	return _anim_sheet
 
 
 ## Nombre de quarts de tour horaires pour une direction.
@@ -76,10 +111,30 @@ func footprint(origin: Vector2i, direction: Vector2i) -> Array[Vector2i]:
 	return result
 
 
-## Dessine une image de la planche, centrée sur `center` (centre de l'empreinte).
-func draw_sheet(canvas: CanvasItem, center: Vector2, direction: Vector2i, frame: int, tint := Color.WHITE) -> void:
-	var cells := maxi(size.x, size.y) + SHEET_MARGIN
-	var px := cells * ART_PPC
-	var region := Rect2(frame * px, rotation_steps(direction) * px, px, px)
-	var world := Vector2.ONE * cells * GridManager.TILE_SIZE
-	canvas.draw_texture_rect_region(sheet, Rect2(center - world / 2.0, world), region, tint)
+## Zone de l'image fixe (`sheet`) pour une orientation, en pixels.
+func sheet_region(direction: Vector2i) -> Rect2:
+	var px := (maxi(size.x, size.y) + SHEET_MARGIN) * ART_PPC
+	return Rect2(0, rotation_steps(direction) * px, px, px)
+
+
+## Zone de la planche animée à l'avancement `phase` (de 0 à 1), en pixels.
+## UNE seule image nette à la fois : un fondu entre deux images ferait apparaître
+## les pièces en double, comme un flou de mouvement.
+func anim_region(direction: Vector2i, phase: float) -> Rect2:
+	var steps := rotation_steps(direction)
+	var frame := int(phase * anim_frames) % anim_frames
+	var pixels := (anim_areas[steps].size * ART_PPC).round()
+	@warning_ignore("integer_division")
+	return Rect2(Vector2(frame % anim_columns, frame / anim_columns) * pixels + Vector2(0, anim_tops[steps]), pixels)
+
+
+## Place de cette zone sur le bâtiment, en cases (position = centre).
+func anim_area(direction: Vector2i) -> Rect2:
+	return anim_areas[rotation_steps(direction)]
+
+
+## Dessine l'image fixe, centrée sur `center` : utilisée par le fantôme de pose.
+func draw_sheet(canvas: CanvasItem, center: Vector2, direction: Vector2i, tint := Color.WHITE) -> void:
+	var source := sheet_region(direction)
+	var world := source.size * GridManager.TILE_SIZE / ART_PPC
+	canvas.draw_texture_rect_region(sheet, Rect2(center - world / 2.0, world), source, tint)

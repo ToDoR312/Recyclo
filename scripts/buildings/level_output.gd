@@ -16,11 +16,15 @@ var item: ItemData
 var required := 0
 var delivered := 0
 
+@onready var _counter: Counter = $Counter
+
 
 func configure(terminal: LevelTerminal) -> void:
 	item = terminal.items[0]
 	required = terminal.counts[0]
-	queue_redraw()
+	_counter.position += Vector2(direction) * GridManager.TILE_SIZE * 0.1
+	_counter.set_item(item)
+	_show_count()
 
 
 func is_complete() -> bool:
@@ -29,7 +33,7 @@ func is_complete() -> bool:
 
 func reset_state() -> void:
 	delivered = 0
-	queue_redraw()
+	_show_count()
 	progress_changed.emit(self)
 
 
@@ -40,14 +44,9 @@ func can_accept(new_item: ItemData, _from_pos: Vector2i) -> bool:
 func accept(_new_item: ItemData, _from_pos: Vector2i) -> void:
 	delivered += 1
 	play_bump(0.14)
-	queue_redraw()
+	_show_count()
 	progress_changed.emit(self)
 
 
-func _draw() -> void:
-	super._draw()
-	if item == null:
-		return
-	var tile := float(GridManager.TILE_SIZE)
-	var text := "%d/%d" % [delivered, required]
-	DrawUtils.draw_counter(self, Vector2(direction) * tile * 0.1 + Vector2(0, -tile * 0.2), item, text, tile, is_complete())
+func _show_count() -> void:
+	_counter.set_text("%d/%d" % [delivered, required], is_complete())

@@ -11,21 +11,36 @@ extends Building
 ## ============================================================================
 
 const TRANSIT := 0.2
+const LINGER := 1.2           ## L'animation continue ce temps après le dernier objet.
 
 var filter: ItemData = null:
 	set(value):
 		filter = value
-		queue_redraw()
+		if is_node_ready():
+			_show_filter()
+
+@onready var _filter_icon: Sprite2D = $FilterIcon
 
 var _item: ItemData = null
 var _timer := 0.0
-var _anim := 0.0
+var _busy := 0.0              # Temps restant avant que l'animation s'arrête.
+
+
+func _ready() -> void:
+	super()
+	_show_filter()
+
+
+# L'objet filtré est affiché sur le disque blanc.
+func _show_filter() -> void:
+	_filter_icon.visible = filter != null
+	if filter != null:
+		_filter_icon.texture = filter.icon
 
 
 func reset_state() -> void:
 	_item = null
 	_timer = 0.0
-	queue_redraw()
 
 
 func can_accept(_new_item: ItemData, from_pos: Vector2i) -> bool:
@@ -35,14 +50,13 @@ func can_accept(_new_item: ItemData, from_pos: Vector2i) -> bool:
 func accept(item: ItemData, _from_pos: Vector2i) -> void:
 	_item = item
 	_timer = TRANSIT
+	_busy = LINGER
 
 
 func tick(delta: float) -> void:
 	if _item == null:
 		return
 	_timer -= delta
-	_anim = fmod(_anim + delta / 0.5, 1.0)
-	queue_redraw()
 	if _timer > 0.0:
 		return
 	if filter == null or _item == filter:
@@ -54,7 +68,6 @@ func tick(delta: float) -> void:
 		_item = null
 
 
-func _draw() -> void:
-	data.draw_sheet(self, Vector2.ZERO, direction, int(_anim * data.frames) % data.frames)
-	if filter != null:       # l'objet filtré est affiché sur le disque blanc
-		DrawUtils.draw_item(self, Vector2(0, -GridManager.TILE_SIZE * 0.155), filter, GridManager.TILE_SIZE * 0.42)
+func _process(delta: float) -> void:
+	_busy = maxf(_busy - delta * grid.speed, 0.0)
+	advance_anim(delta, _busy > 0.0)

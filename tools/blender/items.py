@@ -1,80 +1,85 @@
-"""items.py : les 15 objets transportés (déchets, matières, produits)."""
+"""items.py : les 15 objets transportés (déchets, matières, produits).
+
+Même style que les machines : volumes simples, gros arrondis, couleurs franches et mates.
+Pas de contour : la lisibilité vient des arêtes claires et de l'ombre portée au sol.
+"""
 from kit import *
+
+def ingot(x, y, z, rz, col="#93a9be"):
+    """Lingot trapu aux arêtes très arrondies, empreinte en creux sur le dessus."""
+    o = box(0, 0, 0, .62, .3, .2, mat(col, .38), .035)
+    for v in o.data.vertices:
+        if v.co.z > 0: v.co.x *= .82; v.co.y *= .72
+    t = box(0, 0, .192, .3, .1, .014, mat("#64798f", .5), .03); group([o, t], x, y, z, rz=rz)
 
 def can():
     def f():
-        cyl(0,0,0,.2,.56,mat("red",.3,.3)); cyl(0,0,.56,.2,.05,mat("alu",.25,.9),r2=.15); cyl(0,0,-.04,.15,.05,mat("alu",.25,.9),r2=.2)
-        cyl(0,0,.22,.204,.13,mat("cream",.4)); torus(0,0,.61,.14,.018,mat("alu",.25,.9)); box(.03,0,.61,.12,.06,.02,"steel",.005)
-    group(new_objs(f),0,-.12,.2,rz=28,rx=-62)
+        cyl(0,0,0,.215,.54,mat("red",.4),bev=.05); cyl(0,0,.53,.17,.035,mat("#d5e0ea",.35),bev=.012); cyl(0,0,-.025,.17,.04,mat("#d5e0ea",.35))
+        cyl(0,0,.17,.219,.17,mat("cream",.5),bev=.006); box(.02,0,.56,.13,.07,.018,mat("#8fa6bd",.4),.008)
+    group(new_objs(f),0,-.14,.215,rz=24,rx=-68)
 def bottle():
     def f():
-        cyl(0,0,0,.18,.42,mat("#4fb4ee",.15)); cyl(0,0,.42,.18,.16,mat("#4fb4ee",.15),r2=.07); cyl(0,0,.58,.08,.09,mat("white",.4))
-        cyl(0,0,.13,.184,.17,mat("dblue",.4)); cyl(0,0,.19,.187,.05,mat("yellow",.4)); torus(0,0,.06,.18,.015,mat("#2f8fcb",.2))
-    group(new_objs(f),.02,-.17,.2,rz=-30,rx=-64)
+        cyl(0,0,0,.19,.4,mat("#4fb4ee",.3),bev=.05); cyl(0,0,.39,.185,.15,mat("#7cc9f5",.3),r2=.08); cyl(0,0,.53,.095,.1,mat("cream",.5),bev=.02)
+        cyl(0,0,.1,.196,.18,mat("blue",.45),bev=.006); cyl(0,0,.165,.2,.05,mat("yellow",.45),bev=.004)
+    group(new_objs(f),.02,-.19,.2,rz=-26,rx=-68)
 def cardboard():
-    box(0,0,0,.62,.5,.36,mat("kraft",.85),.015); box(0,0,.36,.1,.5,.008,mat("cream",.6),.002); box(0,-.253,.2,.1,.006,.16,mat("cream",.6),.001)
-    box(-.17,.02,.37,.26,.46,.02,mat("#dcae76",.85),.004,rot=(0,-9,0)); box(.17,.02,.37,.26,.46,.02,mat("#dcae76",.85),.004,rot=(0,12,0))
-    box(.2,-.254,.05,.12,.006,.1,mat("brown",.8),.001)
+    box(0,0,0,.64,.54,.4,mat("kraft",.75),.035); box(0,0,.392,.13,.55,.014,mat("cream",.6),.004); box(0,-.27,.24,.13,.014,.16,mat("cream",.6),.004)
+    box(.19,-.272,.07,.13,.012,.1,mat("brown",.7),.004)
 def jar():
-    cyl(0,0,0,.25,.42,mat("#7fd8b4",.08)); cyl(0,0,.42,.25,.05,mat("#7fd8b4",.08),r2=.19); cyl(0,0,.47,.215,.1,mat("yellow",.35,.4))
-    box(0,-.235,.1,.26,.05,.2,mat("cream",.7),.02); cyl(0,0,.572,.16,.01,mat("amber",.4,.4)); box(-.15,-.19,.1,.03,.06,.28,mat("white",.2),.01)
+    cyl(0,0,0,.26,.4,mat("#7fd8c0",.25),bev=.06); cyl(0,0,.38,.2,.06,mat("#a9ecdb",.3)); cyl(0,0,.42,.235,.11,mat("amber",.4),bev=.03)
+    cyl(0,0,.1,.264,.17,mat("cream",.6),bev=.006); cyl(0,0,.525,.15,.012,mat("yellow",.45))
 def phone():
     def f():
-        box(0,0,0,.42,.7,.09,mat("dark",.35),.05); box(0,.04,.09,.34,.5,.012,mat("#6fd3e8",.15),.02); cyl(0,-.28,.09,.04,.012,mat("steel",.3))
-        for a,b,c,d in ((-.1,.2,.02,-.02),(.02,-.02,.14,-.12),(.02,-.02,-.06,-.16),(.02,-.02,.13,.1)):
-            L=math.hypot(c-a,d-b); box((a+c)/2,(b+d)/2,.1,L,.014,.006,mat("white",.4),.001,rot=(0,0,math.degrees(math.atan2(d-b,c-a))))
-    group(new_objs(f),0,0,.05,rz=-18,rx=12)
+        box(0,0,0,.44,.72,.1,mat("#54698a",.4),.05); box(0,.035,.095,.35,.5,.014,mat("#7fe3f0",.25,glow=.15),.03); cyl(0,-.29,.095,.045,.014,mat("#c4d3e2",.4))
+        L=[(-.1,.2),(.0,.05),(-.06,-.05),(.09,-.17)]
+        for (a,b),(c,d) in zip(L,L[1:]): box((a+c)/2,(b+d)/2,.105,math.hypot(c-a,d-b)+.01,.022,.008,mat("white",.5),.003,rot=(0,0,math.degrees(math.atan2(d-b,c-a))))
+    group(new_objs(f),0,0,.04,rz=-16,rx=10)
 def screen():
-    box(0,.06,0,.36,.24,.04,mat("dark"),.02); box(0,.08,.04,.1,.08,.12,mat("dark"),.01)
+    box(0,.08,0,.38,.26,.05,mat("#54698a",.45),.025); box(0,.1,.04,.12,.09,.12,mat("#54698a",.45),.015)
     def f():
-        box(0,0,0,.74,.08,.5,mat("#4a5668",.4),.035); box(0,-.045,.06,.64,.012,.38,mat("#58c6a4",.15),.015)
-        box(-.1,-.054,.26,.3,.008,.016,mat("white"),.002,rot=(0,25,0)); box(.07,-.054,.17,.22,.008,.016,mat("white"),.002,rot=(0,-50,0))
-    group(new_objs(f),0,-.02,.12,rx=-24)
-def alu():
-    def ing(x,y,z,r):
-        o=poly([(-.27,-.13),(.27,-.13),(.27,.13),(-.27,.13)],0,.17,mat("alu",.28,.55),.02)
-        for v in o.data.vertices:
-            if v.co.z>.1: v.co.x*=.8; v.co.y*=.68
-        t=box(0,0,.165,.26,.08,.012,mat("#9fb0bd",.3,.5),.01); group([o,t],x,y,z,rz=r)
-    ing(-.02,-.17,0,4); ing(.02,.14,0,-5); ing(0,0,.175,10)
+        box(0,0,0,.76,.11,.52,mat("#6b83a6",.42),.05); box(0,-.055,.075,.62,.02,.37,mat("teal",.3,glow=.12),.03)
+        for x,z,l,a in ((-.12,.28,.24,28),(.07,.2,.22,-48)): box(x,-.068,z,l,.01,.026,mat("white",.5),.004,rot=(0,a,0))
+    group(new_objs(f),0,-.02,.12,rx=-26)
+def alu(): ingot(-.0,-.17,0,3); ingot(.0,.17,0,-3); ingot(0,0,.2,6,"#a6bacd")
 def pellets():
-    import random; r=random.Random(4)
-    cyl(0,0,0,.33,.06,mat("#2c6fb3",.4),r2=.36)
-    for i in range(70):
-        a=r.random()*6.28; d=.31*math.sqrt(r.random()); z=.08+(.31-d)*.75*(1 if i%2 else r.random()**.4)
-        ball(d*math.cos(a),d*math.sin(a),z,.062,mat(["blue","#5fb0f0","#2f79c4","#9fd4ff"][i%4],.3),sub=2)
+    """Bac arrondi rempli de grosses billes."""
+    box(0,0,0,.66,.56,.24,mat("dblue",.45),.06); box(0,0,.17,.7,.6,.09,mat("blue",.42),.04); box(0,0,.2,.56,.46,.07,mat("#1c4670",.7),.03)
+    P=[(-.19,.12),(0,.14),(.19,.12),(-.2,-.05),(-.01,-.04),(.18,-.05),(-.11,-.14),(.1,-.14)]
+    for i,(x,y) in enumerate(P): ball(x,y,.28+(.02 if i in(1,4) else 0),.105,mat(["#6cc0f7","#a5dcff","#4da6ea"][i%3],.35))
+    ball(.08,.05,.36,.1,mat("#a5dcff",.35)); ball(-.1,.04,.35,.1,mat("#6cc0f7",.35))
 def paper():
-    for i in range(6): box(.006*(i%3),.008*((i*2)%3),i*.045,.54,.66,.04,mat("cream" if i%2 else "#fffaf0",.8),.006,rot=(0,0,(i*7)%5-2))
-    box(0,0,.02,.12,.68,.262,mat("green",.6),.006)
+    for i in range(3): box(.012*(i%2),.01*((i*2)%3),i*.1,.54,.66,.094,mat(["#efe3c4","#fff8e6","#f6ecd2"][i],.7),.03,rot=(0,0,(i*5)%4-1.5))
+    box(0,0,.01,.14,.69,.3,mat("green",.5),.03)
 def glass():
-    for i in range(3): box(-.02+i*.03,.12-i*.11,.02+i*.02,.6,.05,.46,mat(["#5cc9c1","#79dcd4","#a5efe8"][i],.06),.02,rot=(-28,0,0))
-    box(0,-.04,0,.68,.34,.06,mat("brown",.7),.015); box(-.12,-.21,.2,.05,.01,.2,mat("white",.1),.003,rot=(-28,25,0))
+    for i in range(3): box(0,.14-i*.13,.05+i*.015,.62,.07,.46,mat(["#4bbdb4","#74d9cf","#a8f0e8"][i],.2),.035,rot=(-26,0,0))
+    box(0,-.02,0,.72,.42,.09,mat("kraft",.65),.035); box(0,-.23,.03,.72,.06,.12,mat("brown",.6),.025)
 def copper():
     def f():
-        cyl(0,0,0,.31,.05,mat("dark",.5)); cyl(0,0,.33,.31,.05,mat("dark",.5)); cyl(0,0,.38,.09,.02,mat("steel",.4))
-        for i in range(6): torus(0,0,.082+i*.046,.235,.03,mat("copper",.28,.55))
-    group(new_objs(f),0,.02,.28,rz=20,rx=-58)
+        for z in (0,.34): cyl(0,0,z,.32,.07,mat("cream",.5),bev=.025)
+        cyl(0,0,.05,.2,.3,mat("copper",.4)); cyl(0,0,.405,.1,.015,mat("navy",.5))
+        for i in range(4): torus(0,0,.105+i*.066,.225,.042,mat("copper",.35,.25))
+    group(new_objs(f),0,.02,.3,rz=20,rx=-58)
 def flask():
     def f():
-        cyl(0,0,0,.19,.5,mat("teal",.3,.2)); cyl(0,0,.5,.19,.1,mat("teal",.3,.2),r2=.13); cyl(0,0,.6,.14,.12,mat("alu",.25,.6)); cyl(0,0,-.03,.17,.05,mat("alu",.25,.6))
-        torus(0,0,.74,.07,.02,mat("dark"),rot=(90,0,0)); cyl(0,0,.2,.194,.03,mat("cream",.4)); cyl(0,0,.26,.194,.05,mat("yellow",.4))
-    group(new_objs(f),0,-.2,.14,rz=16,rx=-42)
+        cyl(0,0,0,.2,.5,mat("teal",.38),bev=.05); cyl(0,0,.48,.195,.1,mat("teal",.38),r2=.14); cyl(0,0,.57,.15,.13,mat("#d5e0ea",.35),bev=.03)
+        torus(0,0,.73,.075,.026,mat("amber",.4),rot=(90,0,0)); cyl(0,0,.17,.206,.1,mat("yellow",.45),bev=.006)
+    group(new_objs(f),0,-.2,.16,rz=18,rx=-48)
 def notebook():
     def f():
-        box(0,0,0,.5,.64,.03,mat("purple",.5),.02); box(.01,0,.03,.47,.6,.09,mat("cream",.8),.006); box(0,0,.12,.5,.64,.03,mat("purple",.5),.02)
-        box(.04,.12,.15,.26,.14,.008,mat("cream",.6),.01); box(.15,0,.152,.03,.64,.006,mat("yellow",.5),.002)
-        for i in range(7): torus(-.24,-.27+i*.09,.075,.055,.013,mat("alu",.25,.6),rot=(90,0,0))
-    group(new_objs(f),0,0,.02,rz=-14,rx=10)
+        box(0,0,0,.52,.66,.04,mat("purple",.45),.02); box(.015,0,.035,.48,.61,.1,mat("cream",.7),.01); box(0,0,.13,.52,.66,.045,mat("purple",.45),.03)
+        box(.03,.13,.17,.28,.16,.012,mat("cream",.6),.02); box(.17,0,.165,.05,.665,.016,mat("yellow",.45),.004)
+        for i in range(5): torus(-.25,-.24+i*.12,.085,.06,.02,mat("#d5e0ea",.35),rot=(90,0,0))
+    group(new_objs(f),0,0,.02,rz=-14,rx=8)
 def lamp():
-    cyl(0,-.1,0,.2,.06,mat("copper",.3,.5)); cyl(0,-.1,.06,.035,.22,mat("copper",.3,.5))
+    cyl(0,-.1,0,.21,.08,mat("copper",.4),bev=.03); cyl(0,-.1,.07,.045,.22,mat("copper",.4))
     def f():
-        ball(0,0,-.02,.17,mat("#ffe27a",.2,glow=1.1)); cyl(0,0,.02,.29,.24,mat("teal",.4),r2=.11); cyl(0,0,.26,.09,.07,mat("copper",.3,.5))
-    group(new_objs(f),0,-.02,.42,rx=-48)
+        ball(0,0,-.03,.18,mat("#ffe27a",.3,glow=1.0)); cyl(0,0,.02,.3,.25,mat("teal",.42),r2=.13,bev=.025); cyl(0,0,.26,.1,.07,mat("copper",.4),bev=.02)
+    group(new_objs(f),0,-.02,.42,rx=-46)
 def robot():
-    box(0,0,.1,.38,.28,.26,mat("alu",.3,.3),.05); box(0,0,.38,.46,.32,.26,mat("orange",.35),.07); box(0,-.165,.43,.34,.02,.15,mat("dark",.2),.03)
+    box(0,0,.1,.42,.32,.26,mat("#d5e0ea",.4),.06); box(0,0,.38,.54,.38,.31,mat("orange",.4),.09); box(0,-.185,.43,.4,.03,.18,mat("navy",.3),.05)
     for s in(-1,1):
-        ball(s*.085,-.18,.505,.036,mat("#7dfcff",.2,glow=2)); box(s*.1,0,0,.12,.2,.1,mat("dark"),.03); box(s*.245,-.02,.12,.08,.12,.2,mat("copper",.3,.4),.03)
-    cyl(0,0,.64,.015,.1,"steel"); ball(0,0,.77,.045,mat("red",.3)); ball(0,-.145,.23,.04,mat("green",.3,glow=.6))
+        ball(s*.095,-.2,.52,.045,mat("#7dfcff",.2,glow=2)); box(s*.115,0,0,.15,.24,.12,mat("#54698a",.45),.04); box(s*.275,-.02,.13,.1,.15,.22,mat("copper",.4),.045)
+    cyl(0,0,.68,.02,.09,mat("#d5e0ea",.4)); ball(0,0,.8,.055,mat("red",.35)); ball(0,-.165,.24,.045,mat("green",.35,glow=.5))
 
 ITEMS = dict(can=can,bottle=bottle,cardboard=cardboard,jar=jar,phone=phone,screen=screen,alu=alu,pellets=pellets,
              paper=paper,glass=glass,copper=copper,flask=flask,notebook=notebook,lamp=lamp,robot=robot)

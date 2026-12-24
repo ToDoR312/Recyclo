@@ -1,10 +1,278 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/title.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/exit.svg" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/star.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/trash.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/back.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/forward.svg" id="9"]
 
 [node name="LevelSelect" type="Control"]
 layout_mode = 3
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-script = ExtResource("1")
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.156863, 0.168627, 0.86)
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1
+offset_left = 44
+offset_top = 44
+offset_right = -44
+offset_bottom = 154
+grow_horizontal = 2
+theme_override_constants/separation = 28
+
+[node name="Back" type="Button" parent="Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(84, 84)
+size_flags_vertical = 4
+tooltip_text = "Écran titre"
+theme_override_font_sizes/font_size = 34
+theme_override_constants/icon_max_width = 39
+icon = ExtResource("4")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Names" type="VBoxContainer" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -6
+
+[node name="Subtitle" type="Label" parent="Header/Names"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+theme_override_font_sizes/font_size = 30
+text = "Chapitre 1"
+
+[node name="Title" type="Label" parent="Header/Names"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 64
+text = "Premiers tris"
+
+[node name="StarIcon" type="TextureRect" parent="Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StarCount" type="Label" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 40
+text = "0 / 15"
+
+[node name="Reset" type="Button" parent="Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(76, 76)
+size_flags_vertical = 4
+tooltip_text = "Effacer la progression"
+theme_override_font_sizes/font_size = 30
+theme_override_constants/icon_max_width = 34
+icon = ExtResource("7")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.886275, 0.333333, 0.239216, 1)
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Previous" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_left = 0
+anchor_top = 0.5
+anchor_right = 0
+anchor_bottom = 0.5
+offset_left = 28
+offset_top = -37
+offset_right = 112
+offset_bottom = 93
+grow_horizontal = 1
+grow_vertical = 2
+custom_minimum_size = Vector2(84, 130)
+theme_override_font_sizes/font_size = 36
+theme_override_constants/icon_max_width = 41
+icon = ExtResource("8")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Next" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -112
+offset_top = -37
+offset_right = -28
+offset_bottom = 93
+grow_horizontal = 0
+grow_vertical = 2
+custom_minimum_size = Vector2(84, 130)
+theme_override_font_sizes/font_size = 36
+theme_override_constants/icon_max_width = 41
+icon = ExtResource("9")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -244
+offset_top = -120
+offset_right = 244
+offset_bottom = -44
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="Tab1" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 76)
+theme_override_font_sizes/font_size = 34
+text = "1"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab2" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 76)
+theme_override_font_sizes/font_size = 34
+text = "2"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab3" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 76)
+theme_override_font_sizes/font_size = 34
+text = "3"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab4" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 76)
+theme_override_font_sizes/font_size = 34
+text = "4"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="ConfirmReset" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.1, 0.1, 0.75)
+
+[node name="Center" type="CenterContainer" parent="ConfirmReset"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ConfirmReset/Center"]
+layout_mode = 2
+theme_type_variation = &"PanelLarge"
+
+[node name="Column" type="VBoxContainer" parent="ConfirmReset/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Question" type="Label" parent="ConfirmReset/Center/Panel/Column"]
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 40
+text = "Effacer toute la progression ?"
+
+[node name="Detail" type="Label" parent="ConfirmReset/Center/Panel/Column"]
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+theme_override_font_sizes/font_size = 26
+text = "Étoiles, records et constructions seront perdus définitivement."
+
+[node name="Buttons" type="HBoxContainer" parent="ConfirmReset/Center/Panel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="Keep" type="Button" parent="ConfirmReset/Center/Panel/Column/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Garder"
+script = ExtResource("5")
+base_color = Color(0.309804, 0.72549, 0.356863, 1)
+
+[node name="Erase" type="Button" parent="ConfirmReset/Center/Panel/Column/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Effacer"
+script = ExtResource("5")
+base_color = Color(0.886275, 0.333333, 0.239216, 1)
+
+[connection signal="pressed" from="Header/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Header/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Tabs/Tab1" to="." method="_go_to" binds= [1]]
+[connection signal="pressed" from="Tabs/Tab2" to="." method="_go_to" binds= [2]]
+[connection signal="pressed" from="Tabs/Tab3" to="." method="_go_to" binds= [3]]
+[connection signal="pressed" from="Tabs/Tab4" to="." method="_go_to" binds= [4]]
+[connection signal="pressed" from="ConfirmReset/Center/Panel/Column/Buttons/Keep" to="." method="_on_keep_pressed"]
+[connection signal="pressed" from="ConfirmReset/Center/Panel/Column/Buttons/Erase" to="." method="_on_erase_pressed"]

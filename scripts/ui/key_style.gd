@@ -1,3 +1,4 @@
+@tool
 class_name KeyStyle
 extends StyleBox
 ## Fond d'un JuicyButton : une tranche sombre et une face claire, superposées.

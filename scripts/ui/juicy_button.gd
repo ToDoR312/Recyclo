@@ -1,3 +1,4 @@
+@tool
 class_name JuicyButton
 extends Button
 ## ============================================================================
@@ -13,18 +14,32 @@ extends Button
 ##   C'est ce qui donne le dépassement puis le retour, au lieu d'une animation
 ##   figée : le bouton réagit bien même si la souris entre et sort très vite.
 ##
-## UTILISATION
-##   var b := JuicyButton.make("Jouer", UiKit.GREEN)
-##   b.pressed.connect(ma_fonction)
+## UTILISATION (dans l'éditeur)
+##   Ajouter un nœud « JuicyButton » à une scène, puis régler dans l'inspecteur :
+##   Text, Icon, Base Color, Click Sound et Tilt. Le signal `pressed` se relie dans
+##   l'onglet Nœud > Signaux.
+##   `@tool` : le script tourne aussi dans l'éditeur, le bouton y a donc son aspect
+##   final. Les ressorts et les sons, eux, ne fonctionnent qu'en jeu.
 ## ============================================================================
 
 const STIFFNESS := 520.0
 const DAMPING := 17.0
+const COLOR_STATES: Array[String] = ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color",
+	"icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color"]
+const STYLE_STATES: Array[String] = ["normal", "hover", "pressed", "hover_pressed", "disabled"]
 const DEPTH := 9             ## Hauteur de la tranche, en pixels.
 
-var base_color := UiKit.TEAL
-var click_sound := "click"
-var tilt := 1.0              ## 0 = ne se penche pas au survol.
+## Couleur de la touche. La tranche et l'état survolé en sont déduits.
+@export var base_color := UiKit.TEAL:
+	set(value):
+		base_color = value
+		if is_node_ready():
+			_apply_color()
+## Son joué au clic (fichier de assets/audio). Vide = muet : pour un bouton dont
+## l'action a déjà son propre son.
+@export var click_sound := "click"
+## Inclinaison au survol (0 = ne se penche pas).
+@export_range(0.0, 2.0) var tilt := 1.0
 
 var _scale := 1.0
 var _velocity := 0.0
@@ -33,40 +48,45 @@ var _angle_velocity := 0.0
 var _tilt_side := 1.0        # Penche à gauche ou à droite, au hasard à chaque survol.
 
 
-static func make(p_text: String, color := UiKit.TEAL, font_size := 32, icon_name := "") -> JuicyButton:
-	var b := JuicyButton.new()
-	b.text = p_text
-	b.base_color = color
-	b.add_theme_font_size_override("font_size", font_size)
-	if icon_name != "":
-		b.icon = UiKit.icon(icon_name)
-		b.add_theme_constant_override("icon_max_width", int(font_size * 1.15))
-		b.add_theme_constant_override("h_separation", 14)
-		if p_text == "":
-			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return b
-
-
 func _init() -> void:
 	focus_mode = Control.FOCUS_NONE         # la barre d'espace reste au jeu
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
 func _ready() -> void:
-	add_theme_font_override("font", UiKit.BOLD)
-	set_color(base_color)
+	_apply_color()
+	if Engine.is_editor_hint():             # dans l'éditeur : l'aspect seulement
+		set_process(false)
+		return
 	mouse_entered.connect(_on_hover)
 	button_down.connect(func() -> void: kick(-3.2))
 	pressed.connect(func() -> void:
-		Sfx.play(click_sound, randf_range(0.96, 1.05))
+		if click_sound != "":
+			Sfx.play(click_sound, _size_pitch() * randf_range(0.97, 1.03))
 		kick(2.4))
+
+
+# L'éditeur enregistre une scène : on retire d'abord les styles calculés, sinon ils
+# seraient recopiés dans le fichier .tscn. Ils sont remis juste après.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		for state: String in COLOR_STATES + ["font_disabled_color", "icon_disabled_color"]:
+			remove_theme_color_override(state)
+		for state: String in STYLE_STATES:
+			remove_theme_stylebox_override(state)
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_apply_color()
 
 
 ## Change la couleur (et recalcule la tranche, le survol, l'état grisé).
 func set_color(color: Color) -> void:
 	base_color = color
+
+
+func _apply_color() -> void:
+	var color := base_color
 	var text_color := text_color_for(color)
-	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color"]:
+	for state: String in COLOR_STATES:
 		add_theme_color_override(state, text_color)
 	add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.6))
 	add_theme_color_override("icon_disabled_color", Color(1, 1, 1, 0.6))
@@ -92,12 +112,18 @@ func kick(strength: float) -> void:
 	_velocity += strength
 
 
+# Un grand bouton sonne plus grave qu'un petit, comme un objet plus lourd :
+# 1,08 pour une hauteur de 50 pixels, 0,8 à partir de 250 pixels.
+func _size_pitch() -> float:
+	return remap(clampf(size.y, 50.0, 250.0), 50.0, 250.0, 1.08, 0.8)
+
+
 func _on_hover() -> void:
 	if disabled:
 		return
 	_tilt_side = 1.0 if randf() > 0.5 else -1.0
 	kick(1.2)
-	Sfx.play("hover", randf_range(0.95, 1.08), -10.0)
+	Sfx.play("hover", _size_pitch() * randf_range(0.97, 1.04), -8.0)
 
 
 func _process(delta: float) -> void:

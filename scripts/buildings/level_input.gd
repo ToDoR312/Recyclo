@@ -10,6 +10,8 @@ extends Building
 ## un niveau se comporte donc à l'identique à chaque essai.
 ## ============================================================================
 
+const COUNTER: PackedScene = preload("res://scenes/buildings/counter.tscn")
+
 var terminal: LevelTerminal
 var _queue: Array[ItemData] = []     # Ordre de sortie de tous les objets.
 var _sent := 0                       # Nombre d'objets déjà sortis.
@@ -20,7 +22,8 @@ var _cooldown := 0.0
 func configure(p_terminal: LevelTerminal) -> void:
 	terminal = p_terminal
 	_build_queue()
-	queue_redraw()
+	_add_counters()
+	_show_remaining()
 
 
 # Entrelacement : à chaque rang, on sort le type le plus « en retard » sur sa proportion.
@@ -43,7 +46,7 @@ func _build_queue() -> void:
 func reset_state() -> void:
 	_sent = 0
 	_cooldown = 0.0
-	queue_redraw()
+	_show_remaining()
 
 
 func tick(delta: float) -> void:
@@ -57,7 +60,7 @@ func tick(delta: float) -> void:
 		_sent += 1
 		_cooldown = 1.0 / terminal.rate
 		play_bump(0.05)
-		queue_redraw()
+		_show_remaining()
 
 
 ## Quantité restante d'un type d'objet.
@@ -65,14 +68,17 @@ func remaining(item: ItemData) -> int:
 	return _queue.slice(_sent).count(item)
 
 
-func _draw() -> void:
-	super._draw()
-	if terminal == null:
-		return
-	# Une pastille par type d'objet, avec la quantité restante.
+# Une étiquette par type d'objet, l'une sous l'autre.
+func _add_counters() -> void:
 	var tile := float(GridManager.TILE_SIZE)
 	var n := terminal.items.size()
 	for i in n:
-		var pos := Vector2(-direction) * tile * 0.12 + Vector2(0, -tile * 0.2)
-		pos += Vector2(0, (i - (n - 1) / 2.0) * tile * 0.42)
-		DrawUtils.draw_counter(self, pos, terminal.items[i], str(remaining(terminal.items[i])), tile)
+		var counter: Counter = COUNTER.instantiate()
+		counter.position = Vector2(-direction) * tile * 0.12 + Vector2(0, -tile * 0.2 + (i - (n - 1) / 2.0) * tile * 0.42)
+		$Counters.add_child(counter)
+		counter.set_item(terminal.items[i])
+
+
+func _show_remaining() -> void:
+	for i in $Counters.get_child_count():
+		$Counters.get_child(i).set_text(str(remaining(terminal.items[i])))

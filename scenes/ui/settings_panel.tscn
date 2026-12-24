@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/setting_slider.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/setting_switch.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/key_row.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="6"]
+
+[node name="SettingsPanel" type="PanelContainer"]
+theme = ExtResource("1")
+theme_type_variation = &"PanelLarge"
+script = ExtResource("2")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 48
+text = "Réglages"
+
+[node name="Pages" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="General" type="VBoxContainer" parent="Column/Pages"]
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+theme_override_constants/separation = 16
+
+[node name="Music" parent="Column/Pages/General" instance=ExtResource("3")]
+layout_mode = 2
+caption = "Musique"
+setting = "music"
+
+[node name="Effects" parent="Column/Pages/General" instance=ExtResource("3")]
+layout_mode = 2
+caption = "Effets sonores"
+setting = "effects"
+
+[node name="Fullscreen" parent="Column/Pages/General" instance=ExtResource("4")]
+layout_mode = 2
+caption = "Plein écran"
+setting = "fullscreen"
+
+[node name="Vsync" parent="Column/Pages/General" instance=ExtResource("4")]
+layout_mode = 2
+caption = "Synchronisation verticale"
+setting = "vsync"
+
+[node name="Shake" parent="Column/Pages/General" instance=ExtResource("4")]
+layout_mode = 2
+caption = "Secousses de la caméra"
+setting = "shake"
+
+[node name="Keys" type="VBoxContainer" parent="Column/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rotate" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Tourner"
+action = "rotate_building"
+
+[node name="Pick" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Pipette"
+action = "pick_building"
+
+[node name="Run" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Lancer / arrêter"
+action = "toggle_run"
+
+[node name="Cancel" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Annuler / pause"
+action = "cancel"
+
+[node name="CameraUp" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Caméra : haut"
+action = "camera_up"
+
+[node name="CameraDown" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Caméra : bas"
+action = "camera_down"
+
+[node name="CameraLeft" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Caméra : gauche"
+action = "camera_left"
+
+[node name="CameraRight" parent="Column/Pages/Keys" instance=ExtResource("5")]
+layout_mode = 2
+caption = "Caméra : droite"
+action = "camera_right"
+
+[node name="Bottom" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Back" type="Button" parent="Column/Bottom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Retour"
+script = ExtResource("6")
+base_color = Color(0.309804, 0.72549, 0.356863, 1)
+
+[node name="Defaults" type="Button" parent="Column/Bottom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Touches par défaut"
+script = ExtResource("6")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[connection signal="pressed" from="Column/Bottom/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Column/Bottom/Defaults" to="." method="_on_defaults_pressed"]

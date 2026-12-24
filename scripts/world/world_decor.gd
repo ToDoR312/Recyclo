@@ -3,11 +3,15 @@ extends Node2D
 ## ============================================================================
 ## WorldDecor : sol, mur d'enceinte, obstacles et décor autour de l'atelier.
 ## ============================================================================
+## NŒUDS (dans game.tscn) : Ground (sol extérieur répété), Wall (mur, étiré à la taille
+## de la grille) et Props (rempli de Prop, scenes/world/prop.tscn). Les dalles sont
+## dessinées par ce script, car leur nombre dépend du niveau.
 ## Uniquement visuel. Construit une fois par niveau (build). Le décor extérieur
 ## est tiré au hasard avec le numéro du niveau comme graine : il est donc toujours
 ## le même pour un niveau donné.
 ## ============================================================================
 
+const PROP: PackedScene = preload("res://scenes/world/prop.tscn")
 const DIR := "res://assets/sprites/world/"
 const OBSTACLES: Array[String] = ["crate", "barrels", "bale", "pallet"]
 const PROPS: Array[String] = ["plant", "bin_blue", "bin_yellow", "bin_green", "cone", "pallet", "bale", "barrels", "plant"]
@@ -21,8 +25,8 @@ func build(level: LevelData) -> void:
 	_level = level
 	for i in 3:
 		_floors.append(load(DIR + "floor_%d.png" % i))
-	_add_ground()
-	_add_wall()
+	# Le mur entoure la grille, avec une case de plus de chaque côté.
+	$Wall.size = (Vector2(level.grid_size) + Vector2(2, 2)) * BuildingData.ART_PPC
 	for cell in level.obstacles:
 		var kind := OBSTACLES[absi(cell.x * 7 + cell.y * 3 + level.order) % OBSTACLES.size()]
 		_add_sprite(kind, GridManager.cell_center(cell), 11 + cell.y)
@@ -30,44 +34,13 @@ func build(level: LevelData) -> void:
 	queue_redraw()
 
 
-# Grand sol extérieur, répété à l'infini.
-func _add_ground() -> void:
-	var ground := TextureRect.new()
-	ground.texture = load(DIR + "ground.png")
-	ground.stretch_mode = TextureRect.STRETCH_TILE
-	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ground.size = Vector2(8192, 8192)
-	ground.position = -ground.size / 2.0
-	ground.z_index = -20
-	add_child(ground)
-
-
-# Mur : une seule image de 5x5 cases, découpée en 9 (NinePatchRect).
-func _add_wall() -> void:
-	var wall := NinePatchRect.new()
-	wall.texture = load(DIR + "wall.png")
-	var margin := int(1.5 * BuildingData.ART_PPC)
-	wall.patch_margin_left = margin
-	wall.patch_margin_right = margin
-	wall.patch_margin_top = margin
-	wall.patch_margin_bottom = margin
-	wall.draw_center = false
-	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ratio := GridManager.TILE_SIZE / BuildingData.ART_PPC
-	wall.scale = Vector2.ONE * ratio
-	wall.size = (Vector2(_level.grid_size) + Vector2(2, 2)) * BuildingData.ART_PPC
-	wall.position = -Vector2.ONE * GridManager.TILE_SIZE
-	wall.z_index = -5
-	add_child(wall)
-
-
 func _add_sprite(sprite_name: String, pos: Vector2, layer: int) -> void:
-	var sprite := Sprite2D.new()
+	var sprite: Sprite2D = PROP.instantiate()
 	sprite.texture = load(DIR + sprite_name + ".png")
 	sprite.scale = Vector2.ONE * SPRITE_CELLS * GridManager.TILE_SIZE / sprite.texture.get_width()
 	sprite.position = pos
-	sprite.z_index = layer
-	add_child(sprite)
+	sprite.z_index = layer             # couche absolue (Z as Relative décoché dans la scène)
+	$Props.add_child(sprite)
 
 
 # Quelques objets de décor, loin des entrées et des sorties.
@@ -104,4 +77,3 @@ func _draw() -> void:
 			elif h == 3:
 				variant = 2
 			draw_texture_rect(_floors[variant], Rect2(Vector2(x, y) * tile, tile), false)
-	z_index = -10

@@ -14,5 +14,4 @@ description = "Transporte les objets. Reçoit par l'arrière et les côtés, sor
 scene = ExtResource("3_h1uws")
 speed = 1.8
 sheet = ExtResource("5_se5k3")
-frames = 8
 icon = ExtResource("1_33wsj")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/recipe_item.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/can.png" id="3"]
+
+[node name="RecipeItem" type="HBoxContainer"]
+mouse_filter = 2
+theme = ExtResource("1")
+theme_override_constants/separation = 8
+script = ExtResource("2")
+
+[node name="Plus" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 32
+text = "+"
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 26
+text = "2 x"
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5

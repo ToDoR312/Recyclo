@@ -19,19 +19,22 @@ def bell(f, d=1.2, dec=.35): t = T(d); return sum(k*np.sin(2*np.pi*f*r*t)*np.exp
 def save(name, x, peak=.8):
     x = x / np.abs(x).max() * peak; n = min(400, len(x)); x[-n:] *= np.linspace(1, 0, n)
     w = wave.open(f"{out}/{name}.wav", "wb"); w.setparams((1, 2, SR, 0, "NONE", "")); w.writeframes((x * 32767).astype("<i2").tobytes()); w.close()
+def soft(f, d=.35, dec=.06):
+    """Touche feutrée : fondamentale grave, une harmonique brève, aucun claquement aigu."""
+    t = T(d); return (np.sin(2*np.pi*f*t) + .45*np.sin(2*np.pi*f*2.01*t)*np.exp(-t*25) + .1*np.sin(2*np.pi*f*3.9*t)*np.exp(-t*90)) * env(t, .003, dec)
 N = lambda n: 440 * 2 ** ((n - 69) / 12)
 
-save("hover", tone(1150, .06, dec=.014), .35)
-save("click", mix((0, sweep(900, 420, .1, 60, dec=.025)), (0, .25*noise(.04, 2500, "high", dec=.006)), (.035, .5*wood(780, .12, .025))), .6)
-save("select", mix((0, wood(620, .2, .04)), (.055, wood(930, .25, .06))), .6)
+save("hover", mix((0, soft(392, .16, .04)), (0, .2*noise(.03, 1300, dec=.006))), .6)
+save("click", mix((0, sweep(330, 190, .2, 45, a=.002, dec=.05)), (0, .6*soft(247, .25, .05)), (0, .3*noise(.05, 900, dec=.01)), (.06, .3*soft(185, .2, .04))), .65)
+save("select", mix((0, soft(262, .3, .055)), (0, .25*noise(.04, 900, dec=.008)), (.065, .9*soft(349, .35, .075))), .6)
 save("place", mix((0, sweep(230, 85, .28, 28, dec=.075)), (0, .5*noise(.12, 1400, dec=.022)), (.01, .45*wood(430, .3, .05)), (.075, .22*wood(640, .2, .03))), .85)
 save("place_big", mix((0, 1.2*sweep(170, 48, .5, 18, dec=.14)), (0, .8*noise(.25, 900, dec=.05)), (.012, .4*wood(270, .4, .08)), (.09, .3*wood(405, .3, .05)), (.13, .25*wood(540, .3, .05))), .95)
 save("place_belt", mix((0, wood(523, .25, .05)), (0, .3*sweep(260, 120, .1, 40, dec=.03)), (0, .15*noise(.04, 3000, "high", dec=.006))), .6)
 save("rotate", mix((0, .5*noise(.03, 2200, "high", dec=.005)), (0, sweep(480, 720, .12, 30, dec=.035)), (.05, .5*noise(.03, 2600, "high", dec=.005))), .5)
 save("remove", mix((0, sweep(300, 900, .13, 14, dec=.045)), (.02, .3*noise(.1, 1800, "high", dec=.02))), .55)
 save("clear", mix(*[(i*.045, sweep(300+60*i, 900+90*i, .13, 14, dec=.045)) for i in range(6)]), .6)
-save("undo", mix((0, wood(700, .2, .04)), (.06, wood(525, .25, .05))), .5)
-save("cancel", mix((0, wood(500, .2, .035)), (.05, wood(370, .22, .04))), .5)
+save("undo", mix((0, soft(349, .25, .05)), (.07, soft(262, .3, .06))), .55)
+save("cancel", mix((0, soft(277, .25, .045)), (.06, soft(196, .3, .055))), .55)
 save("deny", mix((0, filt(np.sign(tone(150, .11, dec=.06)), 900)), (.1, filt(np.sign(tone(125, .16, dec=.07)), 900))), .45)
 save("run", mix((0, sweep(120, 420, .5, 5, a=.03, dec=.25)), (.02, .35*noise(.4, 1200, dec=.12, a=.05)), (.16, .6*bell(N(67), .7, .16)), (.26, .7*bell(N(72), .9, .2))), .7)
 save("stop", mix((0, sweep(420, 90, .45, 8, dec=.14)), (0, .3*noise(.3, 900, dec=.08))), .65)
@@ -39,7 +42,7 @@ save("craft", mix((0, .7*noise(.16, 1500, dec=.03)), (0, sweep(260, 150, .18, 30
 save("deliver", mix((0, bell(N(76), .6, .13)), (.05, .7*bell(N(83), .7, .15)), (0, .3*wood(400, .2, .03))), .6)
 save("output_full", mix(*[(i*.07, bell(N(n), 1.0, .22)) for i, n in enumerate((72, 76, 79, 84))]), .7)
 save("star", mix((0, bell(N(79), 1.2, .3)), (.0, .8*bell(N(86), 1.2, .28)), (0, .5*sweep(200, 90, .2, 30, dec=.05)), (.04, .25*noise(.5, 6000, "high", dec=.09))), .75)
-save("popup", mix((0, sweep(280, 620, .16, 22, dec=.05)), (.07, .4*wood(930, .2, .04))), .5)
+save("popup", mix((0, sweep(160, 310, .22, 18, a=.004, dec=.07)), (.08, .45*soft(349, .3, .06))), .55)
 save("robot", mix(*[(i*.075, filt(np.sign(tone(f, .07, a=.004, dec=.04)), 1800)) for i, f in enumerate((520, 690, 610, 880))]), .32)
 x = T(.55); n = filt(rng.standard_normal(len(x)), [350, 2600], "band") * np.sin(np.pi * np.minimum(x / .55, 1)) ** 2
 save("whoosh", n, .4)

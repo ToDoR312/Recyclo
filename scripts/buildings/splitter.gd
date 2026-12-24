@@ -10,20 +10,20 @@ extends Building
 ## ============================================================================
 
 const DIRECTIONS: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]
+const LINGER := 1.2           ## L'animation continue ce temps après le dernier objet.
 const TRANSIT := 0.2          ## Temps de traversée (secondes).
 
 var _item: ItemData = null    # Objet détenu (null = libre).
 var _from := Vector2i.ZERO    # Côté d'arrivée.
 var _next := 0                # Prochaine direction à essayer.
 var _timer := 0.0
-var _anim := 0.0
+var _busy := 0.0              # Temps restant avant que l'animation s'arrête.
 
 
 func reset_state() -> void:
 	_item = null
 	_next = 0
 	_timer = 0.0
-	queue_redraw()
 
 
 func can_accept(_new_item: ItemData, _from_pos: Vector2i) -> bool:
@@ -34,14 +34,13 @@ func accept(item: ItemData, from_pos: Vector2i) -> void:
 	_item = item
 	_from = from_pos - grid_pos
 	_timer = TRANSIT
+	_busy = LINGER
 
 
 func tick(delta: float) -> void:
 	if _item == null:
 		return
 	_timer -= delta
-	_anim = fmod(_anim + delta / 0.4, 1.0)
-	queue_redraw()
 	if _timer > 0.0:
 		return
 	for i in 4:
@@ -52,5 +51,6 @@ func tick(delta: float) -> void:
 			return
 
 
-func _draw() -> void:
-	data.draw_sheet(self, Vector2.ZERO, direction, int(_anim * data.frames) % data.frames)
+func _process(delta: float) -> void:
+	_busy = maxf(_busy - delta * grid.speed, 0.0)
+	advance_anim(delta, _busy > 0.0)

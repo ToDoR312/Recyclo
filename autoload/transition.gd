@@ -1,36 +1,11 @@
 extends CanvasLayer
 ## Transition (autoload) : changement de scène masqué par un balayage de chevrons,
-## le motif des convoyeurs. Usage : Transition.go("res://scenes/game.tscn").
+## le motif des convoyeurs. Scène : autoload/transition.tscn ; dessin du balayage :
+## assets/ui/transition.gdshader. Usage : Transition.go("res://scenes/game.tscn").
 
-const CODE := "
-shader_type canvas_item;
-uniform float progress = 0.0;              // 0 = rien, 1 = écran couvert, 2 = sorti
-void fragment() {
-	float edge = UV.x - 0.18 * (0.5 - abs(UV.y - 0.5)) * 2.0;   // bord en pointe
-	float front = progress * 1.4 - 0.2;
-	float back = (progress - 1.0) * 1.4 - 0.2;
-	float inside = step(edge, front) * step(back, edge);
-	float stripe = step(front - 0.07, edge) + step(edge, back + 0.07) * step(1.0, progress);
-	vec3 col = mix(vec3(0.106, 0.29, 0.27), vec3(0.96, 0.65, 0.14), clamp(stripe, 0.0, 1.0));
-	COLOR = vec4(col, inside);
-}"
-
-var _rect := ColorRect.new()
 var _busy := false
 
-
-func _ready() -> void:
-	layer = 100
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var shader := Shader.new()
-	shader.code = CODE
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	_rect.material = material
-	_rect.visible = false
-	add_child(_rect)
+@onready var _rect: ColorRect = $Sweep
 
 
 func go(scene_path: String) -> void:

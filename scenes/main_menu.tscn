@@ -1,10 +1,99 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/title.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/play.svg" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/gear.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/exit.svg" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="9"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-script = ExtResource("1")
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 70
+offset_top = 80
+offset_right = 890
+offset_bottom = 380
+pivot_offset = Vector2(410, 150)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 130
+offset_top = 470
+offset_right = 510
+offset_bottom = 786
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(380, 0)
+theme_override_font_sizes/font_size = 52
+theme_override_constants/icon_max_width = 59
+text = "Jouer"
+icon = ExtResource("5")
+script = ExtResource("6")
+base_color = Color(0.309804, 0.72549, 0.356863, 1)
+
+[node name="Settings" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(380, 0)
+theme_override_font_sizes/font_size = 34
+theme_override_constants/icon_max_width = 39
+text = "Réglages"
+icon = ExtResource("7")
+script = ExtResource("6")
+base_color = Color(0.235294, 0.552941, 0.858824, 1)
+
+[node name="Quit" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(380, 0)
+theme_override_font_sizes/font_size = 34
+theme_override_constants/icon_max_width = 39
+text = "Quitter"
+icon = ExtResource("8")
+script = ExtResource("6")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SettingsPanel" parent="Center" instance=ExtResource("9")]
+visible = false
+layout_mode = 2
+
+[connection signal="pressed" from="Buttons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Buttons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Buttons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="closed" from="Center/SettingsPanel" to="." method="_on_settings_closed"]

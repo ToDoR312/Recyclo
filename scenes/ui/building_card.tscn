@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/building_card.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/arrow.svg" id="3"]
+
+[node name="BuildingCard" type="PanelContainer"]
+mouse_filter = 2
+theme = ExtResource("1")
+theme_type_variation = &"PanelCard"
+script = ExtResource("2")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 32
+text = "Nom du bâtiment"
+
+[node name="Description" type="Label" parent="Column"]
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+autowrap_mode = 3
+theme_type_variation = &"LabelMuted"
+theme_override_font_sizes/font_size = 22
+text = "Description du bâtiment."
+
+[node name="Recipe" type="PanelContainer" parent="Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PanelRecess"
+
+[node name="Row" type="HBoxContainer" parent="Column/Recipe"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Inputs" type="HBoxContainer" parent="Column/Recipe/Row"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Arrow" type="TextureRect" parent="Column/Recipe/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(38.4, 38.4)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Outputs" type="HBoxContainer" parent="Column/Recipe/Row"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+theme_override_font_sizes/font_size = 20
+text = "1.0 s par cycle  ·  1 x 1 cases"

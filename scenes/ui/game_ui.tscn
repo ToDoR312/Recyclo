@@ -1,0 +1,359 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/star.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause.svg" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/undo.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/redo.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/trash.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/play.svg" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/build_bar.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/robot_bubble.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sorter_popup.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/win_panel.tscn" id="13"]
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="GoalPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 28
+offset_top = 28
+offset_right = 28
+offset_bottom = 28
+
+[node name="Column" type="VBoxContainer" parent="Root/GoalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/GoalPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 34
+text = "1. Nom du niveau"
+
+[node name="Goals" type="VBoxContainer" parent="Root/GoalPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Corner" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -28
+offset_top = 28
+offset_right = -28
+offset_bottom = 28
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="CellsPanel" type="PanelContainer" parent="Root/Corner"]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Root/Corner/CellsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Row" type="HBoxContainer" parent="Root/Corner/CellsPanel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Caption" type="Label" parent="Root/Corner/CellsPanel/Column/Row"]
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+theme_override_font_sizes/font_size = 26
+text = "Cases"
+
+[node name="CellCount" type="Label" parent="Root/Corner/CellsPanel/Column/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 44
+text = "0"
+horizontal_alignment = 2
+
+[node name="ThreeStars" type="HBoxContainer" parent="Root/Corner/CellsPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Star1" type="TextureRect" parent="Root/Corner/CellsPanel/Column/ThreeStars"]
+layout_mode = 2
+custom_minimum_size = Vector2(34, 34)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Root/Corner/CellsPanel/Column/ThreeStars"]
+layout_mode = 2
+custom_minimum_size = Vector2(34, 34)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Root/Corner/CellsPanel/Column/ThreeStars"]
+layout_mode = 2
+custom_minimum_size = Vector2(34, 34)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Limit" type="Label" parent="Root/Corner/CellsPanel/Column/ThreeStars"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(90, 0)
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 26
+text = "max 10"
+horizontal_alignment = 2
+
+[node name="TwoStars" type="HBoxContainer" parent="Root/Corner/CellsPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Star1" type="TextureRect" parent="Root/Corner/CellsPanel/Column/TwoStars"]
+layout_mode = 2
+custom_minimum_size = Vector2(34, 34)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Root/Corner/CellsPanel/Column/TwoStars"]
+layout_mode = 2
+custom_minimum_size = Vector2(34, 34)
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Limit" type="Label" parent="Root/Corner/CellsPanel/Column/TwoStars"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(90, 0)
+theme_type_variation = &"LabelStrong"
+theme_override_font_sizes/font_size = 26
+text = "max 10"
+horizontal_alignment = 2
+
+[node name="Pause" type="Button" parent="Root/Corner"]
+layout_mode = 2
+custom_minimum_size = Vector2(84, 84)
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 34
+theme_override_constants/icon_max_width = 39
+icon = ExtResource("4")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+
+[node name="Tools" type="HBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 28
+offset_top = -28
+offset_right = 28
+offset_bottom = -28
+grow_horizontal = 1
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="Undo" type="Button" parent="Root/Tools"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 80)
+tooltip_text = "Annuler (Ctrl+Z)"
+theme_override_font_sizes/font_size = 32
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("6")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+click_sound = ""
+
+[node name="Redo" type="Button" parent="Root/Tools"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 80)
+tooltip_text = "Rétablir (Ctrl+Y)"
+theme_override_font_sizes/font_size = 32
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("7")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+click_sound = ""
+
+[node name="Clear" type="Button" parent="Root/Tools"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 80)
+tooltip_text = "Tout effacer"
+theme_override_font_sizes/font_size = 32
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("8")
+icon_alignment = 1
+script = ExtResource("5")
+base_color = Color(0.886275, 0.333333, 0.239216, 1)
+click_sound = ""
+
+[node name="RunColumn" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -28
+offset_top = -28
+offset_right = -28
+offset_bottom = -28
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 14
+
+[node name="Speeds" type="HBoxContainer" parent="Root/RunColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="X1" type="Button" parent="Root/RunColumn/Speeds"]
+layout_mode = 2
+custom_minimum_size = Vector2(78, 58)
+theme_override_font_sizes/font_size = 24
+text = "x1"
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+
+[node name="X2" type="Button" parent="Root/RunColumn/Speeds"]
+layout_mode = 2
+custom_minimum_size = Vector2(78, 58)
+theme_override_font_sizes/font_size = 24
+text = "x2"
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+
+[node name="X4" type="Button" parent="Root/RunColumn/Speeds"]
+layout_mode = 2
+custom_minimum_size = Vector2(78, 58)
+theme_override_font_sizes/font_size = 24
+text = "x4"
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+
+[node name="Run" type="Button" parent="Root/RunColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(270, 104)
+theme_override_font_sizes/font_size = 40
+theme_override_constants/icon_max_width = 46
+text = "Lancer"
+icon = ExtResource("9")
+script = ExtResource("5")
+base_color = Color(0.309804, 0.72549, 0.356863, 1)
+click_sound = ""
+
+[node name="BuildBar" parent="Root" instance=ExtResource("10")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 0
+offset_top = -48
+offset_right = 0
+offset_bottom = -48
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Help" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 0
+offset_top = -10
+offset_right = 0
+offset_bottom = -10
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_outline_color = Color(0.121569, 0.164706, 0.227451, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Aide des commandes"
+
+[node name="RobotBubble" parent="Root" instance=ExtResource("11")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 28
+offset_top = -214
+offset_right = 28
+offset_bottom = -214
+grow_horizontal = 1
+grow_vertical = 0
+visible = false
+
+[node name="SorterPopup" parent="Root" instance=ExtResource("12")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+
+[node name="WinPanel" parent="Root" instance=ExtResource("13")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+
+[connection signal="pressed" from="Root/Corner/Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Root/Tools/Undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="Root/Tools/Redo" to="." method="_on_redo_pressed"]
+[connection signal="pressed" from="Root/Tools/Clear" to="." method="_on_clear_pressed"]
+[connection signal="pressed" from="Root/RunColumn/Speeds/X1" to="." method="_on_speed_pressed" binds= [1]]
+[connection signal="pressed" from="Root/RunColumn/Speeds/X2" to="." method="_on_speed_pressed" binds= [2]]
+[connection signal="pressed" from="Root/RunColumn/Speeds/X4" to="." method="_on_speed_pressed" binds= [4]]
+[connection signal="pressed" from="Root/RunColumn/Run" to="." method="_on_run_pressed"]

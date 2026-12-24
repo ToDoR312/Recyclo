@@ -41,7 +41,6 @@ var _deny := 0.0                                  # Temps restant du clignotemen
 
 
 func _ready() -> void:
-	z_index = 50
 	EventBus.building_selected.connect(_on_building_selected)
 	EventBus.phase_changed.connect(_on_phase_changed)
 	EventBus.level_loaded.connect(func(level: LevelData) -> void: _last_filter = level.inputs[0].items[0])
@@ -282,7 +281,10 @@ func _swap_layout(from: Array, to: Array) -> void:
 
 
 func clear_all() -> void:
-	if not _enabled or grid.count_player_cells() == 0:
+	if not _enabled:
+		return
+	if grid.count_player_cells() == 0:       # rien à effacer
+		Sfx.play("deny")
 		return
 	_remember()
 	for building: Building in grid.get_buildings().duplicate():
@@ -324,9 +326,9 @@ func _draw() -> void:
 	draw_set_transform(_ghost_pos + shake, 0.0, Vector2.ONE * (1.0 + 0.12 * _ghost_kick))
 	if _is_belt():
 		var turn := Conveyor.get_turn_side(grid, _hover, direction) if valid else Vector2i.ZERO
-		Conveyor.draw_belt(self, selected, Vector2.ZERO, direction, turn, 0, tint)
+		Conveyor.draw_belt(self, selected, Vector2.ZERO, direction, turn, tint)
 	else:
-		selected.draw_sheet(self, Vector2.ZERO, direction, 0, tint)
+		selected.draw_sheet(self, Vector2.ZERO, direction, tint)
 		Machine.draw_ports(self, selected, Vector2.ZERO, direction)
 		if selected.id == &"sorter" and _last_filter != null:
 			DrawUtils.draw_item(self, Vector2(0, -tile * 0.155), _last_filter, tile * 0.42, tint)

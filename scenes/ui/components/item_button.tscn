@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/can.png" id="3"]
+
+[node name="ItemButton" type="Button"]
+custom_minimum_size = Vector2(92, 92)
+offset_right = 92
+offset_bottom = 92
+theme = ExtResource("1")
+script = ExtResource("2")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+click_sound = "select"
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 10
+offset_top = 10
+offset_right = -10
+offset_bottom = -16
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5

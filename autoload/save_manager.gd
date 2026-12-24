@@ -17,16 +17,16 @@ const LEVELS_TO_UNLOCK := 4       ## Niveaux à réussir (sur 5) pour ouvrir le 
 ## Émis quand une touche change (l'interface met à jour ses rappels).
 signal bindings_changed
 
-## Actions réglables : nom interne -> texte affiché et touche par défaut.
+## Actions réglables et touche par défaut. Leur texte est dans settings_panel.tscn (KeyRow).
 const ACTIONS := {
-	"rotate_building": {"label": "Tourner", "key": KEY_R},
-	"pick_building": {"label": "Pipette", "key": KEY_A},
-	"toggle_run": {"label": "Lancer / arrêter", "key": KEY_SPACE},
-	"cancel": {"label": "Annuler / pause", "key": KEY_ESCAPE},
-	"camera_up": {"label": "Caméra : haut", "key": KEY_UP},
-	"camera_down": {"label": "Caméra : bas", "key": KEY_DOWN},
-	"camera_left": {"label": "Caméra : gauche", "key": KEY_LEFT},
-	"camera_right": {"label": "Caméra : droite", "key": KEY_RIGHT},
+	"rotate_building": KEY_R,
+	"pick_building": KEY_A,
+	"toggle_run": KEY_SPACE,
+	"cancel": KEY_ESCAPE,
+	"camera_up": KEY_UP,
+	"camera_down": KEY_DOWN,
+	"camera_left": KEY_LEFT,
+	"camera_right": KEY_RIGHT,
 }
 
 const KEY_NAMES := {
@@ -121,7 +121,7 @@ func _apply_window() -> void:
 ## --- Touches ---------------------------------------------------------------------------
 
 func get_key(action: String) -> int:
-	return _file.get_value("keys", action, ACTIONS[action].key)
+	return _file.get_value("keys", action, ACTIONS[action])
 
 func get_key_name(action: String) -> String:
 	# Nom selon la disposition du clavier (AZERTY compris).

@@ -43,6 +43,8 @@ func _load_level() -> void:
 	level = EventBus.selected_level
 	if level == null:       # scène de jeu lancée seule depuis l'éditeur
 		level = DataLoader.load_levels()[0]
+	for data in level.available_buildings:
+		data.request_anim()
 	grid.setup_level(level)
 	grid.speed = SaveManager.get_setting("speed")
 	decor.build(level)
@@ -68,6 +70,13 @@ func _load_level() -> void:
 	EventBus.level_loaded.emit(level)
 	EventBus.cells_used_changed.emit(grid.count_player_cells())
 	_set_phase(EventBus.Phase.BUILD)
+
+
+# En quittant le niveau : on libère les planches d'animation.
+func _exit_tree() -> void:
+	if level != null:
+		for data in level.available_buildings:
+			data.release_anim()
 
 
 func toggle_run() -> void:

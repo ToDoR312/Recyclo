@@ -7,10 +7,6 @@ extends Node2D
 @onready var grid: GridManager = get_node("../GridManager")
 
 
-func _ready() -> void:
-	z_index = 5
-
-
 func _process(_delta: float) -> void:
 	queue_redraw()
 

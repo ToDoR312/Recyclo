@@ -15,18 +15,36 @@ extends Building
 ## DEUX TYPES D'ENTRÉES / SORTIES
 ##   - SANS ports (machines 1x1) : entrée par l'arrière et les côtés, sortie devant.
 ##   - AVEC ports : chaque port n'accepte ou n'émet qu'un objet précis. Une pastille
-##     avec l'image de l'objet est dessinée sur chaque port.
+##     avec l'image de l'objet est dessinée sur chaque port (nœud Ports).
 ## ============================================================================
 
 const OUTPUT_CAPACITY := 5     ## Produits en attente au maximum, par type.
 const INPUT_CYCLES := 2        ## Ingrédients stockés au maximum, en nombre de cycles.
-const ANIM_TIME := 0.8         ## Durée d'une boucle d'animation (secondes).
 
 var _input_stock: Dictionary[ItemData, int] = {}
 var _output_stock: Dictionary[ItemData, int] = {}
 var _crafting := false
 var _progress := 0.0
-var _anim := 0.0               # Position dans la boucle d'animation (0 à 1).
+var _bar_width := 0.0          # Largeur de la barre pleine, en pixels.
+
+@onready var _bar: ColorRect = $Progress           # Barre d'avancement : fond...
+@onready var _fill: ColorRect = $Progress/Fill     # ... et partie remplie.
+
+
+# La barre est au pied de la machine : sa place dépend de la taille de l'empreinte.
+func _ready() -> void:
+	super()
+	var tile := float(GridManager.TILE_SIZE)
+	var half := Vector2(data.oriented_size(direction)) * tile / 2.0
+	_bar_width = minf(half.x * 1.2, tile * 1.2)
+	_bar.size.x = _bar_width + 6.0
+	_bar.position = Vector2(-_bar.size.x / 2.0, half.y - tile * 0.13 - 3.0)
+	_show_progress()
+
+
+func _show_progress() -> void:
+	_bar.visible = _crafting
+	_fill.size.x = _bar_width * clampf(_progress / data.recipe.craft_time, 0.0, 1.0)
 
 
 func reset_state() -> void:
@@ -34,7 +52,7 @@ func reset_state() -> void:
 	_output_stock.clear()
 	_crafting = false
 	_progress = 0.0
-	queue_redraw()
+	_show_progress()
 
 
 func can_accept(item: ItemData, from_pos: Vector2i) -> bool:
@@ -67,11 +85,14 @@ func tick(delta: float) -> void:
 	if _crafting:
 		grid.touch()
 		_progress += delta * data.speed
-		_anim = fmod(_anim + delta / ANIM_TIME, 1.0)
-		queue_redraw()
+		_show_progress()
 		if _progress >= data.recipe.craft_time:
 			_finish_cycle()
 	_push_outputs()
+
+
+func _process(delta: float) -> void:
+	advance_anim(delta, _crafting)
 
 
 func _can_start() -> bool:
@@ -87,10 +108,11 @@ func _can_start() -> bool:
 
 func _finish_cycle() -> void:
 	_crafting = false
+	_show_progress()
 	for i in data.recipe.output_items.size():
 		var item := data.recipe.output_items[i]
 		_output_stock[item] = _output_stock.get(item, 0) + data.recipe.output_counts[i]
-	play_bump(0.05)
+	play_bump(0.03)
 	grid.machine_finished.emit(self)     # Fx : bouffée de vapeur et son
 
 
@@ -109,20 +131,8 @@ func _push_one(item: ItemData, from: Vector2i, to: Vector2i) -> void:
 		_output_stock[item] -= 1
 
 
-func _draw() -> void:
-	data.draw_sheet(self, Vector2.ZERO, direction, int(_anim * data.frames) % data.frames)
-	draw_ports(self, data, Vector2.ZERO, direction)
-	if _crafting:      # petite barre d'avancement au pied de la machine
-		var tile := float(GridManager.TILE_SIZE)
-		var half := Vector2(data.oriented_size(direction)) * tile / 2.0
-		var width := minf(half.x * 1.2, tile * 1.2)
-		var bar := Rect2(-width / 2.0, half.y - tile * 0.13, width, tile * 0.08)
-		draw_rect(bar.grow(3.0), Color(0.07, 0.1, 0.14, 0.85))
-		bar.size.x *= clampf(_progress / data.recipe.craft_time, 0.0, 1.0)
-		draw_rect(bar, Color("ffd34e"))
-
-
-## Pastilles des ports (statique : aussi utilisée par le fantôme de pose).
+## Pastilles des ports. Statique : appelée par le nœud Ports (PortBadges) et par le
+## fantôme de pose.
 static func draw_ports(canvas: CanvasItem, p_data: BuildingData, center: Vector2, dir: Vector2i, alpha := 1.0) -> void:
 	var tile := float(GridManager.TILE_SIZE)
 	var top_left := center - Vector2(p_data.oriented_size(dir)) * tile / 2.0

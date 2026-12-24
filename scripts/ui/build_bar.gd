@@ -8,18 +8,18 @@ extends PanelContainer
 ## fiche du bâtiment. La barre glisse hors de l'écran pendant la simulation.
 ## ============================================================================
 
-const SIDE := 112.0      ## Côté d'un bouton.
+const BUTTON: PackedScene = preload("res://scenes/ui/components/build_button.tscn")
+const CARD: PackedScene = preload("res://scenes/ui/building_card.tscn")
 
 var _buttons: Dictionary[BuildingData, JuicyButton] = {}
 var _order: Array[BuildingData] = []
-var _row := UiKit.hbox(14)
 var _card: BuildingCard = null
 var _enabled := true
 
+@onready var _row: HBoxContainer = $Row
+
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 30, 16))
-	add_child(_row)
 	EventBus.level_loaded.connect(_on_level_loaded)
 	EventBus.building_selected.connect(_on_building_selected)
 	EventBus.phase_changed.connect(_on_phase_changed)
@@ -27,20 +27,13 @@ func _ready() -> void:
 
 func _on_level_loaded(level: LevelData) -> void:
 	for data in level.available_buildings:
-		var button := JuicyButton.make("", UiKit.SLOT)
-		button.custom_minimum_size = Vector2(SIDE, SIDE)
-		button.click_sound = "select"
+		var button: JuicyButton = BUTTON.instantiate()
+		button.get_node("Picture").texture = data.icon
+		button.get_node("Number").text = str(_order.size() + 1)
 		button.pressed.connect(_on_pressed.bind(data))
 		button.mouse_entered.connect(_show_card.bind(data, button))
 		button.mouse_exited.connect(_hide_card)
 		_row.add_child(button)
-		var picture := UiKit.image(data.icon, SIDE - 26)
-		picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
-		picture.offset_bottom = -14
-		button.add_child(picture)
-		var number := UiKit.label(str(_order.size() + 1), 20, UiKit.TEXT, true)
-		number.position = Vector2(11, 4)
-		button.add_child(number)
 		_buttons[data] = button
 		_order.append(data)
 
@@ -91,8 +84,9 @@ var slide_y := 0.0:
 
 func _show_card(data: BuildingData, button: JuicyButton) -> void:
 	_hide_card()
-	_card = BuildingCard.make(data)
+	_card = CARD.instantiate()
 	get_parent().add_child(_card)
+	_card.setup(data)
 	_card.reset_size()
 	var x := button.global_position.x + button.size.x / 2.0 - _card.size.x / 2.0
 	x = clampf(x, 20.0, get_viewport_rect().size.x - _card.size.x - 20.0)
