@@ -46,7 +46,7 @@ func delivery(pos: Vector2, complete: bool) -> void:
 		p.amount = 40
 		p.initial_velocity_max = 420.0
 		_ring(pos, 150.0, Color("4fb95b"))
-	_floating_text(pos + Vector2(0, -50), "OK !" if complete else "+1", complete)
+	_floating_text(pos + Vector2(0, -50), tr("OK !") if complete else "+1", complete)
 
 
 # Fin d'un cycle : bouffée de vapeur au-dessus de la machine.

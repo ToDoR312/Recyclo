@@ -4,9 +4,9 @@ from kit import *; import machines as M
 out=sys.argv[1]; os.makedirs(out,exist_ok=True); tmp="/tmp/w.png"; reset(); studio(24); F=8
 # Convoyeurs : 4 lignes droites (droite, bas, gauche, haut) puis 8 virages.
 # Chaque image dépasse de la case (1,1 x 1,3) : les rails, surélevés, débordent vers le haut.
-F=16; BW,BH=1.1,1.3; PW,PH=round(BW*PPC),round(BH*PPC)
+F=16; ROWS=[int(a) for a in sys.argv if a.isdigit()] or range(12); BW,BH=1.1,1.3; PW,PH=round(BW*PPC),round(BH*PPC)
 S=Image.new('RGBA',(PW*F,PH*12))
-for r in range(12):
+for r in ROWS:
     for k in range(F):
         clear(); M.belt(k/F,r>=4)
         if r>=8:                          # virage inverse : miroir vertical (entre à gauche, sort en bas)

@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_v277t"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_4fj0n"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_kxd5a"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_buiuk"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_1jvdm"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="6_l0ki4"]
+[ext_resource type="Resource" path="res://data/buildings/vulcanizer.tres" id="7_m6mer"]
+[ext_resource type="Resource" path="res://data/buildings/steelworks.tres" id="8_lrhjl"]
+[ext_resource type="Resource" path="res://data/buildings/extractor.tres" id="9_pl2f3"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="10_44uwv"]
+[ext_resource type="Resource" path="res://data/buildings/battery_asm.tres" id="11_h0xr5"]
+[ext_resource type="Resource" path="res://data/buildings/wheel_asm.tres" id="12_14a0m"]
+[ext_resource type="Resource" path="res://data/buildings/motor_asm.tres" id="13_kcbne"]
+[ext_resource type="Resource" path="res://data/buildings/scooter_asm.tres" id="14_j1qnx"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="15_agowr"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="16_uiu4a"]
+[ext_resource type="Resource" path="res://data/items/tire.tres" id="17_fchxv"]
+[ext_resource type="Resource" path="res://data/items/scrap.tres" id="18_4h7lo"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="19_gqtm6"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="20_buef6"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="21_41wkm"]
+[ext_resource type="Resource" path="res://data/items/scooter.tres" id="22_cxvdv"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="23_h5puo"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="24_draqc"]
+
+[sub_resource type="Resource" id="Resource_tmluo"]
+script = ExtResource("15_agowr")
+cell = Vector2i(16, 0)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("17_fchxv")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_l6c3f"]
+script = ExtResource("15_agowr")
+cell = Vector2i(11, 12)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("18_4h7lo")])
+counts = Array[int]([12])
+
+[sub_resource type="Resource" id="Resource_6b7cf"]
+script = ExtResource("15_agowr")
+cell = Vector2i(6, -1)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("19_gqtm6")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_s3rp7"]
+script = ExtResource("15_agowr")
+cell = Vector2i(-1, 9)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("20_buef6")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_tesf2"]
+script = ExtResource("15_agowr")
+cell = Vector2i(5, 12)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("21_41wkm")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_yfdlc"]
+script = ExtResource("15_agowr")
+cell = Vector2i(16, 7)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("22_cxvdv")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_htx7q"]
+script = ExtResource("15_agowr")
+cell = Vector2i(-1, 1)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("16_uiu4a")]([ExtResource("23_h5puo")])
+counts = Array[int]([8])
+
+[resource]
+script = ExtResource("24_draqc")
+order = 29
+chapter = 6
+display_name = "En trottinette"
+tip = "L'atelier de trottinettes a quatre entrées, sur trois côtés. Place-le en premier."
+grid_size = Vector2i(16, 12)
+obstacles = Array[Vector2i]([Vector2i(2, 1), Vector2i(3, 3), Vector2i(3, 7), Vector2i(3, 11), Vector2i(5, 3), Vector2i(7, 4), Vector2i(8, 8), Vector2i(9, 9), Vector2i(10, 7), Vector2i(11, 6), Vector2i(12, 4), Vector2i(13, 7)])
+inputs = Array[ExtResource("15_agowr")]([SubResource("Resource_tmluo"), SubResource("Resource_l6c3f"), SubResource("Resource_6b7cf"), SubResource("Resource_s3rp7"), SubResource("Resource_tesf2")])
+outputs = Array[ExtResource("15_agowr")]([SubResource("Resource_yfdlc"), SubResource("Resource_htx7q")])
+available_buildings = Array[ExtResource("1_v277t")]([ExtResource("2_4fj0n"), ExtResource("3_kxd5a"), ExtResource("4_buiuk"), ExtResource("5_1jvdm"), ExtResource("6_l0ki4"), ExtResource("7_m6mer"), ExtResource("8_lrhjl"), ExtResource("9_pl2f3"), ExtResource("10_44uwv"), ExtResource("11_h0xr5"), ExtResource("12_14a0m"), ExtResource("13_kcbne"), ExtResource("14_j1qnx")])
+three_star_cells = 99
+two_star_cells = 118

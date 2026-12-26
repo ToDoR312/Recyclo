@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_qdcj6"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_hfc34"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_dud4c"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_pvb7c"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_di2jp"]
+[ext_resource type="Resource" path="res://data/buildings/sorter2.tres" id="6_ebn6a"]
+[ext_resource type="Resource" path="res://data/buildings/warehouse.tres" id="7_ukaco"]
+[ext_resource type="Resource" path="res://data/buildings/smelter.tres" id="8_rc5q5"]
+[ext_resource type="Resource" path="res://data/buildings/vulcanizer.tres" id="9_tkww5"]
+[ext_resource type="Resource" path="res://data/buildings/steelworks.tres" id="10_gemsm"]
+[ext_resource type="Resource" path="res://data/buildings/extractor.tres" id="11_m0brq"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="12_1gq6h"]
+[ext_resource type="Resource" path="res://data/buildings/battery_asm.tres" id="13_rq06r"]
+[ext_resource type="Resource" path="res://data/buildings/wheel_asm.tres" id="14_7p2sq"]
+[ext_resource type="Resource" path="res://data/buildings/motor_asm.tres" id="15_tafq1"]
+[ext_resource type="Resource" path="res://data/buildings/robot_asm.tres" id="16_hye6o"]
+[ext_resource type="Resource" path="res://data/buildings/bike_asm.tres" id="17_lsw30"]
+[ext_resource type="Resource" path="res://data/buildings/scooter_asm.tres" id="18_qr1no"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="19_4pxm3"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="20_k6mxv"]
+[ext_resource type="Resource" path="res://data/items/tire.tres" id="21_lek2j"]
+[ext_resource type="Resource" path="res://data/items/scrap.tres" id="22_cgctk"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="23_85b1q"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="24_fyty8"]
+[ext_resource type="Resource" path="res://data/items/can.tres" id="25_qar4u"]
+[ext_resource type="Resource" path="res://data/items/bike.tres" id="26_y3oej"]
+[ext_resource type="Resource" path="res://data/items/scooter.tres" id="27_pf80i"]
+[ext_resource type="Resource" path="res://data/items/robot.tres" id="28_binqe"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="29_iiaks"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="30_momt0"]
+
+[sub_resource type="Resource" id="Resource_n1mjr"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(4, -1)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("21_lek2j"), ExtResource("22_cgctk")])
+counts = Array[int]([16, 16])
+
+[sub_resource type="Resource" id="Resource_ipdw1"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(10, 15)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("21_lek2j"), ExtResource("22_cgctk")])
+counts = Array[int]([8, 12])
+
+[sub_resource type="Resource" id="Resource_1gvjb"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(-1, 12)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("23_85b1q")])
+counts = Array[int]([12])
+
+[sub_resource type="Resource" id="Resource_vpwkx"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(23, 14)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("24_fyty8")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_b4gdf"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(23, 5)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("25_qar4u")])
+counts = Array[int]([32])
+
+[sub_resource type="Resource" id="Resource_lq4um"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(16, 15)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("26_y3oej")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_d1dfx"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(11, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("27_pf80i")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_w6i1b"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(-1, 6)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("28_binqe")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_aqgci"]
+script = ExtResource("19_4pxm3")
+cell = Vector2i(19, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("20_k6mxv")]([ExtResource("29_iiaks")])
+counts = Array[int]([8])
+
+[resource]
+script = ExtResource("30_momt0")
+order = 40
+chapter = 8
+display_name = "Cyclotourisme"
+grid_size = Vector2i(23, 15)
+obstacles = Array[Vector2i]([Vector2i(2, 5), Vector2i(2, 6), Vector2i(2, 7), Vector2i(2, 8), Vector2i(8, 12), Vector2i(8, 13), Vector2i(9, 12), Vector2i(9, 13), Vector2i(13, 0), Vector2i(14, 11), Vector2i(14, 12), Vector2i(15, 11), Vector2i(15, 12), Vector2i(18, 11)])
+inputs = Array[ExtResource("19_4pxm3")]([SubResource("Resource_n1mjr"), SubResource("Resource_ipdw1"), SubResource("Resource_1gvjb"), SubResource("Resource_vpwkx"), SubResource("Resource_b4gdf")])
+outputs = Array[ExtResource("19_4pxm3")]([SubResource("Resource_lq4um"), SubResource("Resource_d1dfx"), SubResource("Resource_w6i1b"), SubResource("Resource_aqgci")])
+available_buildings = Array[ExtResource("1_qdcj6")]([ExtResource("2_hfc34"), ExtResource("3_dud4c"), ExtResource("4_pvb7c"), ExtResource("5_di2jp"), ExtResource("6_ebn6a"), ExtResource("7_ukaco"), ExtResource("8_rc5q5"), ExtResource("9_tkww5"), ExtResource("10_gemsm"), ExtResource("11_m0brq"), ExtResource("12_1gq6h"), ExtResource("13_rq06r"), ExtResource("14_7p2sq"), ExtResource("15_tafq1"), ExtResource("16_hye6o"), ExtResource("17_lsw30"), ExtResource("18_qr1no")])
+three_star_cells = 176
+two_star_cells = 208

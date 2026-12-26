@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_0wfjh"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="2_8prpi"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="3_k7hu2"]
+[ext_resource type="Resource" path="res://data/items/bike.tres" id="4_b84cl"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="5_hhoom"]
+
+[resource]
+script = ExtResource("5_hhoom")
+input_items = Array[ExtResource("1_0wfjh")]([ExtResource("2_8prpi"), ExtResource("3_k7hu2")])
+input_counts = Array[int]([2, 1])
+output_items = Array[ExtResource("1_0wfjh")]([ExtResource("4_b84cl")])
+output_counts = Array[int]([1])
+craft_time = 2.5

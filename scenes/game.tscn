@@ -26,10 +26,10 @@ script = ExtResource("2")
 [node name="Ground" type="TextureRect" parent="World/WorldDecor"]
 z_index = -20
 layout_mode = 0
-offset_left = -4096
-offset_top = -4096
-offset_right = 4096
-offset_bottom = 4096
+offset_left = -8192
+offset_top = -8192
+offset_right = 12288
+offset_bottom = 12288
 mouse_filter = 2
 texture = ExtResource("3")
 stretch_mode = 1
@@ -56,11 +56,11 @@ patch_margin_bottom = 240
 script = ExtResource("5")
 
 [node name="ItemLayer" type="Node2D" parent="World"]
-z_index = 9
+z_index = 20
 script = ExtResource("6")
 
 [node name="Fx" type="Node2D" parent="World"]
-z_index = 60
+z_index = 70
 script = ExtResource("7")
 
 [node name="Camera" type="Camera2D" parent="World"]
@@ -70,7 +70,7 @@ script = ExtResource("8")
 script = ExtResource("9")
 
 [node name="BuildController" type="Node2D" parent="World"]
-z_index = 50
+z_index = 60
 script = ExtResource("10")
 
 [node name="GameUI" parent="." instance=ExtResource("11")]

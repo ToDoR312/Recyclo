@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/steelworks.png" id="1_hounk"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_tu2a8"]
+[ext_resource type="Resource" path="res://data/recipes/steelworks.tres" id="3_g2ays"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_4rdpy"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_xso4t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/steelworks.png" id="6_ruohx"]
+
+[resource]
+script = ExtResource("5_xso4t")
+id = &"steelworks"
+display_name = "Aciérie"
+description = "Refond la ferraille en acier."
+scene = ExtResource("4_4rdpy")
+recipe = ExtResource("3_g2ays")
+sheet = ExtResource("6_ruohx")
+anim_path = "res://assets/sprites/buildings/steelworks_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.3, 0.61875, 0.7), Rect2(0, -0.3, 0.7, 0.61875), Rect2(0, -0.3, 0.61875, 0.7), Rect2(0, -0.3, 0.7, 0.61875)])
+anim_time = 1.0667
+icon = ExtResource("1_hounk")

@@ -1,21 +1,22 @@
 [gd_resource type="Resource" script_class="BuildingData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/splitter.png" id="1_138kr"]
-[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_k31j5"]
-[ext_resource type="PackedScene" path="res://scenes/buildings/splitter.tscn" id="3_1ueyg"]
-[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="4_bh2ia"]
-[ext_resource type="Texture2D" path="res://assets/sprites/buildings/splitter.png" id="5_ypsic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/connectors.png" id="1_k31j5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/splitter.png" id="2_1ueyg"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="3_bh2ia"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/splitter.tscn" id="4_ypsic"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_ip67y"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/splitter.png" id="6_syj8c"]
 
 [resource]
-script = ExtResource("4_bh2ia")
+script = ExtResource("5_ip67y")
 id = &"splitter"
 display_name = "Séparateur"
 description = "Distribue les objets à tour de rôle entre ses sorties libres."
-scene = ExtResource("3_1ueyg")
+scene = ExtResource("4_ypsic")
 rotatable = false
-sheet = ExtResource("5_ypsic")
-anim_path = "res://assets/sprites/buildings/splitter_anim.webp"
-anim_tops = Array[int]([0])
+sheet = ExtResource("6_syj8c")
+connectors = ExtResource("1_k31j5")
+anim_path = "res://assets/sprites/buildings/splitter_anim"
 anim_areas = Array[Rect2]([Rect2(0, -0.1, 0.4625, 0.4625)])
 anim_time = 1.0667
-icon = ExtResource("1_138kr")
+icon = ExtResource("2_1ueyg")

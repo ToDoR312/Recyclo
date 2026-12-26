@@ -247,7 +247,7 @@ alignment = 1
 
 [node name="X1" type="Button" parent="Root/RunColumn/Speeds"]
 layout_mode = 2
-custom_minimum_size = Vector2(78, 58)
+custom_minimum_size = Vector2(62, 58)
 theme_override_font_sizes/font_size = 24
 text = "x1"
 script = ExtResource("5")
@@ -255,7 +255,7 @@ base_color = Color(0.121569, 0.164706, 0.227451, 1)
 
 [node name="X2" type="Button" parent="Root/RunColumn/Speeds"]
 layout_mode = 2
-custom_minimum_size = Vector2(78, 58)
+custom_minimum_size = Vector2(62, 58)
 theme_override_font_sizes/font_size = 24
 text = "x2"
 script = ExtResource("5")
@@ -263,9 +263,17 @@ base_color = Color(0.121569, 0.164706, 0.227451, 1)
 
 [node name="X4" type="Button" parent="Root/RunColumn/Speeds"]
 layout_mode = 2
-custom_minimum_size = Vector2(78, 58)
+custom_minimum_size = Vector2(62, 58)
 theme_override_font_sizes/font_size = 24
 text = "x4"
+script = ExtResource("5")
+base_color = Color(0.121569, 0.164706, 0.227451, 1)
+
+[node name="X8" type="Button" parent="Root/RunColumn/Speeds"]
+layout_mode = 2
+custom_minimum_size = Vector2(62, 58)
+theme_override_font_sizes/font_size = 24
+text = "x8"
 script = ExtResource("5")
 base_color = Color(0.121569, 0.164706, 0.227451, 1)
 
@@ -356,4 +364,5 @@ visible = false
 [connection signal="pressed" from="Root/RunColumn/Speeds/X1" to="." method="_on_speed_pressed" binds= [1]]
 [connection signal="pressed" from="Root/RunColumn/Speeds/X2" to="." method="_on_speed_pressed" binds= [2]]
 [connection signal="pressed" from="Root/RunColumn/Speeds/X4" to="." method="_on_speed_pressed" binds= [4]]
+[connection signal="pressed" from="Root/RunColumn/Speeds/X8" to="." method="_on_speed_pressed" binds= [8]]
 [connection signal="pressed" from="Root/RunColumn/Run" to="." method="_on_run_pressed"]

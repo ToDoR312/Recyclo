@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_11u86"]
+[ext_resource type="Resource" path="res://data/items/lithium.tres" id="2_fgo05"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="3_0ywfn"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="4_oqmyn"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="5_88tek"]
+
+[resource]
+script = ExtResource("5_88tek")
+input_items = Array[ExtResource("1_11u86")]([ExtResource("2_fgo05"), ExtResource("3_0ywfn")])
+input_counts = Array[int]([1, 1])
+output_items = Array[ExtResource("1_11u86")]([ExtResource("4_oqmyn")])
+output_counts = Array[int]([1])
+craft_time = 1.5

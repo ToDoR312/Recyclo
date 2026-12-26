@@ -1,6 +1,6 @@
 """machines.py : bâtiments, orientés vers la DROITE (+X). t = avancement de l'animation (0..1)."""
 from kit import *
-DEEP = dict(teal="#178f78", purple="#7550b0", amber="#dd9017", orange="#ea7526", dblue="#1b4a78")
+DEEP = dict(red="#b8422f", green="#36944a", blue="#2f70ae", pink="#c95f80", steel="#4a5666", dgreen="#1a5946", yellow="#d9ab2f", teal="#178f78", purple="#7550b0", amber="#dd9017", orange="#ea7526", dblue="#1b4a78")
 S, C, PI2 = math.sin, math.cos, 2 * math.pi
 
 def base(w, h, col, bh=.3, trim="navy"):
@@ -129,23 +129,39 @@ def screen_dis(t):   # Démonteur d'écrans (2x2)
     for k in range(3): cyl(.3 + k * .12, -.68, .46, .03, .03, mat("red", .4, glow=1 if int(t * 3) == k else 0))
 
 # --- Logistique ----------------------------------------------------------------------
+def connectors(t=0):
+    """Socle commun des petits bâtiments : quatre départs de convoyeur, avec les mêmes profils que `belt`.
+    Il est affiché dans la couche des tapis, sous le bâtiment : les rails se suivent donc sans coupure."""
+    e = .008; rail = lambda s: rounded(s * .36, .14, .03, .145, .035)
+    for a in range(0, 360, 90):
+        path = lambda L, y: (L, y)
+        o = [sweep([(-.4, 0), (.4, 0), (.4, .05), (-.4, .05)], 0, .5 + e, path, ("navy", .6)), sweep([(-.29, .05), (.29, .05), (.29, .09), (-.29, .09)], 0, .5 + e, path, ("belt", .75))]
+        for s in (-1, 1):
+            o.append(sweep(rail(s), .29, .5 + e, path, ("amber", .4)))
+            o.append(sweep([(s * .36 - .028, .14), (s * .36 + .028, .14), (s * .36 + .028, .152), (s * .36 - .028, .152)], .332, .5 + e, path, ("yellow", .4)))
+            o.append(sweep(rail(s), .5 + e, 1.4, path, ("amber", .4), True))          # voisin : ombre seulement
+        group(o, rz=a)
+    for x in (-.36, .36):
+        for y in (-.36, .36): box(x, y, .06, .14, .14, .0852, mat("amber", .4), .02); cyl(x, y, .144, .03, .016, mat("navy", .4), n=16)
+def hood(a, col, r=.36, h=.2):
+    """Tunnel entre les rails, du corps du bâtiment jusqu'au bord de la case ; bouche sombre au bout."""
+    L = .5 - r
+    group(new_objs(lambda: (box(r + L / 2, 0, .09, L, .56, h - .09, mat(col, .42), .02), box(.485, 0, .092, .034, .44, h - .125, mat("black", .8), .004))), rz=a)
+def tag(a, p, z, col="white"): group(new_objs(lambda: poly(p, z, .02, mat(col, .4), .004)), rz=a)
+
 def splitter(t):     # Séparateur
-    box(0, 0, 0, .98, .98, .1, mat("dark", .5), .03); box(0, 0, .08, .8, .8, .16, mat("green", .42), .07)
-    for a in range(0, 360, 90): group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .14, mat("dgreen", .4), .02), poly([(.24, -.12), (.24, .12), (.38, 0)], .24, .02, mat("white", .4), .004))), rz=a)
-    cyl(0, 0, .22, .22, .05, mat("dgreen", .4))
+    for a in range(0, 360, 90): hood(a, "dgreen"); tag(a, [(.25, -.12), (.25, .12), (.38, 0)], .245)
+    box(0, 0, .05, .8, .8, .19, mat("green", .42), .07); cyl(0, 0, .22, .22, .05, mat("dgreen", .4))
     g = new_objs(lambda: (box(0, 0, .27, .34, .07, .05, mat("yellow", .4), .02), box(0, 0, .27, .07, .34, .05, mat("yellow", .4), .02))); group(g, rz=180 * t)
 
 def junction(t):     # Croisement
-    box(0, 0, 0, .98, .98, .08, mat("belt", .6), .01)
-    for a, z in ((0, .145), (90, .1435)):         # mêmes rails que les convoyeurs ; hauteurs décalées : pas de faces confondues
-        for s in (-1, 1): group([sweep(rounded(s * .36, .14, .03, z, .035), 0, 1, lambda L, y: (L - .5, y), ("amber", .4)),
-                                 sweep([(s * .36 - .028, z - .01), (s * .36 + .028, z - .01), (s * .36 + .028, z + .007), (s * .36 - .028, z + .007)], 0, 1, lambda L, y: (L - .5, y), ("yellow", .4))], rz=a)
-    box(0, 0, .08, .56, .56, .2, mat("steel", .42), .06); box(0, 0, .27, .4, .13, .03, mat("cream", .5), .02); box(0, 0, .275, .13, .4, .03, mat("cream", .5), .02)
+    for a in range(0, 360, 90): hood(a, "steel", .24, .19)
+    box(0, 0, .05, .58, .58, .24, mat("#74859c", .42), .06); box(0, 0, .28, .4, .13, .03, mat("cream", .5), .02); box(0, 0, .285, .13, .4, .03, mat("cream", .5), .02)
 
 def sorter(t):       # Trieur
-    box(0, 0, 0, .98, .98, .1, mat("dark", .5), .03); box(0, 0, .08, .82, .82, .17, mat("purple", .42), .07)
-    def lab(c, a): group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .15, mat(c, .4), .02), poly([(.33, -.11), (.33, .11), (.45, 0)], .25, .02, mat("white", .4), .004))), rz=a)
-    lab("green", 0); lab("steel", 90); lab("steel", 270); group(new_objs(lambda: (box(.43, 0, .03, .12, .56, .15, mat("amber", .4), .02), poly([(.45, -.11), (.45, .11), (.33, 0)], .25, .02, mat("navy", .4), .004))), rz=180)
+    IN, OUT = [(.38, -.11), (.38, .11), (.26, 0)], [(.27, -.11), (.27, .11), (.39, 0)]
+    for a, c in ((0, "green"), (90, "steel"), (270, "steel"), (180, "amber")): hood(a, c); tag(a, IN if a == 180 else OUT, .255)
+    box(0, 0, .05, .82, .82, .2, mat("purple", .42), .07)
     cyl(0, 0, .24, .3, .06, mat("navy", .4)); cyl(0, 0, .29, .25, .02, mat("cream", .5))
     a = PI2 * t; ball(.275 * C(a), .275 * S(a), .31, .035, mat("#7dfcff", .2, glow=2.5), sub=2)
 
@@ -171,13 +187,6 @@ def path_arc(L, y):
     if L < 0: return (-.5 + L, y * -1)
     if L > ARC: return (y, .5 + L - ARC)
     a = -math.pi / 2 + L / .5; return (-.5 + (.5 + y) * C(a), .5 + (.5 + y) * S(a))
-def warp(s):
-    """Avancement logique (0..1) -> longueur dans le virage. Pente 1 aux deux bouts :
-    les chevrons gardent leur vitesse et leur écart au passage du raccord."""
-    if s < 0: return s
-    if s > 1: return ARC + s - 1
-    return s - (1 - ARC) * (3 * s * s - 2 * s ** 3)
-
 def sweep(profile, L0, L1, path, m, hidden=False):
     """Balaye un profil fermé [(y, z)...] le long du chemin. hidden : invisible, mais projette ses ombres."""
     n = max(1, round((L1 - L0) * 60)); k = len(profile); v = []; f = []
@@ -220,14 +229,157 @@ def belt(t, turn=False, x0=-.5, length=1.0):
             x, y = path(k * T, s * .435); a = math.degrees(k * T / .5) if turn else 0
             box(x, y, .015, .16, .05, .07, mat("dblue", .4), .015, rot=(0, 0, a))
     for q in range(-2, math.ceil(4 * (1 if turn else T)) + 2):                     # chevrons : période 0,25 en avancement logique
-        s = q * .25 + .25 * t; L = warp(s) if turn else s; ys = [-.19 + .19 * i / 6 for i in range(13)]
-        front = [(L + .14 - .1 * abs(y) / .19, y) for y in ys]; back = [(L + .085 - .1 * abs(y) / .19, y) for y in ys]
-        cl = lambda P: [path(min(max(l, -e), T + e), y) for l, y in P]
-        if L + .14 <= -e or L - .02 >= T + e: continue
-        # faces plates sans épaisseur : un chevron coupé au bord de la case ne laisse aucun trait
-        A, B = cl(front), cl(back); n = len(A); me = bpy.data.meshes.new("chevron")
-        me.from_pydata([(*p, .0925) for p in B + A], [], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]); me.materials.append(mat("belt2", .6))
-        o = bpy.data.objects.new("chevron", me); bpy.context.collection.objects.link(o)
+        s = q * .25 + .25 * t + REF; chevron(s if not turn or s < 0 else s * T if s < 1 else T + s - 1, T, path, turn, e)      # virage : espacement régulier
+
+REF = .07             # centre du chevron, derrière sa pointe
+def chevron(L, T, path, turn, e):
+    """Chevron plat et RIGIDE : il tourne d'un bloc dans les virages, sans se déformer."""
+    if not -.2 < L < T + .2: return
+    if not turn or L <= 0 or L >= T: ang = math.pi / 2 if turn and L >= T else 0.
+    else: ang = math.pi / 2 * min(max((L - .06) / (T - .12), 0), 1)               # droit près des bords : raccord avec la case voisine
+    cx, cy = path(L, 0); ca, sa = math.cos(ang), math.sin(ang); xa, xb = path(0, 0)[0] - e, path(T, 0)
+    for s in (-1, 1):                    # deux bras, coupés net au bord de la case
+        P = [(cx + u * ca - v * sa, cy + u * sa + v * ca) for u, v in ((.07, 0), (-.03, s * .19), (-.085, s * .19), (.015, 0))]
+        P = clip(P, lambda p: p[0] - xa); P = clip(P, (lambda p: xb[1] + e - p[1]) if turn else (lambda p: xb[0] + e - p[0]))
+        if len(P) < 3: continue
+        me = bpy.data.meshes.new("chevron"); me.from_pydata([(x, y, .0925) for x, y in P], [], [tuple(range(len(P)))]); me.materials.append(mat("belt2", .6))
+        bpy.context.collection.objects.link(bpy.data.objects.new("chevron", me))
+def clip(P, f):
+    """Garde la partie du polygone où f >= 0."""
+    R = []
+    for i, p in enumerate(P):
+        q = P[(i + 1) % len(P)]; a, b = f(p), f(q)
+        if a >= 0: R.append(p)
+        if a * b < 0: k = a / (a - b); R.append((p[0] + k * (q[0] - p[0]), p[1] + k * (q[1] - p[1])))
+    return R
+
+# --- Électronique et véhicules --------------------------------------------------------
+def ports(w, h, ins, outs):
+    """Bouches et goulottes à partir des ports du jeu : [(colonne, ligne, côté)], ligne 0 en haut."""
+    for lst, out in ((ins, False), (outs, True)):
+        for c, l, s in lst: mouth(c - (w - 1) / 2, (h - 1) / 2 - l, s, out)
+def lights(x, y, z, t, n=3, dx=.14):
+    for k in range(n): cyl(x + k * dx, y, z, .035, .03, mat(["red", "yellow", "green", "blue"][k % 4], .4, glow=1.0 if int(t * n) == k else 0))
+def desk(x, y, z, w=.5, d=.3, rz=0):
+    """Pupitre : écran et boutons."""
+    group(new_objs(lambda: (box(0, 0, 0, w, d, .11, mat("cream", .5), .035), box(-w * .12, .02, .105, w * .5, d * .6, .015, mat("glass", .2, glow=.45), .01), cyl(w * .32, 0, .105, .032, .03, mat("red", .4)))), x, y, z, rz=rz)
+def tyre(x, y, z, r, t, rim="alu", h=.11):
+    """Roue posée à plat, qui tourne d'un cinquième de tour par boucle."""
+    cyl(x, y, z, r, h, mat("rubber", .7), bev=.03); cyl(x, y, z + h * .6, r * .66, h * .55, mat(rim, .35), bev=.012)
+    for k in range(5): a = PI2 * (k + t) / 5; box(x + r * .34 * C(a), y + r * .34 * S(a), z + h, r * .5, r * .15, .03, mat("white", .4), .008, rot=(0, 0, math.degrees(a)))
+    cyl(x, y, z + h, r * .2, .05, mat("red", .4))
+
+def vulcanizer(t):   # Vulcaniseur : pneus -> caoutchouc
+    one("steel", .34); cyl(0, 0, .38, .31, .12, mat("dark", .5)); torus(0, 0, .5, .245, .06, mat("rubber", .7))
+    for k in range(10): a = PI2 * (k + t) / 10; box(.245 * C(a), .245 * S(a), .53, .14, .03, .04, mat("belt2", .6), .006, rot=(0, 0, math.degrees(a)))
+    cyl(0, 0, .46, .13, .1 + .05 * S(PI2 * t) ** 2, mat("pink", .4)); cyl(0, 0, .56 + .05 * S(PI2 * t) ** 2, .06, .03, mat("cream", .4))
+
+def steelworks(t):   # Aciérie : ferraille -> acier
+    one("dblue", .34); box(0, 0, .38, .6, .6, .1, mat("dark", .5), .05); p = .5 + .5 * S(PI2 * t)
+    box(0, 0, .43, .5, .24, .07, mat("orange", .3, glow=1.0 + .9 * p), .02)
+    z = .5 + .09 * S(math.pi * t) ** 2
+    for s in (-1, 1): box(s * .17, 0, z, .17, .4, .12, mat("alu", .35, .4), .03); box(s * .17, 0, z + .11, .08, .3, .02, mat("amber", .4), .006)
+    for s in (-1, 1): cyl(0, s * .26, .42, .04, .16, mat("steel", .4))
+
+def extractor(t):    # Extracteur : batteries usées -> lithium
+    one("purple", .34); cyl(0, 0, .38, .32, .08, mat("dark", .5)); torus(0, 0, .46, .29, .03, mat("alu", .3, .5))
+    cyl(0, 0, .44, .24, .05, mat("#cdb6fb", .2, glow=.25 + .25 * S(PI2 * t) ** 2))
+    for k in range(6):
+        a = PI2 * k / 6; q = (t + k / 6) % 1; h = .06 + .16 * S(math.pi * q); cyl(.15 * C(a), .15 * S(a), .47, .055, h, mat("#e6d9ff", .2, glow=.3), r2=.012, n=6, bev=.004)
+    cyl(0, 0, .47, .06, .12, mat("purple", .4))
+
+def pc_dis(t):       # Démonteur d'ordinateurs (2x2)
+    base(2, 2, "green", .3); ports(2, 2, [(0, 0, "L")], [(1, 0, "R"), (1, 1, "R"), (0, 1, "D")])
+    box(0, .06, .36, 1.16, 1.0, .06, mat("dark", .5), .04); box(0, .06, .42, .66, .46, .05, mat("#54698a", .45), .03); box(0, .06, .465, .5, .32, .02, mat("teal", .4), .01)
+    y = .06 + .34 * S(PI2 * t)
+    for s in (-1, 1): box(s * .52, .06, .42, .06, 1.0, .1, mat("alu", .35, .4), .015)
+    box(0, y, .6, 1.12, .13, .09, mat("amber", .4), .03); x = .3 * C(PI2 * t); box(x, y, .56, .2, .2, .19, mat("navy", .4), .03); cyl(x, y, .5, .04, .08, mat("red", .3, glow=1.6)); cyl(x, y, .75, .055, .03, mat("yellow", .4))
+    desk(.42, -.72, .37, .46, .24)
+
+def battery_asm(t):  # Assembleur de batteries (2x1)
+    base(2, 1, "yellow", .3, "black"); ports(2, 1, [(0, 0, "L"), (1, 0, "U")], [(1, 0, "R")])
+    box(-.08, -.02, .37, 1.3, .5, .05, mat("dark", .5), .04)
+    for k in range(3): x = -.5 + k * .4; box(x, -.02, .42, .26, .34, .16, mat("green", .4), .03); box(x, -.02, .57, .28, .36, .03, mat("navy", .45), .012)
+    x = -.1 + .4 * C(PI2 * t); z = .72 - .06 * S(PI2 * 2 * t)
+    box(-.1, -.02, .86, 1.24, .1, .06, mat("alu", .35, .4), .02); box(x, -.02, z, .2, .26, .16, mat("red", .42), .035)
+    for s in (-1, 1): cyl(x + s * .055, -.02, z - .08, .025, .09, mat("copper", .35)); box(-.1 + s * .64, -.02, .37, .07, .12, .52, mat("steel", .4), .02)
+
+def speaker_asm(t):  # Assembleur d'enceintes (2x2)
+    base(2, 2, "orange", .3); ports(2, 2, [(0, 0, "L"), (0, 1, "L"), (1, 1, "D")], [(1, 0, "R")])
+    cyl(-.05, .05, .35, .55, .07, mat("dark", .5)); torus(-.05, .05, .42, .52, .03, mat("yellow", .4)); q = S(PI2 * t)
+    cyl(-.05, .05, .42, .4, .05, mat("alu", .35)); cyl(-.05, .05, .45, .34, .06 + .03 * q, mat("navy", .5), r2=.26); ball(-.05, .05, .52 + .05 * q, .15, mat("amber", .4), (1, 1, .6))
+    for k in range(6): a = PI2 * (k + t) / 6; cyl(-.05 + .46 * C(a), .05 + .46 * S(a), .44, .035, .05, mat("teal", .4))
+    desk(-.42, -.72, .37, .44, .22); lights(.52, .72, .37, t, 3, .13)
+
+def tablet_asm(t):   # Assembleur de tablettes (3x2)
+    base(3, 2, "blue", .3); ports(3, 2, [(0, 0, "L"), (0, 1, "L"), (1, 0, "U")], [(2, 1, "R")])
+    box(-.1, -.1, .36, 1.7, .9, .06, mat("dark", .5), .05); box(-.1, -.1, .42, .62, .74, .07, mat("navy", .4), .04); box(-.1, -.08, .485, .5, .56, .014, mat("#5cc8f2", .25, glow=.35 + .35 * S(PI2 * t)), .02)
+    for i, c in enumerate(["amber", "green", "red", "purple", "yellow", "cream"]): box(-.24 + (i % 3) * .14, .04 - (i // 3) * .15, .497, .09, .09, .014, mat(c, .4), .02)
+    arm(-.78, -.1, .36, 14 * S(PI2 * t) + 2, .42, "cream"); arm(.6, -.1, .36, 180 + 14 * C(PI2 * t), .42, "cream")
+    desk(1.05, .62, .37, .5, .3); lights(-.7, -.76, .37, t, 3); gear(1.08, -.08, .37, .2, .07, mat("amber", .4), 8, 45 * t)
+
+def wheel_asm(t):    # Assembleur de roues (2x2)
+    base(2, 2, "dgreen", .3); ports(2, 2, [(0, 0, "L"), (1, 1, "D")], [(1, 0, "R")])
+    cyl(-.06, .04, .35, .56, .06, mat("dark", .5)); torus(-.06, .04, .41, .55, .025, mat("yellow", .4)); tyre(-.06, .04, .42, .44, t, h=.16)
+    arm(.62, .64, .36, 222 + 10 * S(PI2 * t), .34, "amber"); desk(-.46, -.72, .37, .44, .22)
+
+def motor_asm(t):    # Assembleur de moteurs (2x2)
+    base(2, 2, "red", .3); ports(2, 2, [(0, 0, "L"), (1, 0, "U")], [(1, 1, "R")])
+    box(-.06, -.02, .36, 1.2, .84, .06, mat("dark", .5), .05)
+    def rotor():
+        cyl(0, 0, -.42, .06, .92, mat("alu", .3, .4)); cyl(0, 0, -.27, .24, .5, mat("copper", .4), bev=.03)
+        for k in range(6): a = PI2 * (k + t) / 6; box(.24 * C(a), .24 * S(a), -.25, .06, .05, .46, mat("blue", .4), .012, rot=(0, 0, math.degrees(a)))
+        cyl(0, 0, .26, .17, .06, mat("cream", .4))
+    group(new_objs(rotor), -.06, 0, .66, ry=90)
+    for s in (-1, 1): box(-.06 + s * .42, 0, .42, .1, .3, .3, mat("navy", .45), .035)
+    gear(.6, -.02, .37, .2, .08, mat("amber", .4), 8, 45 * t); desk(-.4, -.72, .37, .46, .22); lights(.2, -.74, .37, t)
+
+def bike_asm(t):     # Atelier de vélos (3x2)
+    base(3, 2, "purple", .3); ports(3, 2, [(0, 0, "L"), (0, 1, "L")], [(2, 0, "R")])
+    box(0, 0, .36, 2.0, 1.0, .06, mat("dark", .5), .05); m = mat("red", .4)
+    tyre(-.55, -.04, .42, .34, t, h=.08); tyre(.55, -.04, .42, .34, t, h=.08)
+    def bar(a, b, r=.045): dx, dy = b[0] - a[0], b[1] - a[1]; box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .52, math.hypot(dx, dy) + .05, r * 2, .08, m, .025, rot=(0, 0, math.degrees(math.atan2(dy, dx))))
+    for a, b in (((-.55, -.04), (-.2, .3)), ((-.2, .3), (.36, .3)), ((-.2, .3), (-.04, -.06)), ((-.04, -.06), (.36, .3)), ((-.55, -.04), (-.04, -.06)), ((.36, .3), (.55, -.04))): bar(a, b)
+    box(-.24, .4, .54, .24, .1, .06, mat("navy", .5), .02); box(.4, .42, .54, .08, .26, .06, mat("navy", .5), .02)
+    arm(-1.05, .1, .36, 6 + 14 * S(PI2 * t), .4, "cream"); arm(1.1, -.3, .36, 162 + 14 * C(PI2 * t), .4, "cream"); lights(-.2, -.76, .37, t, 4)
+
+def scooter_asm(t):  # Atelier de trottinettes (3x3)
+    base(3, 3, "teal", .32); ports(3, 3, [(0, 0, "L"), (0, 2, "L"), (1, 0, "U"), (1, 2, "D")], [(2, 1, "R")])
+    cyl(0, 0, .37, 1.0, .07, mat("dark", .5)); torus(0, 0, .44, .97, .035, mat("yellow", .4)); torus(0, 0, .44, .62, .02, mat("belt2", .5))
+    def sc():
+        box(0, 0, .06, 1.0, .3, .12, mat("orange", .4), .05); box(-.04, 0, .175, .7, .22, .02, mat("navy", .6), .02); box(.52, 0, .08, .12, .16, .3, mat("alu", .35), .04); box(.56, 0, .36, .1, .62, .08, mat("navy", .45), .035)
+    group(new_objs(sc), 0, 0, .44, rz=6 * S(PI2 * t)); tyre(-.62, 0, .46, .19, t, h=.1); tyre(.72, 0, .46, .19, t, h=.1)
+    for a0, ph in ((45, 0), (135, .25), (225, .5), (315, .75)):
+        a = math.radians(a0); arm(1.13 * C(a), 1.13 * S(a), .38, a0 + 180 + 14 * S(PI2 * (t + ph)), .44, "cream")
+    desk(-1.02, 0, .39, .3, .5, 0); lights(-.2, 1.2, .39, t, 4)
+
+def car_asm(t):      # Atelier de voitures (4x4)
+    base(4, 4, "yellow", .32, "black"); ports(4, 4, [(0, 0, "L"), (0, 3, "L"), (1, 0, "U"), (2, 0, "U"), (2, 3, "D")], [(3, 1, "R")])
+    box(0, 0, .37, 3.0, 1.9, .07, mat("dark", .5), .1)
+    for s in (-1, 1): box(0, s * .86, .43, 2.9, .07, .05, mat("amber", .4), .015)
+    def body():
+        box(0, 0, .16, 2.0, 1.02, .34, mat("red", .38), .15); box(-.14, 0, .48, 1.06, .86, .3, mat("#5cc8f2", .2, glow=.1), .12); box(-.14, 0, .74, .8, .74, .07, mat("red", .38), .035)
+        for s in (-1, 1): ball(.97, s * .32, .36, .1, mat("white", .3, glow=.8)); box(-.98, s * .32, .3, .06, .2, .12, mat("navy", .4), .02); box(.35, s * .5, .3, .3, .04, .08, mat("cream", .4), .015)
+        for x in (-.62, .62):
+            for s in (-1, 1): cyl(x, s * .52, .1, .24, .16, mat("rubber", .7), rot=(90, 0, 0), bev=.04); cyl(x, s * .6, .2, .13, .05, mat("alu", .35), rot=(90, 0, 0), bev=.01)
+    body_o = new_objs(body); group(body_o, 0, 0, .42)
+    for x, y, a0, ph in ((-1.35, 1.12, -50, 0), (1.35, 1.12, 230, .25), (-1.35, -1.12, 50, .5), (1.35, -1.12, 130, .75)): arm(x, y, .39, a0 + 13 * S(PI2 * (t + ph)), .62, "cream")
+    x = -.14 + .62 * C(PI2 * t)
+    box(x, 0, 1.02, .16, 1.9, .09, mat("amber", .4), .03); box(x, .3 * S(PI2 * t), .98, .24, .26, .2, mat("navy", .4), .04)
+    desk(-.1, -1.55, .39, .7, .3); lights(.5, -1.55, .39, t, 4)
+
+def sorter2(t):      # Trieur double : filtre 1 tout droit, filtre 2 à droite, le reste à gauche
+    IN, OUT = [(.4, -.1), (.4, .1), (.31, 0)], [(.32, -.1), (.32, .1), (.41, 0)]
+    for a, c in ((0, "green"), (270, "blue"), (90, "steel"), (180, "amber")): hood(a, c); tag(a, IN if a == 180 else OUT, .255)
+    box(0, 0, .05, .82, .82, .2, mat("pink", .42), .07)
+    cyl(0, 0, .24, .33, .06, mat("navy", .4)); cyl(0, 0, .29, .28, .02, mat("cream", .5))
+    for k in (0, .5): a = PI2 * (t + k); ball(.305 * C(a), .305 * S(a), .31, .032, mat("#7dfcff" if k else "yellow", .2, glow=2.2), sub=2)
+
+def warehouse(t):    # Entrepôt : stocke les objets en attente
+    for a in range(0, 360, 90): hood(a, "amber" if a else "green", .36, .26); tag(a, [(.49, -.11), (.49, .11), (.37, 0)] if a else [(.37, -.11), (.37, .11), (.49, 0)], .262, "navy" if a else "white")
+    box(0, 0, .05, .76, .76, .33, mat("brown", .5), .06)
+    box(0, 0, .37, .66, .66, .06, mat("kraft", .5), .03); box(0, 0, .41, .54, .54, .05, mat("dark", .6), .02)
+    for x, y, c in ((-.14, .13, "kraft"), (.13, .14, "#dcae76"), (-.12, -.14, "#dcae76"), (.14, -.12, "kraft")): box(x, y, .43, .23, .23, .1, mat(c, .75), .015); box(x, y, .53, .05, .23, .006, mat("cream", .6), .001)
 
 # --- Décor ---------------------------------------------------------------------------------
 def floor(v):
@@ -266,9 +418,14 @@ def cone(t=0):
 MACHINES = dict(smelter=(smelter, 1, 1, 4, 8), shredder=(shredder, 1, 1, 4, 8), pulper=(pulper, 1, 1, 4, 8), furnace=(furnace, 1, 1, 4, 8),
     flask_asm=(flask_asm, 2, 2, 4, 8), binder=(binder, 2, 2, 4, 8), lamp_asm=(lamp_asm, 2, 2, 4, 8), robot_asm=(robot_asm, 3, 2, 4, 8),
     phone_dis=(phone_dis, 1, 2, 4, 8), screen_dis=(screen_dis, 2, 2, 4, 8),
-    splitter=(splitter, 1, 1, 1, 8), junction=(junction, 1, 1, 1, 1), sorter=(sorter, 1, 1, 4, 8), dock=(dock, 1, 1, 4, 1), bin=(bin_, 1, 1, 4, 1))
+    splitter=(splitter, 1, 1, 1, 8), junction=(junction, 1, 1, 1, 1), sorter=(sorter, 1, 1, 4, 8), vulcanizer=(vulcanizer, 1, 1, 4, 8), steelworks=(steelworks, 1, 1, 4, 8), extractor=(extractor, 1, 1, 4, 8),
+    pc_dis=(pc_dis, 2, 2, 4, 8), battery_asm=(battery_asm, 2, 1, 4, 8), speaker_asm=(speaker_asm, 2, 2, 4, 8), tablet_asm=(tablet_asm, 3, 2, 4, 8), wheel_asm=(wheel_asm, 2, 2, 4, 8),
+    motor_asm=(motor_asm, 2, 2, 4, 8), bike_asm=(bike_asm, 3, 2, 4, 8), scooter_asm=(scooter_asm, 3, 3, 4, 8), car_asm=(car_asm, 4, 4, 4, 8), sorter2=(sorter2, 1, 1, 4, 8), warehouse=(warehouse, 1, 1, 4, 1),
+    dock=(dock, 1, 1, 4, 1), bin=(bin_, 1, 1, 4, 1))
 # Zone animée de chaque machine : (x, y, largeur, hauteur) au sol, orientation de base.
 ANIM = dict(smelter=(0, 0, .66, .66), shredder=(0, 0, .7, .66), pulper=(0, 0, .66, .66), furnace=(0, 0, .74, .74),
     flask_asm=(0, 0, 1.12, 1.12), binder=(0, -.12, 1.5, 1.5), lamp_asm=(.1, .05, 1.56, 1.4), robot_asm=(0, -.12, 2.4, 1.4),
-    phone_dis=(0, .1, .6, 1.2), screen_dis=(-.05, -.18, 1.4, 1.3), splitter=(0, 0, .46, .46), sorter=(0, 0, .64, .64))
+    phone_dis=(0, .1, .6, 1.2), screen_dis=(-.05, -.18, 1.4, 1.3), splitter=(0, 0, .46, .46), sorter=(0, 0, .64, .64),
+    vulcanizer=(0, 0, .66, .66), steelworks=(0, 0, .62, .7), extractor=(0, 0, .66, .66), pc_dis=(0, .08, 1.3, 1.3), battery_asm=(-.1, 0, 1.44, .8), speaker_asm=(.02, .05, 1.36, 1.6),
+    tablet_asm=(.05, -.1, 2.5, 1.5), wheel_asm=(.08, .14, 1.5, 1.44), motor_asm=(.06, -.06, 1.66, 1.4), bike_asm=(0, -.05, 2.5, 1.5), scooter_asm=(0, .02, 2.62, 2.62), car_asm=(0, 0, 3.2, 2.9), sorter2=(0, 0, .7, .7))
 PROPS = dict(crate=crate, barrels=barrels, bale=bale, plant=plant, pallet=pallet, cone=cone, bin_blue=lambda: rbin("blue"), bin_yellow=lambda: rbin("yellow"), bin_green=lambda: rbin("green"))

@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_bwmns"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_haym5"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_rar4q"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_itp5c"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="5_38mr6"]
+[ext_resource type="Resource" path="res://data/buildings/furnace.tres" id="6_wcnmn"]
+[ext_resource type="Resource" path="res://data/buildings/extractor.tres" id="7_gkmex"]
+[ext_resource type="Resource" path="res://data/buildings/battery_asm.tres" id="8_oau8q"]
+[ext_resource type="Resource" path="res://data/buildings/flask_asm.tres" id="9_pkadc"]
+[ext_resource type="Resource" path="res://data/buildings/pc_dis.tres" id="10_mgy8a"]
+[ext_resource type="Resource" path="res://data/buildings/speaker_asm.tres" id="11_cnofy"]
+[ext_resource type="Resource" path="res://data/buildings/tablet_asm.tres" id="12_4f2y4"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="13_nd2pi"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="14_xiuab"]
+[ext_resource type="Resource" path="res://data/items/computer.tres" id="15_v4yaq"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="16_k2de4"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="17_k5ghx"]
+[ext_resource type="Resource" path="res://data/items/jar.tres" id="18_3hi48"]
+[ext_resource type="Resource" path="res://data/items/speaker.tres" id="19_187wl"]
+[ext_resource type="Resource" path="res://data/items/tablet.tres" id="20_wkdno"]
+[ext_resource type="Resource" path="res://data/items/flask.tres" id="21_2nqi7"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="22_8vmdx"]
+
+[sub_resource type="Resource" id="Resource_k2qvb"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(-1, 4)
+items = Array[ExtResource("14_xiuab")]([ExtResource("15_v4yaq")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_2kvpn"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(15, 3)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("14_xiuab")]([ExtResource("16_k2de4")])
+counts = Array[int]([12])
+
+[sub_resource type="Resource" id="Resource_vtvii"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(11, -1)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("14_xiuab")]([ExtResource("17_k5ghx")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_fjbpx"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(-1, 8)
+items = Array[ExtResource("14_xiuab")]([ExtResource("18_3hi48")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_sftyw"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(12, 11)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("14_xiuab")]([ExtResource("19_187wl")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_vaa3c"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(5, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("14_xiuab")]([ExtResource("20_wkdno")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_bpar0"]
+script = ExtResource("13_nd2pi")
+cell = Vector2i(6, 11)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("14_xiuab")]([ExtResource("21_2nqi7")])
+counts = Array[int]([8])
+
+[resource]
+script = ExtResource("22_8vmdx")
+order = 25
+chapter = 5
+display_name = "Salle informatique"
+tip = "Il faut deux fois plus de granulés pour les gourdes que pour les enceintes : pense au séparateur à trois sorties."
+grid_size = Vector2i(15, 11)
+obstacles = Array[Vector2i]([Vector2i(2, 10), Vector2i(5, 3), Vector2i(5, 8), Vector2i(10, 3), Vector2i(10, 4), Vector2i(10, 6), Vector2i(10, 10), Vector2i(12, 1), Vector2i(12, 5), Vector2i(14, 9)])
+inputs = Array[ExtResource("13_nd2pi")]([SubResource("Resource_k2qvb"), SubResource("Resource_2kvpn"), SubResource("Resource_vtvii"), SubResource("Resource_fjbpx")])
+outputs = Array[ExtResource("13_nd2pi")]([SubResource("Resource_sftyw"), SubResource("Resource_vaa3c"), SubResource("Resource_bpar0")])
+available_buildings = Array[ExtResource("1_bwmns")]([ExtResource("2_haym5"), ExtResource("3_rar4q"), ExtResource("4_itp5c"), ExtResource("5_38mr6"), ExtResource("6_wcnmn"), ExtResource("7_gkmex"), ExtResource("8_oau8q"), ExtResource("9_pkadc"), ExtResource("10_mgy8a"), ExtResource("11_cnofy"), ExtResource("12_4f2y4")])
+three_star_cells = 93
+two_star_cells = 110

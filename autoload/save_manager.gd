@@ -29,6 +29,7 @@ const ACTIONS := {
 	"camera_right": KEY_RIGHT,
 }
 
+## Noms français des touches (Godot les donne en anglais).
 const KEY_NAMES := {
 	"Escape": "Échap", "Space": "Espace", "Enter": "Entrée", "Shift": "Maj",
 	"Up": "Haut", "Down": "Bas", "Left": "Gauche", "Right": "Droite",
@@ -37,6 +38,7 @@ const KEY_NAMES := {
 const DEFAULT_SETTINGS := {
 	"fullscreen": false, "vsync": true, "shake": true,
 	"music": 0.6, "effects": 0.8, "speed": 1,
+	"language": "",               # "fr", "en", ou vide = langue du système
 }
 
 var _file := ConfigFile.new()
@@ -44,6 +46,7 @@ var _file := ConfigFile.new()
 
 func _ready() -> void:
 	_file.load(SAVE_PATH)       # échoue sans gravité au premier lancement
+	_apply_language()
 	_apply_keys()
 	_apply_window()
 
@@ -108,6 +111,21 @@ func set_setting(setting: String, value: Variant) -> void:
 		_apply_window.call_deferred()     # après la fin du clic en cours
 	elif setting in ["music", "effects"]:
 		Sfx.apply_volumes()
+	elif setting == "language":
+		_apply_language()
+
+## Langue affichée : "fr" ou "en". Sans choix du joueur : celle du système si c'est le
+## français, sinon l'anglais.
+func get_language() -> String:
+	var language: String = get_setting("language")
+	if language == "":
+		language = "fr" if OS.get_locale_language() == "fr" else "en"
+	return language
+
+# Les textes du jeu sont écrits en français ; locale/en.po donne leur traduction. Changer
+# la langue met à jour aussitôt tous les textes affichés.
+func _apply_language() -> void:
+	TranslationServer.set_locale(get_language())
 
 func _apply_window() -> void:
 	if DisplayServer.get_name() == "headless":
@@ -126,7 +144,7 @@ func get_key(action: String) -> int:
 func get_key_name(action: String) -> String:
 	# Nom selon la disposition du clavier (AZERTY compris).
 	var text := OS.get_keycode_string(get_key(action))
-	return KEY_NAMES.get(text, text)
+	return KEY_NAMES.get(text, text) if get_language() == "fr" else text
 
 ## Si une autre action utilisait déjà cette touche, les deux sont échangées.
 func set_key(action: String, keycode: int) -> void:

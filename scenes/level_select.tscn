@@ -169,17 +169,17 @@ anchor_left = 0.5
 anchor_top = 1
 anchor_right = 0.5
 anchor_bottom = 1
-offset_left = -244
+offset_left = -514
 offset_top = -120
-offset_right = 244
+offset_right = 514
 offset_bottom = -44
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 
 [node name="Tab1" type="Button" parent="Tabs"]
 layout_mode = 2
-custom_minimum_size = Vector2(110, 76)
+custom_minimum_size = Vector2(92, 76)
 theme_override_font_sizes/font_size = 34
 text = "1"
 script = ExtResource("5")
@@ -187,7 +187,7 @@ base_color = Color(0.184314, 0.435294, 0.407843, 1)
 
 [node name="Tab2" type="Button" parent="Tabs"]
 layout_mode = 2
-custom_minimum_size = Vector2(110, 76)
+custom_minimum_size = Vector2(92, 76)
 theme_override_font_sizes/font_size = 34
 text = "2"
 script = ExtResource("5")
@@ -195,7 +195,7 @@ base_color = Color(0.184314, 0.435294, 0.407843, 1)
 
 [node name="Tab3" type="Button" parent="Tabs"]
 layout_mode = 2
-custom_minimum_size = Vector2(110, 76)
+custom_minimum_size = Vector2(92, 76)
 theme_override_font_sizes/font_size = 34
 text = "3"
 script = ExtResource("5")
@@ -203,9 +203,57 @@ base_color = Color(0.184314, 0.435294, 0.407843, 1)
 
 [node name="Tab4" type="Button" parent="Tabs"]
 layout_mode = 2
-custom_minimum_size = Vector2(110, 76)
+custom_minimum_size = Vector2(92, 76)
 theme_override_font_sizes/font_size = 34
 text = "4"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab5" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 76)
+theme_override_font_sizes/font_size = 34
+text = "5"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab6" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 76)
+theme_override_font_sizes/font_size = 34
+text = "6"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab7" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 76)
+theme_override_font_sizes/font_size = 34
+text = "7"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab8" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 76)
+theme_override_font_sizes/font_size = 34
+text = "8"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab9" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 76)
+theme_override_font_sizes/font_size = 34
+text = "9"
+script = ExtResource("5")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="Tab10" type="Button" parent="Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 76)
+theme_override_font_sizes/font_size = 34
+text = "10"
 script = ExtResource("5")
 base_color = Color(0.184314, 0.435294, 0.407843, 1)
 
@@ -274,5 +322,11 @@ base_color = Color(0.886275, 0.333333, 0.239216, 1)
 [connection signal="pressed" from="Tabs/Tab2" to="." method="_go_to" binds= [2]]
 [connection signal="pressed" from="Tabs/Tab3" to="." method="_go_to" binds= [3]]
 [connection signal="pressed" from="Tabs/Tab4" to="." method="_go_to" binds= [4]]
+[connection signal="pressed" from="Tabs/Tab5" to="." method="_go_to" binds= [5]]
+[connection signal="pressed" from="Tabs/Tab6" to="." method="_go_to" binds= [6]]
+[connection signal="pressed" from="Tabs/Tab7" to="." method="_go_to" binds= [7]]
+[connection signal="pressed" from="Tabs/Tab8" to="." method="_go_to" binds= [8]]
+[connection signal="pressed" from="Tabs/Tab9" to="." method="_go_to" binds= [9]]
+[connection signal="pressed" from="Tabs/Tab10" to="." method="_go_to" binds= [10]]
 [connection signal="pressed" from="ConfirmReset/Center/Panel/Column/Buttons/Keep" to="." method="_on_keep_pressed"]
 [connection signal="pressed" from="ConfirmReset/Center/Panel/Column/Buttons/Erase" to="." method="_on_erase_pressed"]

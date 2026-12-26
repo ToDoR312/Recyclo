@@ -11,10 +11,13 @@ static func load_all(dir_path: String) -> Array[Resource]:
 	return result
 
 
-## Tous les niveaux, triés par numéro.
+static var _levels: Array[LevelData] = []     # Gardés en mémoire après la première lecture.
+
+
+## Tous les niveaux, triés par numéro. Les fichiers ne sont lus qu'une fois.
 static func load_levels() -> Array[LevelData]:
-	var levels: Array[LevelData] = []
-	for res in load_all("res://data/levels"):
-		levels.append(res as LevelData)
-	levels.sort_custom(func(a: LevelData, b: LevelData) -> bool: return a.order < b.order)
-	return levels
+	if _levels.is_empty():
+		for res in load_all("res://data/levels"):
+			_levels.append(res as LevelData)
+		_levels.sort_custom(func(a: LevelData, b: LevelData) -> bool: return a.order < b.order)
+	return _levels

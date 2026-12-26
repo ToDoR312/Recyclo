@@ -32,7 +32,8 @@ var _dragging := false                            # Clic gauche maintenu.
 var _removing := false                            # Clic droit maintenu.
 var _last_cell := Vector2i.ZERO                   # Dernière case du tracé.
 var _chain := 0                                   # Longueur du tracé (hauteur du son).
-var _last_filter: ItemData = null                 # Filtre donné au prochain trieur.
+var _last_filter: ItemData = null                 # Filtre donné au prochain trieur...
+var _last_filter_right: ItemData = null           # ... et second filtre du prochain trieur double.
 var _undo: Array = []
 var _redo: Array = []
 var _ghost_pos := Vector2.ZERO                    # Position lissée du fantôme.
@@ -150,6 +151,8 @@ func _try_place(cell: Vector2i) -> bool:
 	var building := grid.place(selected, cell, direction)
 	if building is Sorter:
 		building.filter = _last_filter
+	if building is DoubleSorter:
+		building.filter_right = _last_filter_right
 	_play_place_effects(building)
 	return true
 
@@ -210,14 +213,13 @@ func _rotate() -> void:
 	var old_direction := building.direction
 	var origin := building.grid_pos
 	var data := building.data
-	var filter: ItemData = building.filter if building is Sorter else null
+	var options := building.get_options()
 	var before := grid.get_player_layout()
 	grid.remove(origin, false)
 	var new_direction := Vector2i(-old_direction.y, old_direction.x)
 	var fits := grid.can_place(data, origin, new_direction)
 	var rotated := grid.place(data, origin, new_direction if fits else old_direction)
-	if rotated is Sorter:
-		rotated.filter = filter
+	rotated.set_options(options)
 	rotated.play_bump(0.15)
 	if fits:
 		_push_undo(before)
@@ -231,15 +233,27 @@ func _pick() -> void:
 	direction = building.direction
 	if building is Sorter:
 		_last_filter = building.filter
+	if building is DoubleSorter:
+		_last_filter_right = building.filter_right
 	EventBus.building_selected.emit(building.data)
 	Sfx.play("click")
 
 
-## Le joueur a choisi un filtre dans SorterPopup.
-func set_filter(sorter: Sorter, item: ItemData) -> void:
+## Le joueur a choisi un filtre dans SorterPopup. `right` : filtre de droite d'un trieur
+## double. Un même objet ne peut pas être dans les deux filtres : il change de sortie.
+func set_filter(sorter: Sorter, item: ItemData, right := false) -> void:
 	_remember()
-	sorter.filter = item
-	_last_filter = item
+	if right:
+		(sorter as DoubleSorter).filter_right = item
+		if sorter.filter == item:
+			sorter.filter = null
+	else:
+		sorter.filter = item
+		if sorter is DoubleSorter and sorter.filter_right == item:
+			sorter.filter_right = null
+	_last_filter = sorter.filter
+	if sorter is DoubleSorter:
+		_last_filter_right = sorter.filter_right
 	sorter.play_bump(0.12)
 	level_manager.mark_layout_changed()
 
@@ -328,6 +342,8 @@ func _draw() -> void:
 		var turn := Conveyor.get_turn_side(grid, _hover, direction) if valid else Vector2i.ZERO
 		Conveyor.draw_belt(self, selected, Vector2.ZERO, direction, turn, tint)
 	else:
+		if selected.connectors != null:
+			draw_texture_rect(selected.connectors, Rect2((Conveyor.ART_CENTER - Conveyor.ART_SIZE / 2.0) * tile, Conveyor.ART_SIZE * tile), false, tint)
 		selected.draw_sheet(self, Vector2.ZERO, direction, tint)
 		Machine.draw_ports(self, selected, Vector2.ZERO, direction)
 		if selected.id == &"sorter" and _last_filter != null:

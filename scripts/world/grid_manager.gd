@@ -19,10 +19,11 @@ extends Node2D
 signal machine_finished(machine: Machine)
 
 const TILE_SIZE := 128
+const LAYER_ITEMS := 20      ## Couche d'affichage des objets : tapis en dessous, machines au-dessus.
 
 var bounds := Rect2i()                          ## Zone constructible, en cases.
 var running := false                            ## Vrai pendant la phase RUN.
-var speed := 1                                  ## Pas de simulation par image physique (1, 2 ou 4).
+var speed := 1                                  ## Pas de simulation par image physique (1, 2, 4 ou 8).
 var belt_phase := 0.0                           ## Temps simulé, lu par l'animation des tapis.
 var idle_time := 0.0                            ## Secondes simulées sans aucun mouvement.
 
@@ -103,8 +104,19 @@ func place(data: BuildingData, cell: Vector2i, direction: Vector2i, ignore_bound
 	for c in building.get_cells():
 		_cells[c] = building
 	add_child(building)
+	_notify_around(building)
 	EventBus.building_placed.emit(building)
 	return building
+
+
+# Prévient les bâtiments qui touchent `building` : un convoyeur peut devenir un virage.
+func _notify_around(building: Building) -> void:
+	var cells := building.get_cells()
+	for cell in cells:
+		for side in Splitter.DIRECTIONS:
+			var other := get_building_at(cell + side)
+			if other != null and other != building:
+				other.neighbour_changed()
 
 
 ## Retire le bâtiment de la case. `animate` = false : disparition immédiate.
@@ -119,6 +131,7 @@ func remove(cell: Vector2i, animate := true) -> void:
 		building.play_remove()
 	else:
 		building.queue_free()
+	_notify_around(building)
 	EventBus.building_removed.emit(building)
 
 
@@ -127,6 +140,8 @@ func redirect(building: Building, direction: Vector2i) -> void:
 	if building.direction == direction:
 		return
 	building.direction = direction
+	building.neighbour_changed()
+	_notify_around(building)
 	EventBus.building_placed.emit(building)     # les voisins revoient leur forme
 
 
@@ -150,8 +165,7 @@ func get_player_layout() -> Array:
 			"cell": building.grid_pos,
 			"direction": building.direction,
 		}
-		if building is Sorter and building.filter != null:
-			entry["filter"] = building.filter.resource_path
+		entry.merge(building.get_options())       # filtres des trieurs
 		layout.append(entry)
 	return layout
 
@@ -165,5 +179,5 @@ func set_player_layout(layout: Array) -> void:
 		if not ResourceLoader.exists(entry.building):
 			continue
 		var building := place(load(entry.building), entry.cell, entry.direction)
-		if building is Sorter and entry.has("filter"):
-			building.filter = load(entry.filter)
+		if building != null:
+			building.set_options(entry)

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/battery_asm.png" id="1_jxbsk"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_uecxp"]
+[ext_resource type="Resource" path="res://data/items/lithium.tres" id="3_mmj1w"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="4_266il"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="5_0ajvq"]
+[ext_resource type="Resource" path="res://data/recipes/battery_asm.tres" id="6_xf22v"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_e3p5n"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_fqood"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/battery_asm.png" id="9_cbf2a"]
+
+[sub_resource type="Resource" id="Resource_ih365"]
+script = ExtResource("2_uecxp")
+item = ExtResource("3_mmj1w")
+
+[sub_resource type="Resource" id="Resource_uwxdq"]
+script = ExtResource("2_uecxp")
+cell = Vector2i(1, 0)
+side = Vector2i(0, -1)
+item = ExtResource("4_266il")
+
+[sub_resource type="Resource" id="Resource_as523"]
+script = ExtResource("2_uecxp")
+cell = Vector2i(1, 0)
+side = Vector2i(1, 0)
+item = ExtResource("5_0ajvq")
+
+[resource]
+script = ExtResource("8_fqood")
+id = &"battery_asm"
+display_name = "Assembleur de batteries"
+description = "Assemble des batteries neuves à partir de lithium et de cuivre."
+scene = ExtResource("7_e3p5n")
+size = Vector2i(2, 1)
+recipe = ExtResource("6_xf22v")
+input_ports = Array[ExtResource("2_uecxp")]([SubResource("Resource_ih365"), SubResource("Resource_uwxdq")])
+output_ports = Array[ExtResource("2_uecxp")]([SubResource("Resource_as523")])
+sheet = ExtResource("9_cbf2a")
+anim_path = "res://assets/sprites/buildings/battery_asm_anim"
+anim_areas = Array[Rect2]([Rect2(-0.1, -0.24, 1.4375, 0.8), Rect2(0, -0.34, 0.8, 1.4375), Rect2(0.1, -0.24, 1.4375, 0.8), Rect2(0, -0.14, 0.8, 1.4375)])
+anim_time = 1.0667
+icon = ExtResource("1_jxbsk")

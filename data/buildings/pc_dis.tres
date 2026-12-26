@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/pc_dis.png" id="1_cfe1k"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_m11rb"]
+[ext_resource type="Resource" path="res://data/items/computer.tres" id="3_w3oy2"]
+[ext_resource type="Resource" path="res://data/items/circuit.tres" id="4_nl3pu"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="5_6wgoj"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="6_trfmj"]
+[ext_resource type="Resource" path="res://data/recipes/pc_dis.tres" id="7_g3ia4"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="8_vxrvj"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="9_0q410"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/pc_dis.png" id="10_bgeis"]
+
+[sub_resource type="Resource" id="Resource_glnvd"]
+script = ExtResource("2_m11rb")
+item = ExtResource("3_w3oy2")
+
+[sub_resource type="Resource" id="Resource_ukec8"]
+script = ExtResource("2_m11rb")
+cell = Vector2i(1, 0)
+side = Vector2i(1, 0)
+item = ExtResource("4_nl3pu")
+
+[sub_resource type="Resource" id="Resource_5ouqx"]
+script = ExtResource("2_m11rb")
+cell = Vector2i(1, 1)
+side = Vector2i(1, 0)
+item = ExtResource("5_6wgoj")
+
+[sub_resource type="Resource" id="Resource_5gmoi"]
+script = ExtResource("2_m11rb")
+cell = Vector2i(0, 1)
+side = Vector2i(0, 1)
+item = ExtResource("6_trfmj")
+
+[resource]
+script = ExtResource("9_0q410")
+id = &"pc_dis"
+display_name = "Démonteur d'ordinateurs"
+description = "Démonte les ordinateurs : circuit, cuivre et aluminium, chacun par sa sortie."
+scene = ExtResource("8_vxrvj")
+size = Vector2i(2, 2)
+recipe = ExtResource("7_g3ia4")
+input_ports = Array[ExtResource("2_m11rb")]([SubResource("Resource_glnvd")])
+output_ports = Array[ExtResource("2_m11rb")]([SubResource("Resource_ukec8"), SubResource("Resource_5ouqx"), SubResource("Resource_5gmoi")])
+sheet = ExtResource("10_bgeis")
+anim_path = "res://assets/sprites/buildings/pc_dis_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.32, 1.3, 1.3), Rect2(0.08, -0.24, 1.3, 1.3), Rect2(0, -0.16, 1.3, 1.3), Rect2(-0.08, -0.24, 1.3, 1.3)])
+anim_time = 1.0667
+icon = ExtResource("1_cfe1k")

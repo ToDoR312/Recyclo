@@ -29,7 +29,7 @@ func build(level: LevelData) -> void:
 	$Wall.size = (Vector2(level.grid_size) + Vector2(2, 2)) * BuildingData.ART_PPC
 	for cell in level.obstacles:
 		var kind := OBSTACLES[absi(cell.x * 7 + cell.y * 3 + level.order) % OBSTACLES.size()]
-		_add_sprite(kind, GridManager.cell_center(cell), 11 + cell.y)
+		_add_sprite(kind, GridManager.cell_center(cell), GridManager.LAYER_ITEMS + 2 + cell.y)
 	_add_props()
 	queue_redraw()
 
@@ -52,14 +52,14 @@ func _add_props() -> void:
 		used.append(GridManager.cell_center(terminal.cell))
 	var inner := Rect2(Vector2.ZERO, Vector2(_level.grid_size)).grow(1.0)
 	var outer := inner.grow_individual(5.0, 2.0, 5.0, 2.0)
-	for attempt in 120:
+	for attempt in 300:
 		var cell := Vector2(rng.randf_range(outer.position.x, outer.end.x), rng.randf_range(outer.position.y, outer.end.y))
 		var pos := cell * GridManager.TILE_SIZE
 		if inner.grow(0.6).has_point(cell) or used.any(func(p: Vector2) -> bool: return p.distance_to(pos) < 230.0):
 			continue
 		used.append(pos)
 		_add_sprite(PROPS[rng.randi() % PROPS.size()], pos, -4)
-		if used.size() > 14:
+		if used.size() > 14 + _level.grid_size.x / 2.0:
 			return
 
 

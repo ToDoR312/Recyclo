@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/connectors.png" id="1_q2umt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/sorter2.png" id="2_d7onf"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="3_vk47i"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/double_sorter.tscn" id="4_k7u7e"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_gxs5o"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/sorter2.png" id="6_t3d5f"]
+
+[resource]
+script = ExtResource("5_gxs5o")
+id = &"sorter2"
+display_name = "Trieur double"
+description = "Deux filtres : le premier objet va tout droit, le second part à droite, tout le reste sort à gauche. Clique dessus, une fois posé, pour choisir."
+scene = ExtResource("4_k7u7e")
+sheet = ExtResource("6_t3d5f")
+connectors = ExtResource("1_q2umt")
+anim_path = "res://assets/sprites/buildings/sorter2_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.1, 0.7, 0.7), Rect2(0, -0.1, 0.7, 0.7), Rect2(0, -0.1, 0.7, 0.7), Rect2(0, -0.1, 0.7, 0.7)])
+anim_time = 1.0667
+icon = ExtResource("2_d7onf")

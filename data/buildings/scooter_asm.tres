@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/scooter_asm.png" id="1_ixnj0"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_mah1x"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="3_n472w"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="4_jew5s"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="5_fx778"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="6_3kmd3"]
+[ext_resource type="Resource" path="res://data/items/scooter.tres" id="7_4y3kp"]
+[ext_resource type="Resource" path="res://data/recipes/scooter_asm.tres" id="8_3ecim"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="9_0b25c"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="10_emmag"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/scooter_asm.png" id="11_7eujs"]
+
+[sub_resource type="Resource" id="Resource_g5am0"]
+script = ExtResource("2_mah1x")
+item = ExtResource("3_n472w")
+
+[sub_resource type="Resource" id="Resource_e5qsl"]
+script = ExtResource("2_mah1x")
+cell = Vector2i(0, 2)
+item = ExtResource("4_jew5s")
+
+[sub_resource type="Resource" id="Resource_w33mj"]
+script = ExtResource("2_mah1x")
+cell = Vector2i(1, 0)
+side = Vector2i(0, -1)
+item = ExtResource("5_fx778")
+
+[sub_resource type="Resource" id="Resource_xbc8t"]
+script = ExtResource("2_mah1x")
+cell = Vector2i(1, 2)
+side = Vector2i(0, 1)
+item = ExtResource("6_3kmd3")
+
+[sub_resource type="Resource" id="Resource_53n6b"]
+script = ExtResource("2_mah1x")
+cell = Vector2i(2, 1)
+side = Vector2i(1, 0)
+item = ExtResource("7_4y3kp")
+
+[resource]
+script = ExtResource("10_emmag")
+id = &"scooter_asm"
+display_name = "Atelier de trottinettes"
+description = "Assemble des trottinettes électriques : 2 roues, moteur, batterie et aluminium."
+scene = ExtResource("9_0b25c")
+size = Vector2i(3, 3)
+recipe = ExtResource("8_3ecim")
+input_ports = Array[ExtResource("2_mah1x")]([SubResource("Resource_g5am0"), SubResource("Resource_e5qsl"), SubResource("Resource_w33mj"), SubResource("Resource_xbc8t")])
+output_ports = Array[ExtResource("2_mah1x")]([SubResource("Resource_53n6b")])
+sheet = ExtResource("11_7eujs")
+anim_path = "res://assets/sprites/buildings/scooter_asm_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.26, 2.61875, 2.61875), Rect2(0.02, -0.24, 2.61875, 2.61875), Rect2(0, -0.22, 2.61875, 2.61875), Rect2(-0.02, -0.24, 2.61875, 2.61875)])
+anim_time = 1.0667
+icon = ExtResource("1_ixnj0")

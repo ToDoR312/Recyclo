@@ -15,7 +15,7 @@ func setup(data: BuildingData) -> void:
 	$Column/Info.visible = recipe != null
 	if recipe == null:
 		return
-	$Column/Info.text = "%s s par cycle  ·  %d x %d cases" % [String.num(recipe.craft_time, 1), data.size.x, data.size.y]
+	$Column/Info.text = tr("%s s par cycle  ·  %d x %d cases") % [String.num(recipe.craft_time, 1), data.size.x, data.size.y]
 	_add_items($Column/Recipe/Row/Inputs, recipe.input_items, recipe.input_counts)
 	_add_items($Column/Recipe/Row/Outputs, recipe.output_items, recipe.output_counts)
 

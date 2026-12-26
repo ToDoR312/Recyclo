@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_ffqda"]
+[ext_resource type="Resource" path="res://data/items/steel.tres" id="2_re5p1"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="3_5ftl0"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="4_fuwne"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="5_cnxjv"]
+
+[resource]
+script = ExtResource("5_cnxjv")
+input_items = Array[ExtResource("1_ffqda")]([ExtResource("2_re5p1"), ExtResource("3_5ftl0")])
+input_counts = Array[int]([1, 1])
+output_items = Array[ExtResource("1_ffqda")]([ExtResource("4_fuwne")])
+output_counts = Array[int]([1])
+craft_time = 2.0

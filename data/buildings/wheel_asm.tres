@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/wheel_asm.png" id="1_k53f3"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_jll07"]
+[ext_resource type="Resource" path="res://data/items/rubber.tres" id="3_2uh37"]
+[ext_resource type="Resource" path="res://data/items/steel.tres" id="4_qnpil"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="5_pkn2i"]
+[ext_resource type="Resource" path="res://data/recipes/wheel_asm.tres" id="6_tjxwo"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_lythf"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_c0nn1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/wheel_asm.png" id="9_k06ny"]
+
+[sub_resource type="Resource" id="Resource_jd4c2"]
+script = ExtResource("2_jll07")
+item = ExtResource("3_2uh37")
+
+[sub_resource type="Resource" id="Resource_okeoq"]
+script = ExtResource("2_jll07")
+cell = Vector2i(1, 1)
+side = Vector2i(0, 1)
+item = ExtResource("4_qnpil")
+
+[sub_resource type="Resource" id="Resource_6dd2v"]
+script = ExtResource("2_jll07")
+cell = Vector2i(1, 0)
+side = Vector2i(1, 0)
+item = ExtResource("5_pkn2i")
+
+[resource]
+script = ExtResource("8_c0nn1")
+id = &"wheel_asm"
+display_name = "Assembleur de roues"
+description = "Monte un pneu neuf sur une jante en acier."
+scene = ExtResource("7_lythf")
+size = Vector2i(2, 2)
+recipe = ExtResource("6_tjxwo")
+input_ports = Array[ExtResource("2_jll07")]([SubResource("Resource_jd4c2"), SubResource("Resource_okeoq")])
+output_ports = Array[ExtResource("2_jll07")]([SubResource("Resource_6dd2v")])
+sheet = ExtResource("9_k06ny")
+anim_path = "res://assets/sprites/buildings/wheel_asm_anim"
+anim_areas = Array[Rect2]([Rect2(0.08, -0.38, 1.5, 1.4375), Rect2(0.14, -0.16, 1.4375, 1.5), Rect2(-0.08, -0.1, 1.5, 1.4375), Rect2(-0.14, -0.32, 1.4375, 1.5)])
+anim_time = 1.0667
+icon = ExtResource("1_k53f3")

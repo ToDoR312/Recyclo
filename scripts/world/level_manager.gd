@@ -16,6 +16,7 @@ extends Node
 
 const INPUT_DATA: BuildingData = preload("res://data/level_input.tres")
 const OUTPUT_DATA: BuildingData = preload("res://data/level_output.tres")
+const SAVE_DELAY := 1.0       ## Secondes sans changement avant d'enregistrer la construction.
 const STALL_DELAY := 2.0      ## Secondes simulées sans mouvement avant de prévenir.
 
 @onready var grid: GridManager = get_node("../GridManager")
@@ -27,7 +28,8 @@ var level: LevelData
 var phase: int = EventBus.Phase.BUILD
 var outputs: Array[LevelOutput] = []
 
-var _layout_changed := false     # Construction à enregistrer.
+var _layout_changed := false     # Construction modifiée depuis la dernière image.
+var _save_timer := 0.0           # Temps restant avant l'enregistrement (0 = rien à enregistrer).
 var _stall_reported := false     # Blocage déjà signalé pendant cet essai.
 
 
@@ -43,8 +45,6 @@ func _load_level() -> void:
 	level = EventBus.selected_level
 	if level == null:       # scène de jeu lancée seule depuis l'éditeur
 		level = DataLoader.load_levels()[0]
-	for data in level.available_buildings:
-		data.request_anim()
 	grid.setup_level(level)
 	grid.speed = SaveManager.get_setting("speed")
 	decor.build(level)
@@ -63,23 +63,26 @@ func _load_level() -> void:
 
 	grid.set_player_layout(SaveManager.get_layout(level))
 	_layout_changed = false
+	_save_timer = 0.0
 	# Apparition en cascade, de gauche à droite.
 	for building in grid.get_buildings():
-		building.play_drop(0.25 + building.position.x * 0.0004)
-	camera.fit(level.grid_size)
+		building.play_drop(0.25 + minf(building.position.x * 0.0004, 0.9))
+	camera.fit(level.grid_size, BuildBar.extra_height(level.available_buildings.size()))
 	EventBus.level_loaded.emit(level)
 	EventBus.cells_used_changed.emit(grid.count_player_cells())
 	_set_phase(EventBus.Phase.BUILD)
 
 
-# En quittant le niveau : on libère les planches d'animation.
+# En quittant le niveau : dernier enregistrement, puis on libère les planches d'animation.
 func _exit_tree() -> void:
 	if level != null:
+		_save_now()
 		for data in level.available_buildings:
 			data.release_anim()
 
 
 func toggle_run() -> void:
+	_save_now()
 	grid.reset_simulation()
 	_stall_reported = false
 	if phase == EventBus.Phase.BUILD:
@@ -128,11 +131,23 @@ func mark_layout_changed() -> void:
 	_layout_changed = true
 
 
-func _process(_delta: float) -> void:
-	# Au plus une écriture par image, même quand on trace une longue ligne.
+# Écrit la construction sur le disque, si elle a changé.
+func _save_now() -> void:
+	if _save_timer > 0.0 or _layout_changed:
+		_save_timer = 0.0
+		SaveManager.save_layout(level, grid.get_player_layout())
+
+
+func _process(delta: float) -> void:
+	# L'enregistrement attend une petite pause du joueur : écrire une grande usine à
+	# chaque case tracée ralentirait le jeu.
+	if _save_timer > 0.0:
+		_save_timer -= delta
+		if _save_timer <= 0.0:
+			SaveManager.save_layout(level, grid.get_player_layout())
 	if _layout_changed and level != null:
 		_layout_changed = false
-		SaveManager.save_layout(level, grid.get_player_layout())
+		_save_timer = SAVE_DELAY
 		EventBus.cells_used_changed.emit(grid.count_player_cells())
 	if phase == EventBus.Phase.RUN and not _stall_reported and grid.idle_time > STALL_DELAY:
 		_stall_reported = true

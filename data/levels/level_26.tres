@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_l3dqs"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_cw8p0"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_yrf6n"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_bsgjw"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_u8oa7"]
+[ext_resource type="Resource" path="res://data/buildings/vulcanizer.tres" id="6_ddryg"]
+[ext_resource type="Resource" path="res://data/buildings/steelworks.tres" id="7_yu2jh"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="8_y1ejc"]
+[ext_resource type="Resource" path="res://data/buildings/wheel_asm.tres" id="9_e6f6a"]
+[ext_resource type="Resource" path="res://data/buildings/motor_asm.tres" id="10_hmgci"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="11_hnfve"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="12_e52d0"]
+[ext_resource type="Resource" path="res://data/items/tire.tres" id="13_xw1h0"]
+[ext_resource type="Resource" path="res://data/items/scrap.tres" id="14_rihde"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="15_1f5ov"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="16_r25rv"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="17_rirrm"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="18_ncgvs"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="19_1jp87"]
+
+[sub_resource type="Resource" id="Resource_7rgrb"]
+script = ExtResource("11_hnfve")
+cell = Vector2i(6, -1)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("12_e52d0")]([ExtResource("13_xw1h0")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_i4a81"]
+script = ExtResource("11_hnfve")
+cell = Vector2i(-1, 7)
+items = Array[ExtResource("12_e52d0")]([ExtResource("14_rihde")])
+counts = Array[int]([12])
+
+[sub_resource type="Resource" id="Resource_ud87d"]
+script = ExtResource("11_hnfve")
+cell = Vector2i(13, 8)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("12_e52d0")]([ExtResource("15_1f5ov")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_ho5ny"]
+script = ExtResource("11_hnfve")
+cell = Vector2i(-1, 0)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("12_e52d0")]([ExtResource("16_r25rv")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_ab4dx"]
+script = ExtResource("11_hnfve")
+cell = Vector2i(13, 2)
+items = Array[ExtResource("12_e52d0")]([ExtResource("17_rirrm")])
+counts = Array[int]([6])
+
+[sub_resource type="Resource" id="Resource_sems1"]
+script = ExtResource("11_hnfve")
+cell = Vector2i(5, 10)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("12_e52d0")]([ExtResource("18_ncgvs")])
+counts = Array[int]([6])
+
+[resource]
+script = ExtResource("19_1jp87")
+order = 26
+chapter = 6
+display_name = "Roue libre"
+tip = "Nouveau chapitre : les véhicules. Une roue = un caoutchouc et un acier. Le trieur est disponible : deux lignes peuvent partager un tapis, puis être séparées."
+grid_size = Vector2i(13, 10)
+obstacles = Array[Vector2i]([Vector2i(2, 2), Vector2i(3, 4), Vector2i(3, 6), Vector2i(5, 3), Vector2i(7, 5), Vector2i(9, 2), Vector2i(10, 5), Vector2i(11, 4), Vector2i(11, 7)])
+inputs = Array[ExtResource("11_hnfve")]([SubResource("Resource_7rgrb"), SubResource("Resource_i4a81"), SubResource("Resource_ud87d")])
+outputs = Array[ExtResource("11_hnfve")]([SubResource("Resource_ho5ny"), SubResource("Resource_ab4dx"), SubResource("Resource_sems1")])
+available_buildings = Array[ExtResource("1_l3dqs")]([ExtResource("2_cw8p0"), ExtResource("3_yrf6n"), ExtResource("4_bsgjw"), ExtResource("5_u8oa7"), ExtResource("6_ddryg"), ExtResource("7_yu2jh"), ExtResource("8_y1ejc"), ExtResource("9_e6f6a"), ExtResource("10_hmgci")])
+three_star_cells = 57
+two_star_cells = 68

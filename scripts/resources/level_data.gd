@@ -7,9 +7,9 @@ extends Resource
 ## Il apparaît automatiquement dans le menu. Aucun code à écrire.
 ## ============================================================================
 
-@export var order: int = 1                          ## Numéro du niveau (1 à 20).
+@export var order: int = 1                          ## Numéro du niveau (1 à 50).
 @export var revision: int = 1                       ## À augmenter si le plan du niveau change (repart sans ancien score).
-@export var chapter: int = 1                        ## Chapitre (1 à 4).
+@export var chapter: int = 1                        ## Chapitre (1 à 10).
 @export var display_name: String
 @export_multiline var tip: String                   ## Conseil affiché par le robot (vide = rien).
 @export var grid_size: Vector2i = Vector2i(6, 6)

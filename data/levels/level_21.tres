@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_dsb3w"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_igjn5"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="3_qqxee"]
+[ext_resource type="Resource" path="res://data/buildings/extractor.tres" id="4_tjg3e"]
+[ext_resource type="Resource" path="res://data/buildings/battery_asm.tres" id="5_edwb6"]
+[ext_resource type="Resource" path="res://data/buildings/pc_dis.tres" id="6_8jwhi"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="7_qonhg"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="8_jaieg"]
+[ext_resource type="Resource" path="res://data/items/computer.tres" id="9_w2g8n"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="10_kx5cf"]
+[ext_resource type="Resource" path="res://data/items/circuit.tres" id="11_qwv3x"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="12_mfcdq"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="13_0nqd2"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="14_80oxm"]
+
+[sub_resource type="Resource" id="Resource_kojf0"]
+script = ExtResource("7_qonhg")
+cell = Vector2i(7, -1)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("8_jaieg")]([ExtResource("9_w2g8n")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_leke1"]
+script = ExtResource("7_qonhg")
+cell = Vector2i(9, 2)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("8_jaieg")]([ExtResource("10_kx5cf")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_ow8x6"]
+script = ExtResource("7_qonhg")
+cell = Vector2i(6, 7)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("8_jaieg")]([ExtResource("11_qwv3x")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_hv3ry"]
+script = ExtResource("7_qonhg")
+cell = Vector2i(-1, 4)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("8_jaieg")]([ExtResource("12_mfcdq")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_jnqei"]
+script = ExtResource("7_qonhg")
+cell = Vector2i(-1, 0)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("8_jaieg")]([ExtResource("13_0nqd2")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("14_80oxm")
+order = 21
+chapter = 5
+display_name = "Vieux ordinateurs"
+tip = "Nouveau chapitre : l'électronique. Un ordinateur donne trois matières, chacune par sa propre sortie."
+grid_size = Vector2i(9, 7)
+obstacles = Array[Vector2i]([Vector2i(1, 1), Vector2i(2, 0), Vector2i(2, 4), Vector2i(2, 6), Vector2i(5, 1)])
+inputs = Array[ExtResource("7_qonhg")]([SubResource("Resource_kojf0"), SubResource("Resource_leke1")])
+outputs = Array[ExtResource("7_qonhg")]([SubResource("Resource_ow8x6"), SubResource("Resource_hv3ry"), SubResource("Resource_jnqei")])
+available_buildings = Array[ExtResource("1_dsb3w")]([ExtResource("2_igjn5"), ExtResource("3_qqxee"), ExtResource("4_tjg3e"), ExtResource("5_edwb6"), ExtResource("6_8jwhi")])
+three_star_cells = 31
+two_star_cells = 36

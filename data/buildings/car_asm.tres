@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/car_asm.png" id="1_tx67p"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_8g4ha"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="3_xxb56"]
+[ext_resource type="Resource" path="res://data/items/steel.tres" id="4_of0sv"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="5_b88pf"]
+[ext_resource type="Resource" path="res://data/items/glass.tres" id="6_xl2w7"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="7_7evky"]
+[ext_resource type="Resource" path="res://data/items/car.tres" id="8_nudu2"]
+[ext_resource type="Resource" path="res://data/recipes/car_asm.tres" id="9_nbkp2"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="10_vcksr"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="11_mrngn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/car_asm.png" id="12_wnfs3"]
+
+[sub_resource type="Resource" id="Resource_2p8fh"]
+script = ExtResource("2_8g4ha")
+item = ExtResource("3_xxb56")
+
+[sub_resource type="Resource" id="Resource_gp17i"]
+script = ExtResource("2_8g4ha")
+cell = Vector2i(0, 3)
+item = ExtResource("4_of0sv")
+
+[sub_resource type="Resource" id="Resource_k262t"]
+script = ExtResource("2_8g4ha")
+cell = Vector2i(1, 0)
+side = Vector2i(0, -1)
+item = ExtResource("5_b88pf")
+
+[sub_resource type="Resource" id="Resource_hmjt1"]
+script = ExtResource("2_8g4ha")
+cell = Vector2i(2, 0)
+side = Vector2i(0, -1)
+item = ExtResource("6_xl2w7")
+
+[sub_resource type="Resource" id="Resource_7p0rj"]
+script = ExtResource("2_8g4ha")
+cell = Vector2i(2, 3)
+side = Vector2i(0, 1)
+item = ExtResource("7_7evky")
+
+[sub_resource type="Resource" id="Resource_e3ad4"]
+script = ExtResource("2_8g4ha")
+cell = Vector2i(3, 1)
+side = Vector2i(1, 0)
+item = ExtResource("8_nudu2")
+
+[resource]
+script = ExtResource("11_mrngn")
+id = &"car_asm"
+display_name = "Atelier de voitures"
+description = "Assemble des voitures électriques : 4 roues, acier, moteur, verre et batterie."
+scene = ExtResource("10_vcksr")
+size = Vector2i(4, 4)
+recipe = ExtResource("9_nbkp2")
+input_ports = Array[ExtResource("2_8g4ha")]([SubResource("Resource_2p8fh"), SubResource("Resource_gp17i"), SubResource("Resource_k262t"), SubResource("Resource_hmjt1"), SubResource("Resource_7p0rj")])
+output_ports = Array[ExtResource("2_8g4ha")]([SubResource("Resource_e3ad4")])
+sheet = ExtResource("12_wnfs3")
+anim_path = "res://assets/sprites/buildings/car_asm_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.34, 3.2, 2.9), Rect2(0, -0.34, 2.9, 3.2), Rect2(0, -0.34, 3.2, 2.9), Rect2(0, -0.34, 2.9, 3.2)])
+anim_time = 1.0667
+icon = ExtResource("1_tx67p")

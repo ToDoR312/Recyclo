@@ -7,7 +7,12 @@ extends HBoxContainer
 @onready var _count: Label = $Count
 
 
-func setup(terminal: LevelTerminal) -> void:
+## `compact` : ligne plus basse, quand le niveau a beaucoup de sorties.
+func setup(terminal: LevelTerminal, compact := false) -> void:
+	if compact:
+		_icon.custom_minimum_size = Vector2(40, 40)
+		_count.add_theme_font_size_override("font_size", 24)
+		$ItemName.add_theme_font_size_override("font_size", 21)
 	_icon.texture = terminal.items[0].icon
 	$ItemName.text = terminal.items[0].display_name
 	_count.text = "0 / %d" % terminal.counts[0]

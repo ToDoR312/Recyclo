@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/bike.png" id="1_vosme"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="2_ip6qx"]
+
+[resource]
+script = ExtResource("2_ip6qx")
+id = &"bike"
+display_name = "Vélo"
+icon = ExtResource("1_vosme")

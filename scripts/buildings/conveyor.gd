@@ -25,7 +25,6 @@ const MAX_ITEMS := 2          ## Objets au maximum sur une case.
 const MIN_SPACING := 0.5      ## Écart minimal entre deux objets (fraction de case).
 const ART_SIZE := Vector2(1.1, 1.3)   ## Taille d'une image, en cases : elle déborde de la case.
 const ART_CENTER := Vector2(0, -0.1)  ## Son centre : les rails, surélevés, dépassent vers le haut.
-const ARC := PI / 4.0         ## Longueur d'un virage, en cases (une ligne droite fait 1).
 const CHEVRON_PERIOD := 0.25  ## Écart entre deux chevrons du tapis (défini dans Blender).
 const BELT_LIFT := 0.065      ## Décalage vers le haut (en cases) : le tapis est surélevé et vu de biais.
 const FRAMES := 16            ## Images par période de chevron.
@@ -45,16 +44,22 @@ var _frame := 0               # Image du tapis affichée.
 
 func _ready() -> void:
 	super()
-	# Un voisin posé ou retiré peut me transformer en virage.
-	EventBus.building_placed.connect(func(_b: Building) -> void: refresh_shape())
-	EventBus.building_removed.connect(func(_b: Building) -> void: refresh_shape())
 	refresh_shape()
 
 
-# Les tapis sont sous les objets (9) et les machines (10 et plus). Entre eux, ceux
+# Un voisin posé ou retiré peut me transformer en virage.
+func neighbour_changed() -> void:
+	refresh_shape()
+
+
+# Les tapis sont sous les objets (LAYER_ITEMS) et les machines. Entre eux, ceux
 # des lignes du bas passent devant : leurs rails recouvrent la coupe du tapis d'au-dessus.
 func _get_layer() -> int:
-	return clampi(grid_pos.y, 0, 8)
+	return belt_layer(grid_pos.y)
+
+
+static func belt_layer(row: int) -> int:
+	return clampi(row, 0, GridManager.LAYER_ITEMS - 1)
 
 
 func refresh_shape() -> void:
@@ -159,14 +164,11 @@ static func _is_fed_from(p_grid: GridManager, cell: Vector2i, side: Vector2i) ->
 
 
 ## Point du quart de cercle reliant le côté `side` à la sortie `dir`.
-## Un virage est plus court qu'une ligne droite : `t` est converti pour que l'objet
-## garde sa vitesse au raccord et ralentisse au milieu, exactement comme les chevrons
-## (même formule que `warp` dans tools/blender/machines.py).
+## L'objet avance régulièrement dans le virage, comme les chevrons.
 static func arc_point(t: float, side: Vector2i, dir: Vector2i) -> Vector2:
 	var from := Vector2(side)
 	var to := Vector2(dir)
-	var length := t - (1.0 - ARC) * (3.0 * t * t - 2.0 * t * t * t)
-	var angle := length / ARC * PI / 2.0
+	var angle := t * PI / 2.0
 	return (from + to) * 0.5 + (-to * cos(angle) - from * sin(angle)) * 0.5
 
 

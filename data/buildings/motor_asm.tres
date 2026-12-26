@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/motor_asm.png" id="1_g21d1"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_n4h54"]
+[ext_resource type="Resource" path="res://data/items/steel.tres" id="3_48equ"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="4_aohqy"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="5_tc01k"]
+[ext_resource type="Resource" path="res://data/recipes/motor_asm.tres" id="6_kgnnv"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="7_topl4"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="8_bwmgt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/motor_asm.png" id="9_qurcg"]
+
+[sub_resource type="Resource" id="Resource_cby4l"]
+script = ExtResource("2_n4h54")
+item = ExtResource("3_48equ")
+
+[sub_resource type="Resource" id="Resource_003g5"]
+script = ExtResource("2_n4h54")
+cell = Vector2i(1, 0)
+side = Vector2i(0, -1)
+item = ExtResource("4_aohqy")
+
+[sub_resource type="Resource" id="Resource_06k6l"]
+script = ExtResource("2_n4h54")
+cell = Vector2i(1, 1)
+side = Vector2i(1, 0)
+item = ExtResource("5_tc01k")
+
+[resource]
+script = ExtResource("8_bwmgt")
+id = &"motor_asm"
+display_name = "Assembleur de moteurs"
+description = "Bobine du cuivre autour d'un axe en acier."
+scene = ExtResource("7_topl4")
+size = Vector2i(2, 2)
+recipe = ExtResource("6_kgnnv")
+input_ports = Array[ExtResource("2_n4h54")]([SubResource("Resource_cby4l"), SubResource("Resource_003g5")])
+output_ports = Array[ExtResource("2_n4h54")]([SubResource("Resource_06k6l")])
+sheet = ExtResource("9_qurcg")
+anim_path = "res://assets/sprites/buildings/motor_asm_anim"
+anim_areas = Array[Rect2]([Rect2(0.06, -0.18, 1.6625, 1.4), Rect2(-0.06, -0.18, 1.4, 1.6625), Rect2(-0.06, -0.3, 1.6625, 1.4), Rect2(0.06, -0.3, 1.4, 1.6625)])
+anim_time = 1.0667
+icon = ExtResource("1_g21d1")

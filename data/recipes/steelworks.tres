@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_pyo52"]
+[ext_resource type="Resource" path="res://data/items/scrap.tres" id="2_pelhc"]
+[ext_resource type="Resource" path="res://data/items/steel.tres" id="3_n4qby"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="4_g86b4"]
+
+[resource]
+script = ExtResource("4_g86b4")
+input_items = Array[ExtResource("1_pyo52")]([ExtResource("2_pelhc")])
+input_counts = Array[int]([1])
+output_items = Array[ExtResource("1_pyo52")]([ExtResource("3_n4qby")])
+output_counts = Array[int]([1])

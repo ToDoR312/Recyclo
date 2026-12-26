@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_jpgw6"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_en7gt"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_2xv7d"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_36d6n"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_cjo50"]
+[ext_resource type="Resource" path="res://data/buildings/sorter2.tres" id="6_xq5ok"]
+[ext_resource type="Resource" path="res://data/buildings/warehouse.tres" id="7_oic0s"]
+[ext_resource type="Resource" path="res://data/buildings/shredder.tres" id="8_3vpvu"]
+[ext_resource type="Resource" path="res://data/buildings/extractor.tres" id="9_pr6hg"]
+[ext_resource type="Resource" path="res://data/buildings/battery_asm.tres" id="10_ribwc"]
+[ext_resource type="Resource" path="res://data/buildings/flask_asm.tres" id="11_rwjw1"]
+[ext_resource type="Resource" path="res://data/buildings/lamp_asm.tres" id="12_06dyy"]
+[ext_resource type="Resource" path="res://data/buildings/screen_dis.tres" id="13_hy7n2"]
+[ext_resource type="Resource" path="res://data/buildings/pc_dis.tres" id="14_5rhmq"]
+[ext_resource type="Resource" path="res://data/buildings/tablet_asm.tres" id="15_4i0gu"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="16_d6adj"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="17_34ueb"]
+[ext_resource type="Resource" path="res://data/items/screen.tres" id="18_dlbh8"]
+[ext_resource type="Resource" path="res://data/items/computer.tres" id="19_p74yl"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="20_osee7"]
+[ext_resource type="Resource" path="res://data/items/bottle.tres" id="21_6cy36"]
+[ext_resource type="Resource" path="res://data/items/tablet.tres" id="22_j3oof"]
+[ext_resource type="Resource" path="res://data/items/lamp.tres" id="23_pf75v"]
+[ext_resource type="Resource" path="res://data/items/flask.tres" id="24_0rfh8"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="25_p67wa"]
+
+[sub_resource type="Resource" id="Resource_hyr78"]
+script = ExtResource("16_d6adj")
+cell = Vector2i(8, 14)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("17_34ueb")]([ExtResource("18_dlbh8"), ExtResource("19_p74yl")])
+counts = Array[int]([8, 8])
+by_batch = true
+
+[sub_resource type="Resource" id="Resource_n5nwh"]
+script = ExtResource("16_d6adj")
+cell = Vector2i(-1, 1)
+items = Array[ExtResource("17_34ueb")]([ExtResource("20_osee7"), ExtResource("21_6cy36")])
+counts = Array[int]([8, 8])
+
+[sub_resource type="Resource" id="Resource_mm4s4"]
+script = ExtResource("16_d6adj")
+cell = Vector2i(21, 13)
+items = Array[ExtResource("17_34ueb")]([ExtResource("22_j3oof")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_f0uc3"]
+script = ExtResource("16_d6adj")
+cell = Vector2i(7, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("17_34ueb")]([ExtResource("23_pf75v")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_tmmis"]
+script = ExtResource("16_d6adj")
+cell = Vector2i(21, 4)
+items = Array[ExtResource("17_34ueb")]([ExtResource("24_0rfh8")])
+counts = Array[int]([8])
+
+[resource]
+script = ExtResource("25_p67wa")
+order = 37
+chapter = 8
+display_name = "Nuit blanche"
+grid_size = Vector2i(21, 14)
+obstacles = Array[Vector2i]([Vector2i(1, 13), Vector2i(3, 3), Vector2i(3, 5), Vector2i(3, 6), Vector2i(3, 11), Vector2i(3, 12), Vector2i(4, 0), Vector2i(4, 5), Vector2i(4, 6), Vector2i(4, 11), Vector2i(4, 12), Vector2i(6, 4), Vector2i(7, 4), Vector2i(8, 4), Vector2i(9, 4), Vector2i(10, 4), Vector2i(11, 10), Vector2i(16, 4), Vector2i(16, 5), Vector2i(16, 6), Vector2i(16, 7), Vector2i(16, 8)])
+inputs = Array[ExtResource("16_d6adj")]([SubResource("Resource_hyr78"), SubResource("Resource_n5nwh")])
+outputs = Array[ExtResource("16_d6adj")]([SubResource("Resource_mm4s4"), SubResource("Resource_f0uc3"), SubResource("Resource_tmmis")])
+available_buildings = Array[ExtResource("1_jpgw6")]([ExtResource("2_en7gt"), ExtResource("3_2xv7d"), ExtResource("4_36d6n"), ExtResource("5_cjo50"), ExtResource("6_xq5ok"), ExtResource("7_oic0s"), ExtResource("8_3vpvu"), ExtResource("9_pr6hg"), ExtResource("10_ribwc"), ExtResource("11_rwjw1"), ExtResource("12_06dyy"), ExtResource("13_hy7n2"), ExtResource("14_5rhmq"), ExtResource("15_4i0gu")])
+three_star_cells = 100
+two_star_cells = 118

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_7brng"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="2_70b2q"]
+[ext_resource type="Resource" path="res://data/items/lithium.tres" id="3_euth5"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="4_vcoyf"]
+
+[resource]
+script = ExtResource("4_vcoyf")
+input_items = Array[ExtResource("1_7brng")]([ExtResource("2_70b2q")])
+input_counts = Array[int]([1])
+output_items = Array[ExtResource("1_7brng")]([ExtResource("3_euth5")])
+output_counts = Array[int]([1])
+craft_time = 1.2

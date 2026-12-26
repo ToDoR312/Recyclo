@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/extractor.png" id="1_vgbb4"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_doo5g"]
+[ext_resource type="Resource" path="res://data/recipes/extractor.tres" id="3_k63ob"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_tbadq"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_gk26t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/extractor.png" id="6_fe8vh"]
+
+[resource]
+script = ExtResource("5_gk26t")
+id = &"extractor"
+display_name = "Extracteur"
+description = "Récupère le lithium des batteries usées."
+scene = ExtResource("4_tbadq")
+recipe = ExtResource("3_k63ob")
+sheet = ExtResource("6_fe8vh")
+anim_path = "res://assets/sprites/buildings/extractor_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.3, 0.6625, 0.6625), Rect2(0, -0.3, 0.6625, 0.6625), Rect2(0, -0.3, 0.6625, 0.6625), Rect2(0, -0.3, 0.6625, 0.6625)])
+anim_time = 1.0667
+icon = ExtResource("1_vgbb4")

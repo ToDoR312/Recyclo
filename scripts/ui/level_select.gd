@@ -14,8 +14,10 @@ extends Control
 ## quand 4 niveaux du précédent sont réussis (SaveManager.is_chapter_unlocked).
 ## ============================================================================
 
-const CHAPTERS: Array[String] = ["Premiers tris", "Carrefours", "Démontage", "Grand mélange"]
-const COLORS: Array[Color] = [UiKit.GREEN, UiKit.BLUE, Color("8a63c9"), UiKit.AMBER]
+const CHAPTERS: Array[String] = ["Premiers tris", "Carrefours", "Démontage", "Grand mélange",
+	"Électronique", "Sur roues", "Flux tendus", "Longues chaînes", "Grands ensembles", "Mégausines"]
+const COLORS: Array[Color] = [UiKit.GREEN, UiKit.BLUE, Color("8a63c9"), UiKit.AMBER,
+	UiKit.TEAL, Color("e2553d"), Color("d9689a"), Color("4f7fd6"), Color("b07a3c"), Color("c23b5e")]
 const PAGE: PackedScene = preload("res://scenes/ui/chapter_page.tscn")
 const CARD: PackedScene = preload("res://scenes/ui/components/level_card.tscn")
 
@@ -85,13 +87,14 @@ func _show_page(side: int) -> void:
 			card.setup(level, unlocked, COLORS[_chapter - 1])
 			stars += SaveManager.get_stars(level)
 
-	_subtitle.text = "Chapitre %d" % _chapter
+	_subtitle.text = tr("Chapitre %d") % _chapter
 	_subtitle.add_theme_color_override("font_color", COLORS[_chapter - 1].lightened(0.25))
 	_title.text = CHAPTERS[_chapter - 1]
 	_stars.text = "%d / %d" % [stars, row.get_child_count() * 3]
 	if not unlocked:
 		var missing := SaveManager.LEVELS_TO_UNLOCK - SaveManager.count_done(_chapter - 1, _levels)
-		_subtitle.text += " : encore %d %s à réussir au chapitre %d" % [missing, "niveaux" if missing > 1 else "niveau", _chapter - 1]
+		var message := tr(" : encore %d niveaux à réussir au chapitre %d") if missing > 1 else tr(" : encore %d niveau à réussir au chapitre %d")
+		_subtitle.text += message % [missing, _chapter - 1]
 	for i in CHAPTERS.size():
 		_tabs.get_child(i).set_color(COLORS[i] if i == _chapter - 1 else UiKit.SLOT)
 	$Previous.visible = _chapter > 1

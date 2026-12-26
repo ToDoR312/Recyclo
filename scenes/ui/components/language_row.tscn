@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/recyclo_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/language_row.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="3"]
+
+[node name="LanguageRow" type="HBoxContainer"]
+theme_override_constants/separation = 10
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Caption" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Langue"
+
+[node name="French" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 52)
+theme_override_font_sizes/font_size = 22
+text = "Français"
+script = ExtResource("3")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[node name="English" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 52)
+theme_override_font_sizes/font_size = 22
+text = "English"
+script = ExtResource("3")
+base_color = Color(0.184314, 0.435294, 0.407843, 1)
+
+[connection signal="pressed" from="French" to="." method="_on_language_pressed" binds= ["fr"]]
+[connection signal="pressed" from="English" to="." method="_on_language_pressed" binds= ["en"]]

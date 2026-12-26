@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/vulcanizer.png" id="1_bm6yr"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_xlmm1"]
+[ext_resource type="Resource" path="res://data/recipes/vulcanizer.tres" id="3_eg4yg"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="4_clyo1"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_5u77a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/vulcanizer.png" id="6_ar0gt"]
+
+[resource]
+script = ExtResource("5_5u77a")
+id = &"vulcanizer"
+display_name = "Vulcaniseur"
+description = "Recycle les pneus en caoutchouc."
+scene = ExtResource("4_clyo1")
+recipe = ExtResource("3_eg4yg")
+sheet = ExtResource("6_ar0gt")
+anim_path = "res://assets/sprites/buildings/vulcanizer_anim"
+anim_areas = Array[Rect2]([Rect2(0, -0.3, 0.6625, 0.6625), Rect2(0, -0.3, 0.6625, 0.6625), Rect2(0, -0.3, 0.6625, 0.6625), Rect2(0, -0.3, 0.6625, 0.6625)])
+anim_time = 1.0667
+icon = ExtResource("1_bm6yr")

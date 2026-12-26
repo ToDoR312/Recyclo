@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1_lfc1q"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="2_pnu8r"]
+[ext_resource type="Resource" path="res://data/items/alu.tres" id="3_mi84v"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="4_r3if5"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="5_15nl3"]
+[ext_resource type="Resource" path="res://data/items/scooter.tres" id="6_7guwh"]
+[ext_resource type="Script" path="res://scripts/resources/recipe_data.gd" id="7_xxe31"]
+
+[resource]
+script = ExtResource("7_xxe31")
+input_items = Array[ExtResource("1_lfc1q")]([ExtResource("2_pnu8r"), ExtResource("3_mi84v"), ExtResource("4_r3if5"), ExtResource("5_15nl3")])
+input_counts = Array[int]([2, 1, 1, 1])
+output_items = Array[ExtResource("1_lfc1q")]([ExtResource("6_7guwh")])
+output_counts = Array[int]([1])
+craft_time = 3.0

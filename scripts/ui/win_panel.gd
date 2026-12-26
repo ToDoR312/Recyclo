@@ -56,12 +56,12 @@ func _fill_panel(stars: int, cells: int) -> void:
 	var level := EventBus.selected_level if EventBus.selected_level != null else levels[0]
 	for slot in %Stars.get_children():
 		slot.get_node("Star").hide()
-	%Summary.text = "%d cases occupées   ·   record : %d" % [cells, SaveManager.get_best(level)]
+	%Summary.text = tr("%d cases occupées   ·   record : %d") % [cells, SaveManager.get_best(level)]
 	%Hint.visible = stars < 3
 	if stars == 2:
-		%Hint.text = "3 étoiles : %d cases ou moins" % level.three_star_cells
+		%Hint.text = tr("3 étoiles : %d cases ou moins") % level.three_star_cells
 	elif stars == 1:
-		%Hint.text = "2 étoiles : %d cases ou moins" % level.two_star_cells
+		%Hint.text = tr("2 étoiles : %d cases ou moins") % level.two_star_cells
 	_following = _next_level(level, levels)
 	%Next.visible = _following != null
 

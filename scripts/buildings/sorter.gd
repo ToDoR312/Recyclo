@@ -3,6 +3,7 @@ extends Building
 ## ============================================================================
 ## Sorter : trieur. Laisse passer UN type d'objet tout droit, dévie les autres.
 ## ============================================================================
+##   DoubleSorter (trieur double) hérite de cette classe.
 ##   - Entrée : par l'arrière uniquement.
 ##   - `filter` : l'objet choisi continue TOUT DROIT.
 ##   - Les autres sortent par les CÔTÉS (droite du sens de marche d'abord, puis gauche).
@@ -38,6 +39,15 @@ func _show_filter() -> void:
 		_filter_icon.texture = filter.icon
 
 
+## Réglages enregistrés avec la construction (voir Building.get_options).
+func get_options() -> Dictionary:
+	return {} if filter == null else {"filter": filter.resource_path}
+
+
+func set_options(options: Dictionary) -> void:
+	filter = load(options.filter) if options.has("filter") else null
+
+
 func reset_state() -> void:
 	_item = null
 	_timer = 0.0
@@ -59,10 +69,20 @@ func tick(delta: float) -> void:
 	_timer -= delta
 	if _timer > 0.0:
 		return
-	if filter == null or _item == filter:
+	if _goes_straight():
 		if push_item(_item, grid_pos, grid_pos + direction):
 			_item = null
 		return
+	_push_others()
+
+
+# Sans filtre, tout passe tout droit. Redéfinie par DoubleSorter.
+func _goes_straight() -> bool:
+	return filter == null or _item == filter
+
+
+# Les objets qui ne vont pas tout droit. Redéfinie par DoubleSorter.
+func _push_others() -> void:
 	var right := Vector2i(-direction.y, direction.x)
 	if push_item(_item, grid_pos, grid_pos + right) or push_item(_item, grid_pos, grid_pos - right):
 		_item = null

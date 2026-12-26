@@ -14,7 +14,7 @@ extends CanvasLayer
 ## Elle ne connaît ni la grille ni la simulation : tout passe par EventBus.
 ## ============================================================================
 
-const SPEEDS: Array[int] = [1, 2, 4]       ## Dans l'ordre des boutons de %Speeds.
+const SPEEDS: Array[int] = [1, 2, 4, 8]    ## Dans l'ordre des boutons de %Speeds.
 const GOAL_ROW: PackedScene = preload("res://scenes/ui/components/goal_row.tscn")
 
 @onready var grid: GridManager = get_node("../World/GridManager")
@@ -83,11 +83,11 @@ func _paint_speeds() -> void:
 
 func _on_level_loaded(level: LevelData) -> void:
 	_level = level
-	_title.text = "%d. %s" % [level.order, level.display_name]
+	_refresh_title()
 	for terminal in level.outputs:
 		var row: GoalRow = GOAL_ROW.instantiate()
 		_goals.add_child(row)
-		row.setup(terminal)
+		row.setup(terminal, level.outputs.size() > 5)
 	_star_rows[0].get_node("Limit").text = "max %d" % level.three_star_cells
 	_star_rows[1].get_node("Limit").text = "max %d" % level.two_star_cells
 	_refresh_help()
@@ -123,8 +123,19 @@ func _on_cells_changed(count: int) -> void:
 		_star_rows[1].modulate.a = 1.0 if count <= _level.two_star_cells else 0.35
 
 
+# Les textes fixes se traduisent tout seuls ; ceux qui sont composés ici sont à refaire.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _level != null:
+		_refresh_title()
+		_refresh_help()
+
+
+func _refresh_title() -> void:
+	_title.text = "%d. %s" % [_level.order, tr(_level.display_name)]
+
+
 func _refresh_help() -> void:
-	_help.text = "Clic gauche : poser / tracer     Clic droit : supprimer     %s : tourner     %s : pipette     %s : lancer" % [
+	_help.text = tr("Clic gauche : poser / tracer     Clic droit : supprimer     %s : tourner     %s : pipette     %s : lancer") % [
 		SaveManager.get_key_name("rotate_building"), SaveManager.get_key_name("pick_building"), SaveManager.get_key_name("toggle_run")]
 
 

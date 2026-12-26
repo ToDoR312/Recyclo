@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/speaker_asm.png" id="1_afhry"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_e32lf"]
+[ext_resource type="Resource" path="res://data/items/circuit.tres" id="3_uhldm"]
+[ext_resource type="Resource" path="res://data/items/copper.tres" id="4_7ol3n"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="5_oc265"]
+[ext_resource type="Resource" path="res://data/items/speaker.tres" id="6_54vfv"]
+[ext_resource type="Resource" path="res://data/recipes/speaker_asm.tres" id="7_kb8b1"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/machine.tscn" id="8_rbw0v"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="9_7kspe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/speaker_asm.png" id="10_4oaxw"]
+
+[sub_resource type="Resource" id="Resource_w6obu"]
+script = ExtResource("2_e32lf")
+item = ExtResource("3_uhldm")
+
+[sub_resource type="Resource" id="Resource_nmeve"]
+script = ExtResource("2_e32lf")
+cell = Vector2i(0, 1)
+item = ExtResource("4_7ol3n")
+
+[sub_resource type="Resource" id="Resource_bgqhv"]
+script = ExtResource("2_e32lf")
+cell = Vector2i(1, 1)
+side = Vector2i(0, 1)
+item = ExtResource("5_oc265")
+
+[sub_resource type="Resource" id="Resource_rilb0"]
+script = ExtResource("2_e32lf")
+cell = Vector2i(1, 0)
+side = Vector2i(1, 0)
+item = ExtResource("6_54vfv")
+
+[resource]
+script = ExtResource("9_7kspe")
+id = &"speaker_asm"
+display_name = "Assembleur d'enceintes"
+description = "Assemble des enceintes : circuit, cuivre et plastique."
+scene = ExtResource("8_rbw0v")
+size = Vector2i(2, 2)
+recipe = ExtResource("7_kb8b1")
+input_ports = Array[ExtResource("2_e32lf")]([SubResource("Resource_w6obu"), SubResource("Resource_nmeve"), SubResource("Resource_bgqhv")])
+output_ports = Array[ExtResource("2_e32lf")]([SubResource("Resource_rilb0")])
+sheet = ExtResource("10_4oaxw")
+anim_path = "res://assets/sprites/buildings/speaker_asm_anim"
+anim_areas = Array[Rect2]([Rect2(0.02, -0.29, 1.3625, 1.6), Rect2(0.05, -0.22, 1.6, 1.3625), Rect2(-0.02, -0.19, 1.3625, 1.6), Rect2(-0.05, -0.26, 1.6, 1.3625)])
+anim_time = 1.0667
+icon = ExtResource("1_afhry")

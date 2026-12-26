@@ -3,7 +3,7 @@ extends Camera2D
 ## Caméra : cadrage du niveau, déplacement au clavier ou au clic molette, zoom à la
 ## molette vers la souris, secousse lors des poses.
 
-const ZOOM_MIN := 0.35
+const ZOOM_MIN := 0.2
 const ZOOM_MAX := 1.8
 const PAN_SPEED := 1100.0
 
@@ -13,16 +13,18 @@ var _shake := 0.0
 
 
 ## Zone de l'écran laissée libre par les panneaux de l'interface, en pixels.
-const FREE_AREA := Rect2(400, 12, 1120, 852)
+const FREE_AREA := Rect2(424, 12, 1096, 852)
 
 
 ## Cadre la grille et ses entrées/sorties (une case de plus de chaque côté) dans
-## FREE_AREA : rien n'est caché par la barre de construction.
-func fit(grid_size: Vector2i) -> void:
+## FREE_AREA : rien n'est caché par la barre de construction. `bar_extra` : hauteur en plus
+## quand cette barre a deux rangées.
+func fit(grid_size: Vector2i, bar_extra := 0.0) -> void:
 	var tile := float(GridManager.TILE_SIZE)
 	var view := get_viewport_rect().size
 	var area := FREE_AREA
 	area.size += view - Vector2(1920, 1080)          # écran plus large ou plus haut que 16/9
+	area.size.y -= bar_extra
 	var content := (Vector2(grid_size) + Vector2(2.2, 2.3)) * tile
 	_target_zoom = clampf(minf(area.size.x / content.x, area.size.y / content.y), ZOOM_MIN, 1.15)
 	# La caméra vise le centre de l'écran : on la décale pour centrer la grille dans la zone.

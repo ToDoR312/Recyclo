@@ -1,0 +1,709 @@
+# Recyclo : traduction anglaise. msgid = texte français du jeu, msgstr = texte anglais.
+# Les %d et %s sont remplacés par des valeurs : les garder dans le même ordre.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Jouer"
+msgstr "Play"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Quitter"
+msgstr "Quit"
+
+msgid "Retour"
+msgstr "Back"
+
+msgid "Touches par défaut"
+msgstr "Default keys"
+
+msgid "Langue"
+msgstr "Language"
+
+msgid "Musique"
+msgstr "Music"
+
+msgid "Effets sonores"
+msgstr "Sound effects"
+
+msgid "Plein écran"
+msgstr "Fullscreen"
+
+msgid "Synchronisation verticale"
+msgstr "Vertical sync"
+
+msgid "Secousses de la caméra"
+msgstr "Camera shake"
+
+msgid "Tourner"
+msgstr "Rotate"
+
+msgid "Pipette"
+msgstr "Eyedropper"
+
+msgid "Lancer / arrêter"
+msgstr "Start / stop"
+
+msgid "Annuler / pause"
+msgstr "Cancel / pause"
+
+msgid "Caméra : haut"
+msgstr "Camera: up"
+
+msgid "Caméra : bas"
+msgstr "Camera: down"
+
+msgid "Caméra : gauche"
+msgstr "Camera: left"
+
+msgid "Caméra : droite"
+msgstr "Camera: right"
+
+msgid "OK !"
+msgstr "OK!"
+
+msgid "Oui"
+msgstr "Yes"
+
+msgid "Non"
+msgstr "No"
+
+msgid "Appuie…"
+msgstr "Press…"
+
+msgid "Écran titre"
+msgstr "Title screen"
+
+msgid "Effacer la progression"
+msgstr "Erase progress"
+
+msgid "Effacer toute la progression ?"
+msgstr "Erase all progress?"
+
+msgid "Étoiles, records et constructions seront perdus définitivement."
+msgstr "Stars, records and factories will be lost for good."
+
+msgid "Garder"
+msgstr "Keep"
+
+msgid "Effacer"
+msgstr "Erase"
+
+msgid "Chapitre %d"
+msgstr "Chapter %d"
+
+msgid " : encore %d niveaux à réussir au chapitre %d"
+msgstr ": %d more levels to complete in chapter %d"
+
+msgid " : encore %d niveau à réussir au chapitre %d"
+msgstr ": %d more level to complete in chapter %d"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Reprendre"
+msgstr "Resume"
+
+msgid "Niveaux"
+msgstr "Levels"
+
+msgid "Quitter le jeu"
+msgstr "Quit game"
+
+msgid "Cases"
+msgstr "Tiles"
+
+msgid "Lancer"
+msgstr "Start"
+
+msgid "Arrêter"
+msgstr "Stop"
+
+msgid "Annuler (Ctrl+Z)"
+msgstr "Undo (Ctrl+Z)"
+
+msgid "Rétablir (Ctrl+Y)"
+msgstr "Redo (Ctrl+Y)"
+
+msgid "Tout effacer"
+msgstr "Clear all"
+
+msgid "Laisser passer tout droit :"
+msgstr "Let through straight ahead:"
+
+msgid "Envoyer à droite :"
+msgstr "Send to the right:"
+
+msgid "Niveau réussi"
+msgstr "Level complete"
+
+msgid "Améliorer"
+msgstr "Improve"
+
+msgid "Suivant"
+msgstr "Next"
+
+msgid "%d cases occupées   ·   record : %d"
+msgstr "%d tiles used   ·   best: %d"
+
+msgid "3 étoiles : %d cases ou moins"
+msgstr "3 stars: %d tiles or fewer"
+
+msgid "2 étoiles : %d cases ou moins"
+msgstr "2 stars: %d tiles or fewer"
+
+msgid "%s s par cycle  ·  %d x %d cases"
+msgstr "%s s per cycle  ·  %d x %d tiles"
+
+msgid "Plus rien ne bouge. Arrête la chaîne et cherche où les objets s'accumulent."
+msgstr "Nothing is moving any more. Stop the line and look for where items pile up."
+
+msgid "Clic gauche : poser / tracer     Clic droit : supprimer     %s : tourner     %s : pipette     %s : lancer"
+msgstr "Left click: place / draw     Right click: remove     %s: rotate     %s: eyedropper     %s: start"
+
+msgid "Premiers tris"
+msgstr "First sorting"
+
+msgid "Carrefours"
+msgstr "Crossroads"
+
+msgid "Démontage"
+msgstr "Taking apart"
+
+msgid "Grand mélange"
+msgstr "All mixed up"
+
+msgid "Électronique"
+msgstr "Electronics"
+
+msgid "Sur roues"
+msgstr "On wheels"
+
+msgid "Flux tendus"
+msgstr "Tight flow"
+
+msgid "Longues chaînes"
+msgstr "Long lines"
+
+msgid "Grands ensembles"
+msgstr "Big plants"
+
+msgid "Mégausines"
+msgstr "Megafactories"
+
+msgid "Acier"
+msgstr "Steel"
+
+msgid "Aluminium"
+msgstr "Aluminium"
+
+msgid "Batterie neuve"
+msgstr "New battery"
+
+msgid "Batterie usée"
+msgstr "Used battery"
+
+msgid "Bocal"
+msgstr "Glass jar"
+
+msgid "Bouteille"
+msgstr "Bottle"
+
+msgid "Cahier"
+msgstr "Notebook"
+
+msgid "Canette"
+msgstr "Can"
+
+msgid "Caoutchouc"
+msgstr "Rubber"
+
+msgid "Carton"
+msgstr "Cardboard"
+
+msgid "Circuit imprimé"
+msgstr "Circuit board"
+
+msgid "Cuivre"
+msgstr "Copper"
+
+msgid "Enceinte"
+msgstr "Speaker"
+
+msgid "Ferraille"
+msgstr "Scrap metal"
+
+msgid "Gourde"
+msgstr "Water bottle"
+
+msgid "Granulés plastiques"
+msgstr "Plastic pellets"
+
+msgid "Lampe"
+msgstr "Lamp"
+
+msgid "Lithium"
+msgstr "Lithium"
+
+msgid "Moteur"
+msgstr "Motor"
+
+msgid "Ordinateur usagé"
+msgstr "Old computer"
+
+msgid "Papier"
+msgstr "Paper"
+
+msgid "Pneu usé"
+msgstr "Worn tyre"
+
+msgid "Robot jouet"
+msgstr "Toy robot"
+
+msgid "Roue"
+msgstr "Wheel"
+
+msgid "Tablette"
+msgstr "Tablet"
+
+msgid "Trottinette"
+msgstr "Scooter"
+
+msgid "Téléphone usagé"
+msgstr "Old phone"
+
+msgid "Verre"
+msgstr "Glass"
+
+msgid "Voiture électrique"
+msgstr "Electric car"
+
+msgid "Vélo"
+msgstr "Bicycle"
+
+msgid "Écran usagé"
+msgstr "Old screen"
+
+msgid "Aciérie"
+msgstr "Steelworks"
+
+msgid "Assembleur d'enceintes"
+msgstr "Speaker assembler"
+
+msgid "Assembleur de batteries"
+msgstr "Battery assembler"
+
+msgid "Assembleur de gourdes"
+msgstr "Water bottle assembler"
+
+msgid "Assembleur de lampes"
+msgstr "Lamp assembler"
+
+msgid "Assembleur de moteurs"
+msgstr "Motor assembler"
+
+msgid "Assembleur de roues"
+msgstr "Wheel assembler"
+
+msgid "Assembleur de tablettes"
+msgstr "Tablet assembler"
+
+msgid "Atelier de robots"
+msgstr "Robot workshop"
+
+msgid "Atelier de trottinettes"
+msgstr "Scooter workshop"
+
+msgid "Atelier de voitures"
+msgstr "Car workshop"
+
+msgid "Atelier de vélos"
+msgstr "Bicycle workshop"
+
+msgid "Broyeur"
+msgstr "Shredder"
+
+msgid "Convoyeur"
+msgstr "Conveyor"
+
+msgid "Croisement"
+msgstr "Junction"
+
+msgid "Démonteur d'ordinateurs"
+msgstr "Computer dismantler"
+
+msgid "Démonteur d'écrans"
+msgstr "Screen dismantler"
+
+msgid "Démonteur de téléphones"
+msgstr "Phone dismantler"
+
+msgid "Entrepôt"
+msgstr "Warehouse"
+
+msgid "Extracteur"
+msgstr "Extractor"
+
+msgid "Fonderie"
+msgstr "Smelter"
+
+msgid "Four verrier"
+msgstr "Glass furnace"
+
+msgid "Pulpeur"
+msgstr "Pulper"
+
+msgid "Relieuse"
+msgstr "Bookbinder"
+
+msgid "Séparateur"
+msgstr "Splitter"
+
+msgid "Trieur"
+msgstr "Sorter"
+
+msgid "Trieur double"
+msgstr "Double sorter"
+
+msgid "Vulcaniseur"
+msgstr "Vulcaniser"
+
+msgid "Assemble des batteries neuves à partir de lithium et de cuivre."
+msgstr "Assembles new batteries from lithium and copper."
+
+msgid "Assemble des enceintes : circuit, cuivre et plastique."
+msgstr "Assembles speakers: circuit board, copper and plastic."
+
+msgid "Assemble des gourdes. Chaque entrée n'accepte que l'objet affiché."
+msgstr "Assembles water bottles. Each input only accepts the item shown."
+
+msgid "Assemble des lampes à partir de verre et de cuivre."
+msgstr "Assembles lamps from glass and copper."
+
+msgid "Assemble des robots jouets à partir de trois matières."
+msgstr "Assembles toy robots from three materials."
+
+msgid "Assemble des tablettes : verre, circuit et batterie."
+msgstr "Assembles tablets: glass, circuit board and battery."
+
+msgid "Assemble des trottinettes électriques : 2 roues, moteur, batterie et aluminium."
+msgstr "Assembles electric scooters: 2 wheels, motor, battery and aluminium."
+
+msgid "Assemble des voitures électriques : 4 roues, acier, moteur, verre et batterie."
+msgstr "Assembles electric cars: 4 wheels, steel, motor, glass and battery."
+
+msgid "Assemble des vélos : 2 roues et 1 aluminium."
+msgstr "Assembles bicycles: 2 wheels and 1 aluminium."
+
+msgid "Bobine du cuivre autour d'un axe en acier."
+msgstr "Winds copper around a steel shaft."
+
+msgid "Broie les bouteilles en granulés."
+msgstr "Shreds bottles into pellets."
+
+msgid "Deux filtres : le premier objet va tout droit, le second part à droite, tout le reste sort à gauche. Clique dessus, une fois posé, pour choisir."
+msgstr "Two filters: the first item goes straight ahead, the second turns right, everything else leaves on the left. Click it once placed to choose."
+
+msgid "Distribue les objets à tour de rôle entre ses sorties libres."
+msgstr "Hands out items in turn between its free outputs."
+
+msgid "Démonte les ordinateurs : circuit, cuivre et aluminium, chacun par sa sortie."
+msgstr "Takes computers apart: circuit board, copper and aluminium, each through its own output."
+
+msgid "Démonte les téléphones : cuivre d'un côté, plastique de l'autre."
+msgstr "Takes phones apart: copper on one side, plastic on the other."
+
+msgid "Démonte les écrans : deux plaques de verre et un cuivre."
+msgstr "Takes screens apart: two sheets of glass and one copper."
+
+msgid "Fond les canettes en lingots d'aluminium."
+msgstr "Melts cans into aluminium ingots."
+
+msgid "Laisse deux lignes se croiser sans se mélanger."
+msgstr "Lets two lines cross without mixing."
+
+msgid "Laisse passer un objet tout droit et dévie les autres sur les côtés. Clique dessus, une fois posé, pour choisir l'objet."
+msgstr "Lets one item go straight ahead and diverts the others to the sides. Click it once placed to choose the item."
+
+msgid "Monte un pneu neuf sur une jante en acier."
+msgstr "Fits a new tyre on a steel rim."
+
+msgid "Recycle les pneus en caoutchouc."
+msgstr "Recycles tyres into rubber."
+
+msgid "Refond la ferraille en acier."
+msgstr "Melts scrap metal down into steel."
+
+msgid "Refond les bocaux en plaques de verre."
+msgstr "Melts jars down into sheets of glass."
+
+msgid "Relie papier et plastique en cahiers."
+msgstr "Binds paper and plastic into notebooks."
+
+msgid "Récupère le lithium des batteries usées."
+msgstr "Recovers lithium from used batteries."
+
+msgid "Se branche comme un convoyeur et garde jusqu'à 40 objets en attente. Évite qu'une ligne se bouche."
+msgstr "Connects like a conveyor and holds up to 40 waiting items. Keeps a line from jamming."
+
+msgid "Transforme les cartons en papier."
+msgstr "Turns cardboard into paper."
+
+msgid "Transporte les objets. Reçoit par l'arrière et les côtés, sort par l'avant. Maintiens le clic pour tracer une ligne."
+msgstr "Carries items. Takes them from the back and sides, releases them at the front. Hold the click to draw a line."
+
+msgid "Arrivage mixte"
+msgstr "Mixed delivery"
+
+msgid "Bloc-notes"
+msgstr "Notepad"
+
+msgid "Chaîne complète"
+msgstr "Full line"
+
+msgid "Complexe industriel"
+msgstr "Industrial complex"
+
+msgid "Cyclotourisme"
+msgstr "Cycle touring"
+
+msgid "Deux chaînes auto"
+msgstr "Two car lines"
+
+msgid "Deux halls"
+msgstr "Two halls"
+
+msgid "Deux lignes"
+msgstr "Two lines"
+
+msgid "Double commande"
+msgstr "Double order"
+
+msgid "Double concession"
+msgstr "Double dealership"
+
+msgid "En trottinette"
+msgstr "Scooting along"
+
+msgid "Haut-parleur"
+msgstr "Loudspeaker"
+
+msgid "La gourde"
+msgstr "The water bottle"
+
+msgid "Le croisement"
+msgstr "The junction"
+
+msgid "Le grand recyclage"
+msgstr "The great recycling"
+
+msgid "Le grand tri"
+msgstr "The big sort"
+
+msgid "Local exigu"
+msgstr "Cramped quarters"
+
+msgid "Longue distance"
+msgstr "Long distance"
+
+msgid "Magasin de cycles"
+msgstr "Bike shop"
+
+msgid "Moitié-moitié"
+msgstr "Half and half"
+
+msgid "Mégausine"
+msgstr "Megafactory"
+
+msgid "Nuit blanche"
+msgstr "All-nighter"
+
+msgid "Papeterie"
+msgstr "Stationery"
+
+msgid "Par lots"
+msgstr "In batches"
+
+msgid "Petit vélo"
+msgstr "Little bike"
+
+msgid "Poubelle jaune"
+msgstr "Recycling bin"
+
+msgid "Premier carton"
+msgstr "First box"
+
+msgid "Première voiture"
+msgstr "First car"
+
+msgid "Quartier électro"
+msgstr "Electronics district"
+
+msgid "Que la lumière soit"
+msgstr "Let there be light"
+
+msgid "Rentrée scolaire"
+msgstr "Back to school"
+
+msgid "Rien ne se perd"
+msgstr "Nothing is lost"
+
+msgid "Robot en kit"
+msgstr "Robot kit"
+
+msgid "Roue libre"
+msgstr "Freewheel"
+
+msgid "Salle informatique"
+msgstr "Computer room"
+
+msgid "Son et image"
+msgstr "Sound and vision"
+
+msgid "Sous tension"
+msgstr "High voltage"
+
+msgid "Tactile"
+msgstr "Touchscreen"
+
+msgid "Tiroir à bazar"
+msgstr "Junk drawer"
+
+msgid "Tout en vrac"
+msgstr "All in a heap"
+
+msgid "Tout-terrain"
+msgstr "All-terrain"
+
+msgid "Tri sélectif"
+msgstr "Waste sorting"
+
+msgid "Trois clients"
+msgstr "Three customers"
+
+msgid "Trois à la fois"
+msgstr "Three at once"
+
+msgid "Usines jumelles"
+msgstr "Twin factories"
+
+msgid "Vieux ordinateurs"
+msgstr "Old computers"
+
+msgid "Vieux portables"
+msgstr "Old mobiles"
+
+msgid "Ville connectée"
+msgstr "Connected city"
+
+msgid "Zéro déchet"
+msgstr "Zero waste"
+
+msgid "Écran total"
+msgstr "Screen time"
+
+msgid "Avec trois déchets mélangés, il faut trier deux fois."
+msgstr "With three kinds of waste mixed together, you have to sort twice."
+
+msgid "Bienvenue ! Relie la benne verte au pulpeur, puis le pulpeur à la caisse orange. Ensuite, appuie sur Lancer."
+msgstr "Welcome! Connect the green skip to the pulper, then the pulper to the orange crate. Then press Start."
+
+msgid "Chaque sortie attend une quantité exacte, et rien n'arrive en trop."
+msgstr "Each output expects an exact amount, and nothing extra is delivered."
+
+msgid "Dans ce chapitre et le suivant, 3 étoiles = égaler la meilleure usine connue. Aucune case de marge."
+msgstr "In this chapter and the next, 3 stars = matching the best known factory. No spare tiles."
+
+msgid "Dernier niveau : dix objets différents à livrer, huit bennes. Construis une chaîne à la fois et teste-la en vitesse x8."
+msgstr "Last level: ten different items to deliver, eight skips. Build one line at a time and test it at x8 speed."
+
+msgid "Deux ateliers, deux lignes de roues. Rapproche les machines qui se suivent."
+msgstr "Two workshops, two wheel lines. Keep machines that follow each other close together."
+
+msgid "Deux déchets, deux machines. Il faut 2 canettes pour faire 1 lingot."
+msgstr "Two kinds of waste, two machines. It takes 2 cans to make 1 ingot."
+
+msgid "Ici, c'est le cuivre qui est vendu et le plastique qui sert à l'assemblage."
+msgstr "Here the copper is sold and the plastic is used for assembly."
+
+msgid "Il faut deux fois plus de granulés pour les gourdes que pour les enceintes : pense au séparateur à trois sorties."
+msgstr "Water bottles need twice as many pellets as speakers: think of a splitter with three outputs."
+
+msgid "L'assembleur a des entrées fixes : regarde les pastilles, et tourne-le avec R si besoin."
+msgstr "The assembler has fixed inputs: check the badges, and rotate it with R if needed."
+
+msgid "L'atelier de robots occupe 3 x 2 cases. Commence par lui."
+msgstr "The robot workshop takes up 3 x 2 tiles. Start with it."
+
+msgid "L'atelier de trottinettes a quatre entrées, sur trois côtés. Place-le en premier."
+msgstr "The scooter workshop has four inputs on three sides. Place it first."
+
+msgid "L'enceinte demande trois matières. L'aluminium du démonteur doit partir vers sa sortie, sinon tout s'arrête."
+msgstr "A speaker needs three materials. The aluminium from the dismantler must go to its output, or everything stops."
+
+msgid "Le circuit et le cuivre servent à deux produits. Un séparateur les partage à parts égales."
+msgstr "Circuit boards and copper are used in two products. A splitter shares them equally."
+
+msgid "Le plastique du téléphone doit partir quelque part, sinon le démonteur se bloque."
+msgstr "The plastic from the phones has to go somewhere, or the dismantler jams."
+
+msgid "Les usines s'agrandissent. Molette : zoom. Clic molette ou flèches : déplacer la vue."
+msgstr "Factories are getting bigger. Mouse wheel: zoom. Middle click or arrow keys: move the view."
+
+msgid "Nouveau : cette benne livre par lots, un type après l'autre. L'entrepôt garde les objets en attente et évite le bouchon."
+msgstr "New: this skip delivers in batches, one type after another. The warehouse holds waiting items and prevents a jam."
+
+msgid "Nouveau : cette benne mélange deux déchets. Pose un trieur et clique dessus pour choisir l'objet qui va tout droit."
+msgstr "New: this skip mixes two kinds of waste. Place a sorter and click it to choose the item that goes straight ahead."
+
+msgid "Nouveau : l'atelier de voitures, 4 x 4 cases et cinq entrées. Une voiture demande 4 roues."
+msgstr "New: the car workshop, 4 x 4 tiles and five inputs. A car needs 4 wheels."
+
+msgid "Nouveau : le croisement. Un objet qui y entre ressort toujours en face."
+msgstr "New: the junction. An item that enters always comes out on the opposite side."
+
+msgid "Nouveau : le démonteur a deux sorties. Si l'une se bouche, l'autre finit par s'arrêter aussi."
+msgstr "New: the dismantler has two outputs. If one jams, the other ends up stopping too."
+
+msgid "Nouveau : le séparateur partage un flux en parts égales entre ses sorties."
+msgstr "New: the splitter shares a flow equally between its outputs."
+
+msgid "Nouveau : le trieur double. Un filtre tout droit, un filtre à droite, le reste à gauche."
+msgstr "New: the double sorter. One filter straight ahead, one to the right, the rest to the left."
+
+msgid "Nouveau chapitre : l'électronique. Un ordinateur donne trois matières, chacune par sa propre sortie."
+msgstr "New chapter: electronics. A computer gives three materials, each through its own output."
+
+msgid "Nouveau chapitre : les véhicules. Une roue = un caoutchouc et un acier. Le trieur est disponible : deux lignes peuvent partager un tapis, puis être séparées."
+msgstr "New chapter: vehicles. One wheel = one rubber and one steel. The sorter is available: two lines can share a belt, then be separated."
+
+msgid "Peu de place. Deux bâtiments côte à côte peuvent se transmettre les objets sans convoyeur."
+msgstr "Not much room. Two buildings side by side can pass items to each other without a conveyor."
+
+msgid "Si une sortie se bouche, un partage à parts égales ne l'est plus. Un entrepôt sur la ligne règle souvent le problème."
+msgstr "If an output jams, an equal share is no longer equal. A warehouse on the line often solves the problem."
+
+msgid "Tout ce que tu as appris jusqu'ici sert dans ce niveau."
+msgstr "Everything you have learned so far is used in this level."
+
+msgid "Trois déchets dans une seule benne : un trieur double suffit."
+msgstr "Three kinds of waste in a single skip: one double sorter is enough."
+
+msgid "Trois déchets, deux commandes. Place d'abord les deux grandes machines."
+msgstr "Three kinds of waste, two orders. Place the two big machines first."
+
+msgid "Un cahier demande 2 papiers et 1 granulé."
+msgstr "A notebook needs 2 papers and 1 plastic pellet."
+
+msgid "Un séparateur à trois sorties envoie un tiers des objets dans chacune."
+msgstr "A splitter with three outputs sends a third of the items to each."
+
+msgid "Un vélo demande 2 roues et 1 aluminium."
+msgstr "A bicycle needs 2 wheels and 1 aluminium."
+
+msgid "Un écran donne 2 verres et 1 cuivre. La moitié du verre part directement à la caisse."
+msgstr "A screen gives 2 glass and 1 copper. Half of the glass goes straight to the crate."

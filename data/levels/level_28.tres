@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="1_3ypmk"]
+[ext_resource type="Resource" path="res://data/buildings/conveyor.tres" id="2_02jkm"]
+[ext_resource type="Resource" path="res://data/buildings/splitter.tres" id="3_huc2e"]
+[ext_resource type="Resource" path="res://data/buildings/junction.tres" id="4_tkuw8"]
+[ext_resource type="Resource" path="res://data/buildings/sorter.tres" id="5_hykw6"]
+[ext_resource type="Resource" path="res://data/buildings/pulper.tres" id="6_snpd3"]
+[ext_resource type="Resource" path="res://data/buildings/vulcanizer.tres" id="7_gahaw"]
+[ext_resource type="Resource" path="res://data/buildings/steelworks.tres" id="8_f18y6"]
+[ext_resource type="Resource" path="res://data/buildings/extractor.tres" id="9_s0one"]
+[ext_resource type="Resource" path="res://data/buildings/phone_dis.tres" id="10_q4r7h"]
+[ext_resource type="Resource" path="res://data/buildings/battery_asm.tres" id="11_m3kd8"]
+[ext_resource type="Resource" path="res://data/buildings/binder.tres" id="12_l85om"]
+[ext_resource type="Resource" path="res://data/buildings/wheel_asm.tres" id="13_1dcbh"]
+[ext_resource type="Resource" path="res://data/buildings/motor_asm.tres" id="14_hd2pi"]
+[ext_resource type="Script" path="res://scripts/resources/level_terminal.gd" id="15_c8vr3"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="16_qmxgc"]
+[ext_resource type="Resource" path="res://data/items/tire.tres" id="17_ndd5r"]
+[ext_resource type="Resource" path="res://data/items/scrap.tres" id="18_e1ml5"]
+[ext_resource type="Resource" path="res://data/items/phone.tres" id="19_jdyyt"]
+[ext_resource type="Resource" path="res://data/items/battery_old.tres" id="20_jlbi3"]
+[ext_resource type="Resource" path="res://data/items/cardboard.tres" id="21_ajetj"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="22_oxarh"]
+[ext_resource type="Resource" path="res://data/items/motor.tres" id="23_2lsvf"]
+[ext_resource type="Resource" path="res://data/items/battery.tres" id="24_6sfug"]
+[ext_resource type="Resource" path="res://data/items/notebook.tres" id="25_2sylx"]
+[ext_resource type="Resource" path="res://data/items/pellets.tres" id="26_tj3ut"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="27_qgdgo"]
+
+[sub_resource type="Resource" id="Resource_7tic2"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(16, 8)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("17_ndd5r")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_kvopi"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(9, -1)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("18_e1ml5")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_5dq7u"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(16, 1)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("19_jdyyt")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_3y5fc"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(-1, 2)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("20_jlbi3")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_6yfco"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(11, 11)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("21_ajetj")])
+counts = Array[int]([8])
+
+[sub_resource type="Resource" id="Resource_v630l"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(12, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("22_oxarh")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_5gted"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(2, -1)
+direction = Vector2i(0, -1)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("23_2lsvf")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_nyy56"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(6, 11)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("24_6sfug")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_kiuav"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(-1, 6)
+direction = Vector2i(-1, 0)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("25_2sylx")])
+counts = Array[int]([4])
+
+[sub_resource type="Resource" id="Resource_pqov0"]
+script = ExtResource("15_c8vr3")
+cell = Vector2i(3, 11)
+direction = Vector2i(0, 1)
+items = Array[ExtResource("16_qmxgc")]([ExtResource("26_tj3ut")])
+counts = Array[int]([4])
+
+[resource]
+script = ExtResource("27_qgdgo")
+order = 28
+chapter = 6
+display_name = "Sous tension"
+grid_size = Vector2i(16, 11)
+obstacles = Array[Vector2i]([Vector2i(1, 7), Vector2i(4, 4), Vector2i(5, 5), Vector2i(6, 4), Vector2i(6, 8), Vector2i(7, 1), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6), Vector2i(13, 6), Vector2i(15, 4)])
+inputs = Array[ExtResource("15_c8vr3")]([SubResource("Resource_7tic2"), SubResource("Resource_kvopi"), SubResource("Resource_5dq7u"), SubResource("Resource_3y5fc"), SubResource("Resource_6yfco")])
+outputs = Array[ExtResource("15_c8vr3")]([SubResource("Resource_v630l"), SubResource("Resource_5gted"), SubResource("Resource_nyy56"), SubResource("Resource_kiuav"), SubResource("Resource_pqov0")])
+available_buildings = Array[ExtResource("1_3ypmk")]([ExtResource("2_02jkm"), ExtResource("3_huc2e"), ExtResource("4_tkuw8"), ExtResource("5_hykw6"), ExtResource("6_snpd3"), ExtResource("7_gahaw"), ExtResource("8_f18y6"), ExtResource("9_s0one"), ExtResource("10_q4r7h"), ExtResource("11_m3kd8"), ExtResource("12_l85om"), ExtResource("13_1dcbh"), ExtResource("14_hd2pi")])
+three_star_cells = 91
+two_star_cells = 109

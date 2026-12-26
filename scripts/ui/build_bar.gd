@@ -3,12 +3,16 @@ extends PanelContainer
 ## ============================================================================
 ## BuildBar : barre de construction, en bas de l'écran.
 ## ============================================================================
-## Un bouton illustré par bâtiment autorisé dans le niveau, avec son raccourci
+## Un bouton illustré par bâtiment autorisé dans le niveau. Au-delà de ONE_ROW bâtiments,
+## les boutons passent sur deux rangées, plus petits. Les 9 premiers ont un raccourci
 ## (touches 1 à 9, rangée du haut du clavier, AZERTY compris). Le survol affiche la
 ## fiche du bâtiment. La barre glisse hors de l'écran pendant la simulation.
 ## ============================================================================
 
 const BUTTON: PackedScene = preload("res://scenes/ui/components/build_button.tscn")
+const ONE_ROW := 10          ## Nombre de bâtiments qui tiennent sur une rangée.
+const SMALL_SIDE := 78.0     ## Côté des boutons sur deux rangées.
+const GAP := 8               ## Écart entre deux petits boutons.
 const CARD: PackedScene = preload("res://scenes/ui/building_card.tscn")
 
 var _buttons: Dictionary[BuildingData, JuicyButton] = {}
@@ -16,7 +20,7 @@ var _order: Array[BuildingData] = []
 var _card: BuildingCard = null
 var _enabled := true
 
-@onready var _row: HBoxContainer = $Row
+@onready var _row: GridContainer = $Row
 
 
 func _ready() -> void:
@@ -25,11 +29,24 @@ func _ready() -> void:
 	EventBus.phase_changed.connect(_on_phase_changed)
 
 
+## Hauteur ajoutée à l'écran par la seconde rangée (lue par la caméra pour cadrer le niveau).
+static func extra_height(count: int) -> float:
+	return 0.0 if count <= ONE_ROW else SMALL_SIDE * 2.0 + GAP - 112.0
+
+
 func _on_level_loaded(level: LevelData) -> void:
+	var count := level.available_buildings.size()
+	var small := count > ONE_ROW
+	_row.columns = ceili(count / 2.0) if small else count
+	if small:
+		_row.add_theme_constant_override("h_separation", GAP)
+		_row.add_theme_constant_override("v_separation", GAP)
 	for data in level.available_buildings:
 		var button: JuicyButton = BUTTON.instantiate()
 		button.get_node("Picture").texture = data.icon
-		button.get_node("Number").text = str(_order.size() + 1)
+		button.get_node("Number").text = str(_order.size() + 1) if _order.size() < 9 else ""
+		if small:
+			button.custom_minimum_size = Vector2(SMALL_SIDE, SMALL_SIDE)
 		button.pressed.connect(_on_pressed.bind(data))
 		button.mouse_entered.connect(_show_card.bind(data, button))
 		button.mouse_exited.connect(_hide_card)
@@ -72,7 +89,7 @@ func _on_phase_changed(phase: int) -> void:
 	# On déplace la barre en dehors de l'écran sans changer ses ancres.
 	var tween := create_tween().set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_OUT if _enabled else Tween.EASE_IN)
-	tween.tween_property(self, "slide_y", 0.0 if _enabled else 220.0, 0.4)
+	tween.tween_property(self, "slide_y", 0.0 if _enabled else 320.0, 0.4)
 
 
 ## Décalage vertical animé, appliqué par-dessus la position calculée par les ancres.

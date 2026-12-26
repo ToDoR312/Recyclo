@@ -8,7 +8,9 @@ theme = ExtResource("1")
 theme_type_variation = &"PanelBar"
 script = ExtResource("2")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Row" type="GridContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 10
 custom_minimum_size = Vector2(0, 112)

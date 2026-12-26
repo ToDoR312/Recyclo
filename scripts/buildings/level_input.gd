@@ -8,6 +8,8 @@ extends Building
 ## FLUX MÉLANGÉ : avec plusieurs types, `_build_queue` les entrelace régulièrement
 ## (ex. 8 canettes + 4 téléphones : C T C C T C C T C C T C). L'ordre est toujours le même,
 ## un niveau se comporte donc à l'identique à chaque essai.
+## PAR LOTS (terminal.by_batch) : tous les objets du premier type, puis tous ceux du
+## deuxième, etc. Il faut alors stocker les premiers (Warehouse).
 ## ============================================================================
 
 const COUNTER: PackedScene = preload("res://scenes/buildings/counter.tscn")
@@ -28,6 +30,11 @@ func configure(p_terminal: LevelTerminal) -> void:
 
 # Entrelacement : à chaque rang, on sort le type le plus « en retard » sur sa proportion.
 func _build_queue() -> void:
+	if terminal.by_batch:
+		for i in terminal.items.size():
+			for n in terminal.counts[i]:
+				_queue.append(terminal.items[i])
+		return
 	var total := terminal.total()
 	var sent: Array[int] = []
 	sent.resize(terminal.items.size())

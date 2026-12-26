@@ -5,7 +5,7 @@ extends PanelContainer
 ## principal et par la pause. Chaque changement est appliqué et enregistré aussitôt.
 ## ============================================================================
 ## SCÈNE : scenes/ui/settings_panel.tscn. Chaque ligne est une petite scène :
-##   SettingSlider (volume), SettingSwitch (oui / non), KeyRow (touche).
+##   SettingSlider (volume), SettingSwitch (oui / non), LanguageRow (langue), KeyRow (touche).
 ## CHANGER UNE TOUCHE : clic sur la touche affichée, puis appui sur la nouvelle.
 ## ============================================================================
 
@@ -18,6 +18,12 @@ func _ready() -> void:
 	for row: KeyRow in %Keys.get_children():
 		row.change_requested.connect(_wait_for)
 	_wait_for(null)
+
+
+# Changement de langue : les noms de touches (Espace / Space) sont à refaire.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_wait_for(null)
 
 
 # _input passe AVANT les boutons et le jeu : la touche capturée n'a aucun autre effet.

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/connectors.png" id="1_mmb14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/warehouse.png" id="2_wq1xs"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="3_lql75"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/warehouse.tscn" id="4_xv74f"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_qv426"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/warehouse.png" id="6_kk2pc"]
+
+[resource]
+script = ExtResource("5_qv426")
+id = &"warehouse"
+display_name = "Entrepôt"
+description = "Se branche comme un convoyeur et garde jusqu'à 40 objets en attente. Évite qu'une ligne se bouche."
+scene = ExtResource("4_xv74f")
+sheet = ExtResource("6_kk2pc")
+connectors = ExtResource("1_mmb14")
+icon = ExtResource("2_wq1xs")

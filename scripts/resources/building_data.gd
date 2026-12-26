@@ -38,37 +38,46 @@ const SHEET_MARGIN := 0.8    ## Marge totale (ombre, hauteur) autour de l'emprei
 
 @export_group("Image")
 @export var sheet: Texture2D
-@export_file("*.webp") var anim_path: String  ## Vide = bâtiment sans animation.
+@export var connectors: Texture2D             ## Socle de tapis sous le bâtiment (null = aucun). Pour le fantôme.
+@export var anim_path: String                 ## Début du nom des planches (« ..._anim », suivi de _0 à _3). Vide = pas d'animation.
 @export var anim_frames: int = 64             ## Images par boucle.
 @export var anim_columns: int = 8             ## Images par ligne dans la planche.
-@export var anim_tops: Array[int] = []        ## Ligne de départ (pixels) de chaque orientation.
 @export var anim_areas: Array[Rect2] = []     ## Une zone par orientation.
 @export var anim_time: float = 1.0            ## Durée d'une boucle, en secondes.
 @export var icon: Texture2D                   ## Image du bouton de construction.
 
-var _anim_sheet: Texture2D = null             # Planche chargée (null = pas encore).
-var _anim_requested := false
+var _anim_sheets: Dictionary[int, Texture2D] = {}   # Orientation -> planche (null = en chargement).
 
 
-## Lance le chargement de la planche en arrière-plan, sans figer le jeu.
-func request_anim() -> void:
-	if anim_path != "" and not _anim_requested:
-		_anim_requested = true
-		ResourceLoader.load_threaded_request(anim_path)
+## Fichier de la planche d'une orientation (0 = droite, 1 = bas, 2 = gauche, 3 = haut).
+func _anim_file(direction: Vector2i) -> String:
+	return "%s_%d.webp" % [anim_path, rotation_steps(direction)]
 
 
-## Libère la mémoire de la planche (en quittant un niveau).
-func release_anim() -> void:
-	get_anim_sheet()          # termine un chargement éventuellement prêt
-	_anim_sheet = null
-	_anim_requested = false
+## Charge en arrière-plan la planche de cette orientation, sans figer le jeu. Seules les
+## orientations posées sont chargées : une grande usine tient ainsi en mémoire.
+func request_anim(direction: Vector2i) -> void:
+	var steps := rotation_steps(direction)
+	if anim_path != "" and not _anim_sheets.has(steps):
+		_anim_sheets[steps] = null
+		ResourceLoader.load_threaded_request(_anim_file(direction))
 
 
 ## La planche si elle est prête, null sinon (seule l'image fixe est alors visible).
-func get_anim_sheet() -> Texture2D:
-	if _anim_sheet == null and _anim_requested and ResourceLoader.load_threaded_get_status(anim_path) == ResourceLoader.THREAD_LOAD_LOADED:
-		_anim_sheet = ResourceLoader.load_threaded_get(anim_path)
-	return _anim_sheet
+func get_anim_sheet(direction: Vector2i) -> Texture2D:
+	var steps := rotation_steps(direction)
+	if _anim_sheets.get(steps) == null and _anim_sheets.has(steps):
+		var file := _anim_file(direction)
+		if ResourceLoader.load_threaded_get_status(file) == ResourceLoader.THREAD_LOAD_LOADED:
+			_anim_sheets[steps] = ResourceLoader.load_threaded_get(file)
+	return _anim_sheets.get(steps)
+
+
+## Libère la mémoire des planches (en quittant un niveau).
+func release_anim() -> void:
+	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+		get_anim_sheet(direction)          # termine un chargement éventuellement prêt
+	_anim_sheets.clear()
 
 
 ## Nombre de quarts de tour horaires pour une direction.
@@ -117,7 +126,7 @@ func sheet_region(direction: Vector2i) -> Rect2:
 	return Rect2(0, rotation_steps(direction) * px, px, px)
 
 
-## Zone de la planche animée à l'avancement `phase` (de 0 à 1), en pixels.
+## Zone à afficher dans la planche animée à l'avancement `phase` (de 0 à 1), en pixels.
 ## UNE seule image nette à la fois : un fondu entre deux images ferait apparaître
 ## les pièces en double, comme un flou de mouvement.
 func anim_region(direction: Vector2i, phase: float) -> Rect2:
@@ -125,7 +134,7 @@ func anim_region(direction: Vector2i, phase: float) -> Rect2:
 	var frame := int(phase * anim_frames) % anim_frames
 	var pixels := (anim_areas[steps].size * ART_PPC).round()
 	@warning_ignore("integer_division")
-	return Rect2(Vector2(frame % anim_columns, frame / anim_columns) * pixels + Vector2(0, anim_tops[steps]), pixels)
+	return Rect2(Vector2(frame % anim_columns, frame / anim_columns) * pixels, pixels)
 
 
 ## Place de cette zone sur le bâtiment, en cases (position = centre).

@@ -1,20 +1,21 @@
 [gd_resource type="Resource" script_class="BuildingData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/sorter.png" id="1_cxt7q"]
-[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="2_ib6hu"]
-[ext_resource type="PackedScene" path="res://scenes/buildings/sorter.tscn" id="3_e62nk"]
-[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="4_3mvx0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/buildings/sorter.png" id="5_vrlm2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/connectors.png" id="1_ib6hu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/sorter.png" id="2_e62nk"]
+[ext_resource type="Script" path="res://scripts/resources/port_data.gd" id="3_3mvx0"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/sorter.tscn" id="4_vrlm2"]
+[ext_resource type="Script" path="res://scripts/resources/building_data.gd" id="5_yxq6k"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/sorter.png" id="6_1d7qj"]
 
 [resource]
-script = ExtResource("4_3mvx0")
+script = ExtResource("5_yxq6k")
 id = &"sorter"
 display_name = "Trieur"
 description = "Laisse passer un objet tout droit et dévie les autres sur les côtés. Clique dessus, une fois posé, pour choisir l'objet."
-scene = ExtResource("3_e62nk")
-sheet = ExtResource("5_vrlm2")
-anim_path = "res://assets/sprites/buildings/sorter_anim.webp"
-anim_tops = Array[int]([0, 816, 1632, 2448])
+scene = ExtResource("4_vrlm2")
+sheet = ExtResource("6_1d7qj")
+connectors = ExtResource("1_ib6hu")
+anim_path = "res://assets/sprites/buildings/sorter_anim"
 anim_areas = Array[Rect2]([Rect2(0, -0.1, 0.6375, 0.6375), Rect2(0, -0.1, 0.6375, 0.6375), Rect2(0, -0.1, 0.6375, 0.6375), Rect2(0, -0.1, 0.6375, 0.6375)])
 anim_time = 1.0667
-icon = ExtResource("1_cxt7q")
+icon = ExtResource("2_e62nk")
